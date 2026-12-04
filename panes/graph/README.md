@@ -6,6 +6,7 @@ Interactive SVG renderer for OntoGSN/GSN graphs (DAG) using D3. Visualizes `supp
 
 ## Features
 - Renders nodes + edges from SPARQL `S/P/O` bindings
+- Draws each element with no relation in one row below the graph. The graph queries give such an element as a row with no `?p`
 - Draws a challenge next to its target. The target can be a main element (the challenge is to the left), a context (above it), another challenge (to the left of it), or a `gsn:Relationship` (next to the middle of the link between `rdf:subject` and `rdf:object`). A challenge whose target is not in the view is not drawn
 - Toolbar check boxes for context/defeaters + overlay classes (valid/invalid/not true/in doubt/defeated/undeveloped/artefacts/rules)
 - Rule check boxes run one or more SPARQL queries. An OntoGSN rule (`RL-GSN-*.rq`) is an update, and the read query after it marks each element that has the flag of the rule. The store keeps the result of the rule until the page loads again

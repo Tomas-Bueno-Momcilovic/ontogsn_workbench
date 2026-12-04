@@ -59,8 +59,16 @@ export function buildGraphScene(rows, {
   const defeat = new Map();
   const relEnds = new Map();   // relationship -> { s, o }, for a challenge to a relationship
   const allNodes = new Set();
+  const loose = new Set();     // elements with no relation: a row with no ?p
 
   for (const r of rows) {
+    if (r?.s && !r.p) {
+      const S = norm(r.s);
+      loose.add(S);
+      if (r.typeS) nodeType.set(S, norm(r.typeS));
+      continue;
+    }
+
     if (!r || !r.s || !r.p || !r.o) continue;
 
     const S = norm(r.s);
@@ -320,6 +328,26 @@ export function buildGraphScene(rows, {
       placed++;
     }
     if (!placed) break;
+  }
+
+  // Elements with no relation, in one row below the lowest rank.
+  if (loose.size) {
+    const y = (nodes.length ? Math.max(...nodes.map((n) => n.y)) : -LAYOUT.dy) + LAYOUT.dy;
+    let x = nodes.length ? Math.min(...nodes.map((n) => n.x - n.w / 2)) : 0;
+
+    for (const id of loose) {
+      if (nodeById.has(id)) continue;
+      const lbl = label(id);
+      const typeIri = nodeType.get(id) || null;
+      const w = labelWidth(lbl);
+      const node = {
+        id, label: lbl, x: x + w / 2, y, w, h: NODE_H,
+        kind: inferNodeKind(id, lbl, typeIri), contexts: [], typeIri, loose: true,
+      };
+      nodes.push(node);
+      nodeById.set(id, node);
+      x += w + 24;
+    }
   }
 
   return {

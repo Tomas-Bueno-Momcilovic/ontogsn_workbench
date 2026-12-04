@@ -6,13 +6,24 @@ PREFIX ex:   <https://example.org/car-demo#>
 
 SELECT DISTINCT ?s ?p ?o ?typeS ?typeO ?relS ?relO
 WHERE {
-    BIND({{MODULE_IRI}} AS ?mod)
-    ?mod gsn:contains+ ?s .
+  BIND({{MODULE_IRI}} AS ?mod)
+  ?mod gsn:contains+ ?s .
+  {
     ?s ?p ?o .
+    FILTER(?p IN (gsn:supportedBy, gsn:inContextOf, gsn:challenges))
     OPTIONAL { ?s a ?typeS . }
     OPTIONAL { ?o a ?typeO . }
     # A challenge can target a gsn:Relationship. Its two ends place it in the graph.
     OPTIONAL { ?o rdf:subject ?relS ; rdf:object ?relO . }
-    FILTER(?p IN (gsn:supportedBy, gsn:inContextOf, gsn:challenges))
+  }
+  UNION
+  {
+      # An element with no relation. The row has no ?p and no ?o, and the graph pane
+      # draws the element in a row below the graph.
+      ?s a ?typeS .
+      FILTER(?typeS IN (gsn:Goal, gsn:Strategy, gsn:Solution, gsn:Context, gsn:Assumption, gsn:Justification))
+      FILTER NOT EXISTS { ?s gsn:supportedBy|gsn:inContextOf|gsn:challenges ?x . }
+      FILTER NOT EXISTS { ?y gsn:supportedBy|gsn:inContextOf|gsn:challenges ?s . }
+  }
 }
 ORDER BY ?s ?p ?o
