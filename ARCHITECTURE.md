@@ -8,7 +8,8 @@ The Workbench is a static web application. The browser loads ES modules directly
 
 | Layer | Where | Role |
 |---|---|---|
-| Shell | `index.html` | Import map, application bar, and two slots with a divider between them. Each slot holds a tab strip and the pane root elements. |
+| Shell | `index.html` | Import map, application bar, and two slots with a divider between them. Each slot holds an empty tab strip and an empty pane host. |
+| Configuration | `assets/core/app.config.js` | The name of the instance, and one entry for each tab. PaneManager builds the tab buttons and the pane root elements from it. |
 | Core | `assets/core/` | Boot, PaneManager, layout, event bus, query facade, helpers, theme, OpenRouter client. |
 | RDF | `assets/core/rdf/` | Paths and datasets, Oxigraph store, query service, SPARQL helpers. |
 | Panes | `assets/panes/<name>/` | One plugin per folder. The left slot holds tools and text. The right slot holds visual views. |
@@ -40,9 +41,9 @@ The layout module (`assets/core/layout.js`) uses the same life cycle. When one s
 
 | Topic | Convention | Example |
 |---|---|---|
-| Registration | `panes.registerPane(slot, rootId, () => import(...), { cache })`. The import is lazy. | `assets/core/boot.js` |
+| Registration | A new pane needs its folder and one entry in `PANES`: `id`, `slot`, `label`, `pane`, `module`, and optional `cache`, `active`, `icon`, `rootClass` and `params`. `panes.build(PANES)` makes the button and the root and registers the pane. The import of the module is lazy. | `assets/core/app.config.js` |
 | Paths | Code and HTML name a file through an alias of the import map: `@data/queries/read_graph.sparql`. `resolvePath` in `assets/core/utils.js` gives the URL, and `fetchText` calls it. A path in the store has no alias and is relative to the data folder: `report.md`. | `assets/core/rdf/config.js`, `assets/panes/graph/graph.html` |
-| Tabs | A `button.tab` inside a `[data-tab-group]` element names the pane in `data-pane`. It passes parameters in `data-view`, `data-query`, `data-doc-query`, `data-doc-var` and `data-label`. A tab that shows only an icon has the class `tab-icon` and gives its name in `data-label`. | `index.html` |
+| Tabs | PaneManager builds a `button.tab` with the element id `tab-<id>` inside the `[data-tab-group]` element of its slot. The button names the pane in `data-pane`. It passes the `params` of its entry in `data-view`, `data-query`, `data-module`, `data-doc-query` and `data-doc-var`. A tab that shows only an icon has the class `tab-icon` and gives its name in `data-label`. | `index.html` |
 | Layout | The layout module sets two values on `#shell`, and the style sheet does the rest. The variable `--split` is the share of the left slot, from 0 to 1. The attribute `data-max` names the slot at full size. A button with `data-layout-max` switches the full size. The browser stores the share as `ontogsn.layout.split`. | `assets/core/layout.js`, `assets/core/app.css` |
 | Size | A view takes the size of its root element. It has no fixed height in pixels. It fits again from a `ResizeObserver` on that element, not from the `resize` event of the window. | `assets/panes/graph/graph.app.js` |
 | Pane files | `name.js`, `name.html`, `name.css`, `README.md` and one picture. | `assets/panes/editor/` |

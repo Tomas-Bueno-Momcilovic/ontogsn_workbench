@@ -11,7 +11,7 @@
       { "waitMs": 2200 }
     ]},
     { "name": "document", "steps": [
-      { "click": "#tab-doc" },
+      { "click": "#tab-document" },
       { "waitMs": 2600 },
       { "eval": "document.querySelector('#doc-root')?.scrollTo({top:260,behavior:'smooth'})" },
       { "waitMs": 1800 }
@@ -24,14 +24,14 @@
       { "waitMs": 2400 }
     ]},
     { "name": "layers", "steps": [
-      { "click": "#btn-layers-view" },
+      { "click": "#tab-layers" },
       { "waitMs": 1800 },
       { "move": { "x": 950, "y": 380 } },
       { "wheel": -200 },
       { "waitMs": 2200 }
     ]},
     { "name": "model", "steps": [
-      { "click": "#btn-model-view" },
+      { "click": "#tab-model" },
       { "waitMs": 2600 },
       { "eval": "(()=>{const i=[...document.querySelectorAll('input[type=checkbox]')].find(x=>x.closest('label')?.textContent.includes('Box')); i&&i.click();})()" },
       { "waitMs": 1500 },

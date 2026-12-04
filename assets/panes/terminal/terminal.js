@@ -429,7 +429,7 @@ class TerminalApp {
         if (!path) throw new Error("Missing doc path. Example: open doc report.md");
 
         // Activate Document tab and open the doc
-        this.panes.activateLeftTab?.("tab-doc");
+        this.panes.activateLeftTab?.("tab-document");
         safeInvoke(this.bus, "emit", "doc:open", { path });
         this.printOk("Opened document.");
         return;
