@@ -31,7 +31,3 @@ under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
 
   OntoGSN-Main 1.4.1 (data/ontologies/ontogsn.ttl)
   17 queries of OntoGSN (data/queries/RL-GSN-*.rq, data/queries/WQ-GSN-*.rq)
-
-The audio pane loads one library from a CDN. The repository does not hold it.
-
-  Transformers.js 3.8.0. Apache License 2.0.
