@@ -18,7 +18,7 @@ Emits:
 - `gsn:contextClick`, `gsn:defeaterClick`
 Listens:
 - `right:tab` (re-render with requested query)
-- `graph:highlight` / `graph:clearHighlights`
+- `graph:highlight` / `graph:clearHighlights`. A highlight with `show: true` opens the whole graph if an element is not in the module on the page.
 
 ## Pane lifecycle
 Exports PaneManager hooks:

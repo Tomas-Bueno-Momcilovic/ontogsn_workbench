@@ -479,7 +479,7 @@ class GraphApp {
     // External highlight command
     this._unsubs.push(
       this.bus.on("graph:highlight", (ev) => {
-        const { ids = [], cls = "overlay", replace = true } = ev.detail || {};
+        const { ids = [], cls = "overlay", replace = true, show = false } = ev.detail || {};
 
         if (replace) {
           this.overlays.set(cls, new Set(ids));
@@ -493,9 +493,13 @@ class GraphApp {
           this._reapplyOverlays();
         }
 
-        this._showAllIfMissing(ids).catch((err) =>
-          console.warn("[GraphApp] highlight outside the module failed:", err)
-        );
+        // A sender that needs the elements on the page sets `show`. A mark on each
+        // element that has a property, such as a document link, does not change the view.
+        if (show) {
+          this._showAllIfMissing(ids).catch((err) =>
+            console.warn("[GraphApp] highlight outside the module failed:", err)
+          );
+        }
       })
     );
 
