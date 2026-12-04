@@ -88,6 +88,11 @@ The record `tests/query_counts.json` also holds the test value for each paramete
 
 The OntoGSN repository holds a filtered copy of the Workbench in `docs/playground/`. The script `development/dev_tools/playground_sync.py` in that repository makes the copy. It replaces the ontology with the ontology of the OntoGSN release, and it leaves out the audio, video, image and terminal panes.
 
-The Playground has its own versions of `index.html`, `core/boot.js` and `data/welcome.md`. A change to one of these three files here needs a manual merge there. The welcome text here names the Workbench, and the Playground version names the Playground.
+The Playground has its own versions of two files: `core/app.config.js` and `data/documents/welcome.md`. The script does not replace these two files. It reports a change of the Workbench version, and a person then merges the change by hand.
 
-The copied core files read the shell of the page. The Playground version of `index.html` must keep `#shell`, `#shellDivider`, `data-slot`, `data-tab-group` and `data-layout-max`. The Playground version of `boot.js` must call `initLayout()`.
+| File | What differs in the Playground |
+|---|---|
+| `core/app.config.js` | `APP.name` is "Playground". `APP.link` is the link back to the OntoGSN website. `PANES` has no entry for the terminal, audio, video and image panes. |
+| `data/documents/welcome.md` | The text names the Playground and its ontology version. |
+
+All other files are copies, and this includes `index.html` and `core/boot.js`. A change to the name, the link or the tabs of the page goes into `core/app.config.js`, not into `index.html`. A new entry in `PANES` here needs the same entry there, if the Playground gets the pane.
