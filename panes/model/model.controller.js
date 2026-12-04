@@ -153,7 +153,6 @@ export async function renderModelView({ mount = null, queries } = {}) {
       }
     }
 
-    console.log("[car overload] IRIs from SPARQL:", iris);
     sceneCtl.setOverloadedPartsByIri(iris);
     await refreshLoadInfo();
   };

@@ -290,10 +290,6 @@ export function createCarScene(config, { root = document } = {}) {
       infoEl.textContent = iri ? `${label} (${iri})` : label;
     }
 
-    if (mesh.userData.iri) {
-      console.log("Clicked RDF resource:", mesh.userData.iri);
-    }
-
     render();
   }
 

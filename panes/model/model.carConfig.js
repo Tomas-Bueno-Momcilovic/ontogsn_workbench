@@ -256,7 +256,6 @@ export async function ensureCarConfig({ root = document } = {}) {
 
   try {
     _carConfig = await loadCarConfigFromTTL(PATHS.car);
-    console.log("Loaded car config from TTL:", _carConfig);
   } catch (err) {
     console.error("Failed to load car config from TTL:", err);
 

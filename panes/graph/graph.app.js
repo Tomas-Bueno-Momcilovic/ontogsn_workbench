@@ -250,7 +250,6 @@ class GraphApp {
     await this._buildModulesBar(this._activeModuleIri);
 
     exposeForDebug("graphCtl", this.graphCtl);
-    console.debug("[GraphApp] render", rows.length, performance.now());
   }
 
   // The pane is mounted again on each visit, but the store keeps what a rule wrote.

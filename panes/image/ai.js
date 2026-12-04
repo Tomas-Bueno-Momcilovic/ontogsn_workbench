@@ -179,10 +179,6 @@ export function wireImageDescribeAI(opts = {}) {
 
       emit("image:described", { model, text, copied: false, raw: data });
 
-      try {
-        console.log("[image:described]", { model, copied: false, text });
-      } catch { }
-
       setStatus("Description ready below.");
     } catch (err) {
       setOutput("");

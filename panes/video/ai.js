@@ -516,13 +516,6 @@ export function createVideoAI(opts = {}) {
 
       setAiStatus("Calling model…");
 
-      const imgParts =
-        messages?.flatMap(m => Array.isArray(m.content) ? m.content : [])
-          .filter(p => p?.type === "image_url");
-
-      console.log("[video ai] sending images:", imgParts.length);
-      console.log("[video ai] first image prefix:", imgParts?.[0]?.image_url?.url?.slice(0, 30));
-
       const resp = await openRouterChatCompletions({
         apiKey,
         model,
@@ -540,7 +533,6 @@ export function createVideoAI(opts = {}) {
       setOutput(text);
 
       setAiStatus(u ? `Done • ${u}` : "Done.");
-      console.log("[video ai] output:\n", text);
     } catch (e) {
       const msg = e?.name === "AbortError" ? "Canceled." : (e?.message || String(e));
       setAiStatus(msg, { error: e?.name !== "AbortError" });

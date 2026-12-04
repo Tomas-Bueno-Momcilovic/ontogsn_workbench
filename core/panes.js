@@ -379,8 +379,6 @@ class PaneManager {
 
       const payload = emitPayload(b, paneId);
 
-      console.log("[PaneManager] activating", { slot, paneId, tabId: b.id, label: b.textContent });
-
       return Promise.resolve(this._activatePane(slot, paneId, payload))
         .then((active) => {
           // Another tab took over in the meantime. That tab sends its own event.

@@ -363,6 +363,4 @@ export async function initBridgeGraphDocument() {
   await refreshDocLinkIndex({ applyToGraph: true, emitEvent: true });
 
   bus.on("bridge:refreshDocLinkIndex", () => refreshDocLinkIndex({ applyToGraph: true, emitEvent: true }));
-
-  console.log("[bridge] graph<->doc bridge wired");
 }
