@@ -78,6 +78,19 @@ a {
   color: var(--link);
 }
 
+/* Message of boot.js when the page cannot start */
+.boot-error {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+
+  background: var(--muted-bg);
+  color: var(--fg);
+
+  white-space: pre-wrap;
+}
+
 /* =========================================================
    Controls (buttons / tabs / toolbars)
    ========================================================= */
