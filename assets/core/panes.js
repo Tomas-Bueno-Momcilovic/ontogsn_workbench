@@ -6,8 +6,6 @@ class PaneManager {
     this.leftPane = null;
     this.rightPane = null;
 
-    this.currentRight = null;
-    this._resizeHandler = null;
     this.bus = null;
 
     this._leftTabsInit = false;
@@ -241,7 +239,6 @@ class PaneManager {
   }
 
   setBus(bus) { this.bus = bus || null; }
-  getRightController() { return this.currentRight?.controller ?? null; }
 
   // --- Shared tab wiring --------------------------------------------------
   _initTabGroup({
@@ -414,38 +411,6 @@ class PaneManager {
 
     const tab = tabs.find(b => b.classList.contains("active"));
     return tab ? activate?.(tab) : null;
-  }
-
-  // --- Right pane controller lifecycle -----------------------------------
-  setRightController(id, controller) {
-    this._teardownRight();
-    this.currentRight = { id, controller };
-
-    safeInvoke(this.bus, "emit", "right:controllerChanged", { id, controller });
-    if (id === "graph" || id === "gsn-graph") {
-      safeInvoke(this.bus, "emit", "graph:ready", { controller });
-    }
-
-    if (controller && typeof controller.fit === "function") {
-      this._resizeHandler = () => safeInvoke(controller, "fit");
-      window.addEventListener("resize", this._resizeHandler);
-    }
-  }
-
-  clearRightPane() { this._teardownRight(); }
-
-  _teardownRight() {
-    const current = this.currentRight;
-    this.currentRight = null;
-
-    safeInvoke(this.bus, "emit", "right:controllerChanged", { id: null, controller: null });
-
-    if (this._resizeHandler) {
-      window.removeEventListener("resize", this._resizeHandler);
-      this._resizeHandler = null;
-    }
-
-    safeInvoke(current?.controller, "destroy");
   }
 }
 

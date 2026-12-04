@@ -35,11 +35,6 @@ export async function renderModelView({ mount = null, queries } = {}) {
   const rootEl = resolveEl(host, { name: "renderModelView: mount", required: true });
   if (!rootEl) throw new Error(`Model view: mount host not found`);
 
-  if (queries.graphCtl && typeof queries.graphCtl.destroy === "function") {
-    queries.graphCtl.destroy();
-    queries.graphCtl = null;
-  }
-
   await mountTemplate(rootEl, { templateUrl: HTML, cssUrl: CSS });
   ensureModelQueriesCached();
 
@@ -52,20 +47,11 @@ export async function renderModelView({ mount = null, queries } = {}) {
     currentSceneCtl = null;
   }
 
+  // The pane keeps the scene controller, and unmount() destroys it. The scene fits
+  // itself to its element with a ResizeObserver.
   const cfg = await ensureCarConfig({ root: rootEl });
   const sceneCtl = createCarScene(cfg, { root: rootEl });
   currentSceneCtl = sceneCtl;
-
-  // Register controller
-  queries.graphCtl = sceneCtl;
-  const _destroy = sceneCtl.destroy?.bind(sceneCtl);
-  sceneCtl.destroy = () => {
-    offOverload?.();
-    offOverload = null;
-    _destroy?.();
-  };
-
-  panes.setRightController("model", sceneCtl);
 
   // Wire up toggles + overloaded rule checkbox
   const boxToggle     = rootEl.querySelector("#toggle-roof-box");

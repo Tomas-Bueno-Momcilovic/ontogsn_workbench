@@ -95,4 +95,3 @@ These parts are older than the conventions. Do not copy them into new code.
 | Part | Where | Use this instead |
 |---|---|---|
 | The folder `assets/` holds all code and data. It was a temporary choice. | Repository root | The import map aliases. Only `index.html` names `assets/`. |
-| The right controller (`setRightController`, `clearRightPane`). Only the model pane uses it. | `assets/core/panes.js` | A view controller that the pane keeps and destroys itself. |
