@@ -27,7 +27,7 @@ let syncFromStore = null;
 // Main render
 // ---------------------------------------------------------------------------
 
-export async function renderModelView({ mount = null, height = 520 } = {}) {
+export async function renderModelView({ mount = null } = {}) {
   const host =
     mount ??
     panes.getRightPane?.("model") ??
@@ -43,9 +43,6 @@ export async function renderModelView({ mount = null, height = 520 } = {}) {
 
   await mountTemplate(rootEl, { templateUrl: HTML, cssUrl: CSS });
   ensureModelQueriesCached();
-
-  const wrapper = rootEl.querySelector("#scene-wrapper");
-  if (wrapper) wrapper.style.height = `${height}px`;
 
   const overloadWarningEl = rootEl.querySelector("#overload-warning");
   const loadCurrentEl     = rootEl.querySelector("#load-current");
@@ -232,7 +229,7 @@ let _mountedRoot = null;
 export async function mount({ root } = {}) {
   _mountedRoot = root ?? resolveEl("#model-root", { required: true, name: "Model pane root" });
 
-  await renderModelView({ mount: _mountedRoot, height: 520 });
+  await renderModelView({ mount: _mountedRoot });
   return () => unmount();
 }
 

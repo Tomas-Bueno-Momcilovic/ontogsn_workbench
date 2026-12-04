@@ -1,17 +1,11 @@
 /* Terminal pane */
 
-#terminal-root {
-  height: 95%;
-  min-height: 0;
-}
-
 .terminal {
   display: flex;
   flex-direction: column;
-  height: 95%;
+  height: 100%;
   min-height: 0;
 
-  padding: 10px;
   gap: 10px;
 
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
@@ -67,36 +61,30 @@
   white-space: pre;
 }
 
+/* The page colors come from core/app.css. This block holds the colors of the output lines. */
 .terminal {
-  --term-bg: #ffffff;
-  --term-fg: #111111;
-  --term-border: #d0d0d0;
+  --term-bg: var(--panel-bg);
+  --term-fg: var(--fg);
+  --term-border: var(--border-strong);
 
-  --term-in: #0550ae;
+  --term-in: var(--accent);
   --term-ok: #0a7a00;
   --term-err: #b00020;
-  --term-meta: #666666;
+  --term-meta: var(--muted-fg);
 
   --term-prompt: #0a7a00;
 
-  --term-hover: #f5f5f5;
-  --term-focus: #b7d4ff;
+  --term-hover: var(--hover-bg);
+  --term-focus: var(--accent);
 }
 
 html[data-theme="dark"] .terminal {
-  --term-bg: #111216;
-  --term-fg: #e8e8e8;
-  --term-border: #3a3b44;
+  --term-bg: var(--code-bg);
 
-  --term-in: #8ab4f8;
   --term-ok: #7cff8a;
   --term-err: #ff6b6b;
-  --term-meta: #aaaaaa;
 
   --term-prompt: #7cff8a;
-
-  --term-hover: #1c1d23;
-  --term-focus: #4c8dff;
 }
 
 .terminal-line.in   { color: var(--term-in); }

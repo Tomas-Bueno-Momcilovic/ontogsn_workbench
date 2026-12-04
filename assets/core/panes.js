@@ -31,6 +31,7 @@ class PaneManager {
     this._paneState = { left: new Map(), right: new Map() };
     this._activePaneId = { left: null, right: null };
     this._activateSeq = { left: 0, right: 0 };
+    this._slotSuspend = { left: null, right: null };
   }
 
   setContext(ctx) {
@@ -278,53 +279,6 @@ class PaneManager {
       return raw;
     };
 
-    // --- optional dropdown wiring for this tab group --------------------------
-    const dropdown = groupEl?.querySelector("[data-dropdown]");
-    const ddTrigger = dropdown?.querySelector("[data-dropdown-trigger]");
-    const ddMenu = dropdown?.querySelector("[data-dropdown-menu]");
-    const ddLabel = dropdown?.querySelector("[data-dropdown-label]");
-
-    const ddOpen = () => {
-      if (!dropdown || !ddTrigger || !ddMenu) return;
-      ddMenu.hidden = false;
-      ddTrigger.setAttribute("aria-expanded", "true");
-      dropdown.classList.add("open");
-    };
-
-    const ddClose = () => {
-      if (!dropdown || !ddTrigger || !ddMenu) return;
-      ddMenu.hidden = true;
-      ddTrigger.setAttribute("aria-expanded", "false");
-      dropdown.classList.remove("open");
-    };
-
-    const ddToggle = () => {
-      if (!ddMenu) return;
-      ddMenu.hidden ? ddOpen() : ddClose();
-    };
-
-    const ddSetLabel = (btn) => {
-      if (!ddLabel || !btn) return;
-      ddLabel.textContent = ((btn.dataset.label || btn.textContent || "").trim() || "Select");
-    };
-
-    if (ddTrigger && ddMenu && dropdown) {
-      ddTrigger.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        ddToggle();
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!dropdown.contains(e.target)) ddClose();
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") ddClose();
-      });
-    }
-
-
     const paneIds = tabs.map(paneIdOf).filter(Boolean);
     const panes = paneIds
       .map(id => document.getElementById(id))
@@ -342,6 +296,7 @@ class PaneManager {
       paneId: paneId || null,
       label: (btn.dataset.label || btn.textContent || "").trim() || paneId || null,
       query: btn.dataset.query || null,
+      module: btn.dataset.module || null,
       docQuery: btn.dataset.docQuery || null,
       docVar: btn.dataset.docVar || null,
     });
@@ -354,10 +309,10 @@ class PaneManager {
       const b = btn || tabs[0];
       if (!b) return Promise.resolve(null);
 
-      tabs.forEach(x => x.classList.toggle("active", x === b));
-
-      ddSetLabel?.(b);
-      ddClose?.();
+      tabs.forEach(x => {
+        x.classList.toggle("active", x === b);
+        x.setAttribute("aria-selected", String(x === b));
+      });
 
       const paneId = paneIdOf(b);
       showOnlyPaneId(paneId);
@@ -432,6 +387,33 @@ class PaneManager {
   activateRightTab(tabId) {
     if (!this._rightTabsInit) this.initRightTabs();
     return this._activateRightTab?.(tabId);
+  }
+
+  // --- Slot that is not on the page ---------------------------------------
+  // The layout takes a slot off the page when the other slot has the full size.
+  // The pane of that slot is suspended, as a tab change does it.
+  suspendSlot(slot) {
+    const paneId = this._activePaneId[slot];
+    if (!paneId) return Promise.resolve();
+
+    // An activation that is in progress sees the new number and stops.
+    this._activateSeq[slot]++;
+    this._activePaneId[slot] = null;
+
+    this._slotSuspend[slot] = this._deactivatePane(slot, paneId);
+    return this._slotSuspend[slot];
+  }
+
+  // Opens the tab of the slot again. It does nothing when the slot has an active pane.
+  async resumeSlot(slot) {
+    await this._slotSuspend[slot];
+    if (this._activePaneId[slot]) return null;
+
+    const tabs = (slot === "left") ? this._leftTabs : this._rightTabs;
+    const activate = (slot === "left") ? this._activateLeftTab : this._activateRightTab;
+
+    const tab = tabs.find(b => b.classList.contains("active"));
+    return tab ? activate?.(tab) : null;
   }
 
   // --- Right pane controller lifecycle -----------------------------------

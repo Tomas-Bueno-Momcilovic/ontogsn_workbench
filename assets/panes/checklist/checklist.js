@@ -336,6 +336,13 @@ function renderList(listEl, emptyEl, statsEl, items, state, filterText, {
     statsEl.textContent = leafTotal
       ? `${leafDone} / ${leafTotal} leaves done • ${fullDone} / ${visible.length} nodes complete`
       : `0 / 0 leaves done`;
+
+    // The bar stands next to the text in the template, and it shows the same numbers.
+    const barEl = statsEl.parentElement?.querySelector("progress");
+    if (barEl) {
+      barEl.max = leafTotal || 1;
+      barEl.value = leafDone;
+    }
   }
 
   if (!listEl) return;

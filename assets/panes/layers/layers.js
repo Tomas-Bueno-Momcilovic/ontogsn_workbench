@@ -34,8 +34,6 @@ export function visualizeLayers(
   rows,
   {
     mount = ".gsn-host",
-    width = null,
-    height = 520,
     label = shortenIri,
     laneLabels = null,
     laneCount = null,
@@ -177,12 +175,6 @@ export function visualizeLayers(
 
   const svgNode = rootEl.querySelector(".gsn-svg");
   if (!svgNode) throw new Error("visualizeLayers: internal error – svg root not found");
-
-  const rect = rootEl.getBoundingClientRect();
-  const pixelWidth = width ?? Math.max(300, rect.width || 800);
-
-  svgNode.setAttribute("width", String(pixelWidth));
-  svgNode.setAttribute("height", String(height));
 
   const svg = d3.select(svgNode);
   const g = svg.select(".gsn-viewport");
@@ -404,8 +396,10 @@ export function visualizeLayers(
 
   const PAD = { t: 28, r: 40, b: 28, l: 40 };
 
-  const W = svgNode.clientWidth || pixelWidth || 900;
-  const H = svgNode.clientHeight || height;
+  // The style sheet gives the SVG the size of its element. A pane that is not on the
+  // page has no size, and the two numbers keep the lanes valid until the next render.
+  const W = svgNode.clientWidth || 900;
+  const H = svgNode.clientHeight || 520;
 
   const L = Math.max(1, laneItems.length);
   const laneW = Math.max(260, (W - PAD.l - PAD.r) / L);
@@ -884,6 +878,7 @@ export function visualizeLayers(
 let _root = null;
 let _ctl = null;
 let _offStoreChanged = null;
+let _resizeObserver = null;
 
 // The store changed while the pane was hidden. resume() draws the view again.
 let _stale = false;
@@ -1022,7 +1017,6 @@ async function renderIntoRoot({ queryPath = null, renderOpts = {} } = {}) {
 
     _ctl = visualizeLayers(graphRows, {
       mount: _root,
-      height: 520,
       label: shortenIri,
 
       // ontology-driven lanes
@@ -1094,6 +1088,13 @@ export async function mount({ root, payload } = {}) {
     _offStoreChanged = bus.on("store:changed", onStoreChanged);
   }
 
+  // Fit the view again when the size of the pane changes.
+  _resizeObserver?.disconnect();
+  _resizeObserver = new ResizeObserver(() => {
+    try { _ctl?.fit?.(); } catch { }
+  });
+  _resizeObserver.observe(_root);
+
   // initial render
   await renderIntoRoot({ queryPath: payload?.query || null });
 
@@ -1130,6 +1131,9 @@ export async function unmount() {
     _offStoreChanged?.();
   } catch { }
   _offStoreChanged = null;
+
+  _resizeObserver?.disconnect();
+  _resizeObserver = null;
 
   // destroy controller
   try {
