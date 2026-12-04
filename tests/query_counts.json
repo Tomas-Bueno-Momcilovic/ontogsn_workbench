@@ -11,16 +11,60 @@
     "added": 1,
     "removed": 0
   },
-  "create_gsn_element.sparql": {
-    "added": 4,
-    "params": {
-      "ID": "G99",
-      "IRI": "<https://example.org/car-demo#test_G99>",
-      "LABEL": "Test goal",
-      "STATEMENT": "A goal from the query test",
-      "TYPE": "gsn:Goal"
-    },
-    "removed": 0
+  "WQ-GSN-create_challenge_to_element.rq": {
+    "added": 12,
+    "removed": 0,
+    "values": "(\"G1.3\" \"CG9\" gsn:Goal \"A challenge.\")"
+  },
+  "WQ-GSN-create_context_for_goal.rq": {
+    "added": 12,
+    "removed": 0,
+    "values": "(\"G1.3\" \"C99\" \"The scope.\" \"Ev-CarModel\")"
+  },
+  "WQ-GSN-create_goal_under_parent.rq": {
+    "added": 14,
+    "removed": 0,
+    "values": "(\"G1.3\" \"G1.3.9\" \"A new goal.\")"
+  },
+  "WQ-GSN-create_solution_with_artefact.rq": {
+    "added": 22,
+    "removed": 0,
+    "values": "(\"G1.3\" \"Sn99\" \"A report.\" \"Ev99\" \"REPORT-99\" \"2026-12-04\"^^xsd:date)"
+  },
+  "WQ-GSN-create_strategy_between_goals.rq": {
+    "added": 14,
+    "removed": 2,
+    "values": "(\"G1\" \"St9\" \"A new strategy.\")"
+  },
+  "WQ-GSN-delete_challenge_and_its_effects.rq": {
+    "added": 0,
+    "removed": 5,
+    "values": "\"D1.2.1\""
+  },
+  "WQ-GSN-delete_element_and_its_links.rq": {
+    "added": 0,
+    "removed": 20,
+    "values": "\"G1.3\""
+  },
+  "WQ-GSN-delete_support_link.rq": {
+    "added": 0,
+    "removed": 2,
+    "values": "(\"G1\" \"S1\" gsn:supportedBy)"
+  },
+  "WQ-GSN-update_element_statement.rq": {
+    "added": 2,
+    "removed": 2,
+    "values": "(\"G1.3\" \"A new statement.\")"
+  },
+  "WQ-GSN-update_mark_element_invalid.rq": {
+    "added": 2,
+    "removed": 0,
+    "values": "\"G1.3\""
+  },
+  "WQ-GSN-update_solution_artefact.rq": {
+    "added": 1,
+    "removed": 1,
+    "values": "(\"Sn1\" \"Ev-CarModel\")"
   },
   "delete_defeater_overloadedCar.sparql": {
     "added": 0,
@@ -67,9 +111,6 @@
   },
   "read_all_solutions.sparql": {
     "rows": 11
-  },
-  "read_allowed_gsnElements.sparql": {
-    "rows": 8
   },
   "read_carLoadWeight.sparql": {
     "rows": 1

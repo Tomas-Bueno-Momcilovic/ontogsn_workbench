@@ -6,7 +6,7 @@
 }
 
 .editor-label { display: inline-block; }
-.editor-label-block { display: block; margin-top: .5rem; }
+.editor-hint { margin: .5rem 0 0; color: var(--muted-fg); }
 
 .editor-fields { margin-top: .5rem; }
 
@@ -15,6 +15,10 @@
 .editor-field input { width: 100%; }
 
 .editor-run { margin-top: .5rem; }
+
+.editor-status { margin: .5rem 0 0; }
+.editor-status:empty { display: none; }
+.editor-status-error { font-weight: 600; }
 
 .editor-preview { margin-top: .5rem; }
 .editor-preview-pre { white-space: pre-wrap; }
