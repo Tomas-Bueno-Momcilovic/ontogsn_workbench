@@ -5,24 +5,24 @@
   <script type="importmap">
   {
     "imports": {
-      "@core/":    "./assets/core/",
-      "@rdf/":     "./assets/core/rdf/",
-      "@panes/":   "./assets/panes/",
-      "@bridges/": "./assets/bridges/",
-      "@vendor/":  "./assets/vendor/",
-      "@data/":    "./assets/data/",
-      "three":     "./assets/vendor/three.module.js"
+      "@core/":    "./core/",
+      "@rdf/":     "./core/rdf/",
+      "@panes/":   "./panes/",
+      "@bridges/": "./bridges/",
+      "@vendor/":  "./vendor/",
+      "@data/":    "./data/",
+      "three":     "./vendor/three.module.js"
     }
   }
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width = device-width, initial-scale = 1" />
   <title>OntoGSN Workbench</title>
-  <script src="./assets/core/dark_mode.js"></script>
-  <link rel="stylesheet" href="./assets/core/app.css" />
-  <link id="hl-light" rel="stylesheet" href="./assets/vendor/github.min.css" />
-  <link id="hl-dark" rel="stylesheet" href="./assets/vendor/github-dark.min.css" disabled />
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon.png">
+  <script src="./core/dark_mode.js"></script>
+  <link rel="stylesheet" href="./core/app.css" />
+  <link id="hl-light" rel="stylesheet" href="./vendor/github.min.css" />
+  <link id="hl-dark" rel="stylesheet" href="./vendor/github-dark.min.css" disabled />
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon.png">
 </head>
 
 <body>
@@ -40,7 +40,7 @@
     });
   </script>
   <header class="app-bar">
-    <img class="app-logo" src="./assets/images/favicon.png" alt="" width="28" height="28" />
+    <img class="app-logo" src="./images/favicon.png" alt="" width="28" height="28" />
     <h1>OntoGSN <span class="app-name-part">Workbench</span></h1>
 
     <button id="btn-theme" class="icon-btn" type="button" title="Switch between the light theme and the dark theme"
@@ -96,10 +96,10 @@
     </section>
   </main>
 
-  <script src="./assets/vendor/n3.min.js"></script>
-  <script src="./assets/vendor/highlight.min.js"></script>
+  <script src="./vendor/n3.min.js"></script>
+  <script src="./vendor/highlight.min.js"></script>
 
-  <script type="module" src="./assets/core/boot.js"></script>
+  <script type="module" src="./core/boot.js"></script>
 
   <script>
     window.addEventListener("error", (e) => {
