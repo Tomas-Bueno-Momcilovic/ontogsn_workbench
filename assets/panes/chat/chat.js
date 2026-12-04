@@ -135,9 +135,6 @@ function appendMsg(root, role, html) {
   const el = document.createElement("div");
   el.className = role === "user" ? "msg user" : "msg bot";
 
-  el.style.cssText =
-    "margin:.25rem 0;padding:.35rem .5rem;border-radius:.5rem;background:#f7f7f7;";
-
   el.innerHTML = html;
   log.appendChild(el);
   log.scrollTop = log.scrollHeight;
