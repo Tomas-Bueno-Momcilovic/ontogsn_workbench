@@ -71,6 +71,14 @@ The layout module (`assets/core/layout.js`) uses the same life cycle. When one s
 | No file or folder name starts with `_`, `.` or `#`. | Jekyll does not publish such names in the Playground. |
 | The commit that adds a library records its source, its version and its license. | The Workbench has the Apache 2.0 license and holds the library files. |
 
+## Tests
+
+| Test | Command | What it does |
+|---|---|---|
+| Query test | `python tests/query_check.py` | It loads the datasets of `assets/core/rdf/config.js` into Oxigraph, runs each file in `assets/data/queries/`, and compares the counts with `tests/query_counts.json`. A read query gives a number of rows. An update gives the numbers of added and removed triples. |
+
+The record `tests/query_counts.json` also holds the test value for each parameter of a query template. After a change of the data or of a query, read the difference. If the new count is correct, run the script with `--update` and commit the record. The script needs `pip install pyoxigraph`.
+
 ## The Playground copy
 
 The OntoGSN repository holds a filtered copy of the Workbench in `docs/playground/`. The script `development/dev_tools/playground_sync.py` in that repository makes the copy. It replaces the ontology with the ontology of the OntoGSN release, and it leaves out the audio, video, image and terminal panes.
