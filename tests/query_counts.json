@@ -1,4 +1,16 @@
 {
+  "RL-GSN-assumption_invalidation.rq": {
+    "added": 1,
+    "removed": 0
+  },
+  "RL-GSN-contradictory_goal_truth.rq": {
+    "added": 1,
+    "removed": 1
+  },
+  "RL-GSN-solution_propagation_false.rq": {
+    "added": 1,
+    "removed": 0
+  },
   "create_gsn_element.sparql": {
     "added": 4,
     "params": {
@@ -125,21 +137,12 @@
   "read_welcomeDoc.sparql": {
     "rows": 1
   },
-  "rule_assumptionInvalidation.sparql": {
-    "rows": 2
-  },
   "rule_checkLoadWeight.sparql": {
     "after": [
       "update_box_on.sparql",
       "update_luggage_on.sparql"
     ],
     "rows": 1
-  },
-  "rule_truthContradiction.sparql": {
-    "rows": 2
-  },
-  "rule_untrueSolution.sparql": {
-    "rows": 2
   },
   "update_box_off.sparql": {
     "added": 0,
@@ -188,6 +191,9 @@
   },
   "visualize_undev_nodes.sparql": {
     "rows": 10
+  },
+  "visualize_untrue_nodes.sparql": {
+    "rows": 2
   },
   "visualize_valid_nodes.sparql": {
     "rows": 9

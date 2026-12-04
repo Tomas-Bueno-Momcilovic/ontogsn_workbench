@@ -244,6 +244,9 @@ class GraphApp {
     await this._syncRulesFromStore(seq);
     if (seq !== this._renderSeq) return;
 
+    await this._refreshMarks(seq);
+    if (seq !== this._renderSeq) return;
+
     await this._buildModulesBar(this._activeModuleIri);
 
     exposeForDebug("graphCtl", this.graphCtl);
@@ -262,15 +265,34 @@ class GraphApp {
       try {
         const on = await this._ruleIsOn(el);
         if (seq !== this._renderSeq) return;
-        if (el.checked === on) continue;
-
         el.checked = on;
-        if (!on) continue;
+      } catch (err) {
+        console.warn("[GraphApp] rule state query failed:", err);
+      }
+    }
+  }
 
-        // Show the marks of the rule again. The update queries already ran.
-        const cls = el.getAttribute("data-class") || "overlay";
-        const raw = el.getAttribute("data-queries") ?? el.getAttribute("data-query") ?? "";
+  // A check box with data-class marks the elements that its read queries give.
+  // An update can change these elements, so each check box that is on reads them again:
+  // after each render, and after a check box goes off. The update queries do not run again.
+  async _refreshMarks(seq = this._renderSeq) {
+    const host = this.rootEl;
+    if (!host || !this.queries) return;
 
+    const boxes = [...host.querySelectorAll('input[type="checkbox"][data-class]')];
+
+    for (const el of boxes) {
+      this.overlays.delete(el.getAttribute("data-class") || "overlay");
+    }
+    this._reapplyOverlays();
+
+    for (const el of boxes) {
+      if (!el.checked) continue;
+
+      const cls = el.getAttribute("data-class") || "overlay";
+      const raw = el.getAttribute("data-queries") ?? el.getAttribute("data-query") ?? "";
+
+      try {
         for (const path of splitTokens(raw)) {
           const text = await fetchText(path, { cache: "no-store", bust: true });
           if (isUpdateQuery(text)) continue;
@@ -280,7 +302,7 @@ class GraphApp {
           await this._handleQueryResult(res, cls);
         }
       } catch (err) {
-        console.warn("[GraphApp] rule state query failed:", err);
+        console.warn("[GraphApp] marks of a check box failed:", err);
       }
     }
   }
@@ -597,12 +619,12 @@ class GraphApp {
             await this.run(deletePath, cls);
           }
 
-          this.overlays.set(cls, new Set());
-          this._reapplyOverlays();
-
           if (cls === "collection") {
             this.graphCtl?.clearCollections?.();
           }
+
+          // Another check box can have the same class, and its marks stay.
+          await this._refreshMarks();
 
           if (eventName) {
             this.bus.emit(eventName, { active: false });
