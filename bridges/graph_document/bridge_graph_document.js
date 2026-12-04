@@ -2,6 +2,7 @@ import queries from "@core/queries.js";
 import panes from "@core/panes.js";
 import { bus } from "@core/events.js";
 import { PATHS } from "@rdf/config.js";
+import { fillTemplate, asLiteral } from "@rdf/sparql.js";
 import { fetchText, mountTemplate } from "@core/utils.js";
 
 const BRIDGE_CSS = new URL("./bridgeGraphDocument.css", import.meta.url);
@@ -64,13 +65,11 @@ async function loadQueryText(path) {
   return fetchText(path);
 }
 
+// Each parameter of the two link templates is a string literal.
 function substTemplate(tmpl, vars) {
-  let q = String(tmpl);
-  for (const [k, v] of Object.entries(vars)) {
-    // Use JSON.stringify so quotes are safe in SPARQL strings
-    q = q.replaceAll(`{{${k}}}`, JSON.stringify(v ?? ""));
-  }
-  return q;
+  const params = {};
+  for (const [k, v] of Object.entries(vars)) params[k] = asLiteral(String(v ?? ""));
+  return fillTemplate(tmpl, params);
 }
 
 async function runSelectQueryText(qText, source = "bridge:inline") {
@@ -180,9 +179,7 @@ async function refreshDocLinkIndex({ applyToGraph = true } = {}) {
 
   let rows = [];
   try {
-    const tmpl = await loadQueryText(CFG.qDocLinkIndex);
-    // no template vars needed; but substTemplate is harmless if you later add {{DOC_PATH}}
-    const q = substTemplate(tmpl, {});
+    const q = await loadQueryText(CFG.qDocLinkIndex);
     rows = await runSelectQueryText(q, CFG.qDocLinkIndex);
   } catch (e) {
     console.warn("[bridge] docLinkIndex query not available or failed:", e);

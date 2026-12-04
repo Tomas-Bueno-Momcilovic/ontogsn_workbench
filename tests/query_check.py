@@ -44,8 +44,8 @@ QUERY_EXTENSIONS = (".sparql", ".rq")
 # The words that start a SPARQL update, as in core/rdf/sparql.js.
 UPDATE_KEYWORDS = {"INSERT", "DELETE", "WITH", "LOAD", "CREATE", "DROP", "CLEAR", "COPY", "MOVE", "ADD"}
 
-# The three parameter styles of the query templates.
-PARAMETER = re.compile(r"\{\{(\w+)\}\}|__([A-Z][A-Z_]*)__|\$\{(\w+)\}")
+# A parameter of a query template.
+PARAMETER = re.compile(r"\{\{(\w+)\}\}")
 
 # The first VALUES block of a query, with its row or rows.
 VALUES_BLOCK = re.compile(r"(\bVALUES\s*(?:\([^)]*\)|\?\w+)\s*\{)[^}]*(\})")
@@ -104,7 +104,7 @@ def first_keyword(text):
 
 def fill(text, params, name):
     def replace(match):
-        key = match.group(1) or match.group(2) or match.group(3)
+        key = match.group(1)
         if key not in params:
             raise ValueError("%s has the parameter %s, and the record gives no value for it" % (name, key))
         return params[key]

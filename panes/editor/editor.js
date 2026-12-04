@@ -1,9 +1,5 @@
-import {
-  mountTemplate,
-  fetchText,
-  resolveEl,
-  turtleEscapeLiteral
-} from "@core/utils.js";
+import { mountTemplate, fetchText, resolveEl } from "@core/utils.js";
+import { turtleEscapeLiteral } from "@rdf/sparql.js";
 
 // module-relative URLs (works on localhost + GH Pages)
 const HTML = new URL("./editor.html", import.meta.url);

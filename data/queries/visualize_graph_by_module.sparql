@@ -5,7 +5,7 @@ PREFIX ex:   <https://example.org/car-demo#>
 
 SELECT DISTINCT ?s ?p ?o ?typeS ?typeO
 WHERE {
-    BIND(<{{MODULE_IRI}}> AS ?mod)
+    BIND({{MODULE_IRI}} AS ?mod)
     ?mod gsn:contains+ ?s .
     ?s ?p ?o .
     OPTIONAL { ?s a ?typeS . }

@@ -3,7 +3,7 @@ PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
 PREFIX schema: <http://schema.org/>
 
 SELECT ?lang ?filePath WHERE {
-  BIND(<${solutionIri}> AS ?sol)
+  BIND({{SOLUTION_IRI}} AS ?sol)
 
   ?sol gsn:refersTo ?code .
   ?code a gsnaug:ArtefactPart ;

@@ -1,4 +1,5 @@
 import { bus } from "@core/events.js";
+import { fillTemplate, asLiteral } from "@rdf/sparql.js";
 import {
   escapeHtml,
   fetchText,
@@ -116,7 +117,7 @@ export async function handleDocEntityClick(tag, targetEl) {
   const qPath = "@data/queries/read_documentEntity.sparql";
   let queryText = await fetchText(qPath);
 
-  queryText = queryText.replaceAll("__TAG__", JSON.stringify(String(tag)));
+  queryText = fillTemplate(queryText, { TAG: asLiteral(String(tag)) });
   const rows = await queries.selectBindings(queryText);
 
   showDocEntityTooltip(targetEl, tag, rows);

@@ -1,5 +1,5 @@
 import { resolveEl, splitTokens, exposeForDebug, fetchText } from "@core/utils.js";
-import { isUpdateQuery } from "@rdf/sparql.js";
+import { isUpdateQuery, fillTemplate, asIri } from "@rdf/sparql.js";
 
 import { DEFAULT_GRAPH_RENDER_OPTS } from "./graph.config.js";
 import { visualizeSPO } from "./graph.renderer.js";
@@ -375,9 +375,7 @@ class GraphApp {
 
     const tmpl = await fetchText(this.paths.q.visualizeByMod);
 
-    let q = tmpl;
-    q = q.replaceAll("<{{MODULE_IRI}}>", `<${iri}>`);
-    q = q.replaceAll("{{MODULE_IRI}}", `<${iri}>`);
+    const q = fillTemplate(tmpl, { MODULE_IRI: asIri(iri) });
 
     await this.runInline(q, null, { source: this.paths.q.visualizeByMod });
   }
@@ -459,7 +457,7 @@ class GraphApp {
         if (!iri || !this.graphCtl) return;
 
         const tmpl = await fetchText(this.paths.q.propCtx);
-        const q = tmpl.replaceAll("{{CTX_IRI}}", `<${iri}>`);
+        const q = fillTemplate(tmpl, { CTX_IRI: asIri(iri) });
 
         const { rows } = await this.queries.runText(q, { source: this.paths.q.propCtx });
         const ids = (rows ?? []).map((r) => r.nodeIRI).filter(Boolean);
@@ -476,7 +474,7 @@ class GraphApp {
         if (!iri || !this.graphCtl) return;
 
         const tmpl = await fetchText(this.paths.q.propDef);
-        const q = tmpl.replaceAll("{{DFT_IRI}}", `<${iri}>`);
+        const q = fillTemplate(tmpl, { DFT_IRI: asIri(iri) });
 
         const { rows } = await this.queries.runText(q, { source: this.paths.q.propDef });
         const ids = (rows ?? []).map((r) => r.hitIRI).filter(Boolean);

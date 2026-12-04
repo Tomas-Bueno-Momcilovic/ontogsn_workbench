@@ -1,11 +1,5 @@
-import {
-  mountTemplate,
-  downloadText,
-  resolveEl,
-  readFileText,
-  turtleEscapeLiteral,
-  turtleEscapeMultilineLiteral
-} from "@core/utils.js";
+import { mountTemplate, downloadText, resolveEl, readFileText } from "@core/utils.js";
+import { turtleEscapeLiteral, turtleEscapeMultilineLiteral } from "@rdf/sparql.js";
 
 // module-relative URLs (works on localhost + GH Pages)
 const HTML = new URL("./converter.html", import.meta.url);

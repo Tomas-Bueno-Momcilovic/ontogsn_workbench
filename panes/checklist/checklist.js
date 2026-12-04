@@ -1,4 +1,5 @@
 import { bus as coreBus } from "@core/events.js";
+import { fillTemplate, asIri, asLiteral } from "@rdf/sparql.js";
 
 import {
   mountTemplate,
@@ -8,11 +9,9 @@ import {
   shortenIri,
   safeInvoke,
   splitTokens,
-  applyTemplate,
   asBool,
   asBoolText,
-  pickBindingValue,
-  sparqlIri
+  pickBindingValue
 } from "@core/utils.js";
 
 const HTML = new URL("./checklist.html", import.meta.url);
@@ -93,17 +92,11 @@ async function getUpdateDoneTemplate() {
 
 // One call for all the goals, so that the other panes hear store:changed one time.
 async function updateDoneInStore(goalIris, doneBool) {
-  const lit = doneBool
-    ? `"true"^^<http://www.w3.org/2001/XMLSchema#boolean>`
-    : `"false"^^<http://www.w3.org/2001/XMLSchema#boolean>`;
-
   const tpl = await getUpdateDoneTemplate();
 
   const operations = [];
   for (const goalIri of goalIris) {
-    const subj = sparqlIri(goalIri);
-    if (!subj) throw new Error("updateDoneInStore: missing goal IRI");
-    operations.push(applyTemplate(tpl, { SUBJ: subj, LIT: lit }).trim());
+    operations.push(fillTemplate(tpl, { SUBJ: asIri(goalIri), LIT: asLiteral(!!doneBool) }).trim());
   }
   if (!operations.length) return;
 

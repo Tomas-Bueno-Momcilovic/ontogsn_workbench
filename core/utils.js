@@ -74,13 +74,6 @@ export function pickBindingValue(row, name, fallback = "") {
   return cell?.value ?? fallback;
 }
 
-export function sparqlIri(iri) {
-  const s = String(iri ?? "").trim();
-  if (!s) return "";
-  if (/[<>\s]/.test(s)) throw new Error(`Invalid IRI for SPARQL: ${s}`);
-  return `<${s}>`;
-}
-
 const _onceTextCache = new Map(); // key: resolved URL -> text
 
 // Fetch a file one time for each page load, then answer from memory.
@@ -276,35 +269,6 @@ export function readFileText(file, { encoding = "utf-8" } = {}) {
     reader.onload  = () => resolve(String(reader.result ?? ""));
     reader.readAsText(file, encoding);
   });
-}
-
-export function turtleEscapeLiteral(str) {
-  return String(str)
-    .replace(/(["\\])/g, "\\$1")
-    .replace(/\r/g, "\\r")
-    .replace(/\n/g, "\\n")
-    .replace(/\t/g, "\\t");
-}
-
-// For a """long""" literal. A line break can stay, but a backslash and a quote cannot:
-// a backslash starts an escape, and a quote at the end runs into the closing quotes.
-export function turtleEscapeMultilineLiteral(str) {
-  return String(str).replace(/(["\\])/g, "\\$1");
-}
-
-export function applyTemplate(template, values) {
-  let out = String(template ?? "");
-  const obj = values ?? {};
-  for (const [rawKey, rawVal] of Object.entries(obj)) {
-    // Escape key for regex safety
-    const key = String(rawKey).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const re  = new RegExp(`{{${key}}}`, "g");
-    const val = String(rawVal ?? "");
-
-    // Use function replacement so "$1", "$&", etc in val are NOT treated specially
-    out = out.replace(re, () => val);
-  }
-  return out;
 }
 
 export function shortenIri(iriOrLabel) {

@@ -1,4 +1,5 @@
 import { bus as coreBus } from "@core/events.js";
+import { fillTemplate, asIri } from "@rdf/sparql.js";
 
 import {
   mountTemplate,
@@ -68,7 +69,7 @@ function setErrorHtml(solutionIri, err) {
 async function fetchCodeMeta(solutionIri) {
   const raw = await fetchText(CODE_SOLUTION_QUERY);
 
-  const query = raw.replaceAll("${solutionIri}", solutionIri);
+  const query = fillTemplate(raw, { SOLUTION_IRI: asIri(solutionIri) });
   const bindings = await _queries.selectBindings(query);
 
   if (!bindings || !bindings.length) {

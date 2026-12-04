@@ -1,11 +1,11 @@
 import { bus as coreBus } from "@core/events.js";
+import { fillTemplate, asIris, asLiteral } from "@rdf/sparql.js";
 
 import {
   mountTemplate,
   resolveEl,
   fetchTextCached,
   escapeHtml,
-  sparqlIri,
   safeInvoke
 } from "@core/utils.js";
 
@@ -64,32 +64,22 @@ async function loadQueryText(path) {
 async function makeContextQuery(words) {
   const tpl = await loadQueryText(Q_CONTEXT);
 
-  const pats = words.map(escapeRegexLiteral);
+  // One regular expression that matches each word. The query tests it against the
+  // IRI, the label, the identifier and the statement of an element.
+  const pattern = words.map(escapeRegexLiteral).join("|");
 
-  const rx = pats.map(p => {
-    const s = JSON.stringify(p); // safe SPARQL string literal
-    return [
-      `regex(str(?s), ${s}, "i")`,
-      `regex(str(?label), ${s}, "i")`,
-      `regex(str(?id), ${s}, "i")`,
-      `regex(str(?statement), ${s}, "i")`,
-    ].join(" || ");
-  }).join(" || ");
-
-  return tpl.replaceAll("__RX__", rx || "true");
+  return fillTemplate(tpl, { PATTERN: asLiteral(pattern) });
 }
 
 async function makeNeighborhoodQuery(ids) {
   const tpl = await loadQueryText(Q_NEIGH);
 
-  // ensure valid IRIs for SPARQL VALUES
-  const vals = ids
+  // With no subject, the VALUES block is empty and the query gives no row.
+  const subjects = ids
     .map(s => String(s ?? "").trim())
-    .filter(Boolean)
-    .map(sparqlIri)
-    .join(" ");
+    .filter(Boolean);
 
-  return tpl.replaceAll("__VALS__", vals || "<urn:dummy>");
+  return fillTemplate(tpl, { SUBJECTS: asIris(subjects) });
 }
 
 async function gatherContext(question) {

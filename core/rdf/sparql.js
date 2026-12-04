@@ -63,3 +63,63 @@ export function shortenIri(iriOrLabel) {
     return String(iriOrLabel).replace(/^.*[#/]/, "");
   }
 }
+
+// --- Terms in query text ---------------------------------------------------
+
+function iriText(value) {
+  const s = String(value ?? "").trim();
+  if (!s) throw new Error("A query parameter needs an IRI, and the value is empty.");
+  if (/[<>"{}|^`\\\s]/.test(s)) throw new Error(`Not a valid IRI for a query: ${s}`);
+  return `<${s}>`;
+}
+
+// The text between the quotes of a "short" literal, in Turtle and in SPARQL.
+export function turtleEscapeLiteral(str) {
+  return String(str)
+    .replace(/(["\\])/g, "\\$1")
+    .replace(/\r/g, "\\r")
+    .replace(/\n/g, "\\n")
+    .replace(/\t/g, "\\t");
+}
+
+// For a """long""" literal. A line break can stay, but a backslash and a quote cannot:
+// a backslash starts an escape, and a quote at the end runs into the closing quotes.
+export function turtleEscapeMultilineLiteral(str) {
+  return String(str).replace(/(["\\])/g, "\\$1");
+}
+
+function literalText(value) {
+  if (typeof value === "boolean") return value ? "true" : "false";
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  return `"${turtleEscapeLiteral(value ?? "")}"`;
+}
+
+// --- Query templates -------------------------------------------------------
+
+// A query template names a parameter as {{NAME}}. The caller gives each value with its
+// kind, and the kind decides the escape:
+//   asIri(v)       <v>. An empty value or a character that an IRI cannot hold is an error.
+//   asIris(list)   the IRIs with a space between them, for a VALUES block.
+//   asLiteral(v)   "v" with escapes. A boolean gives true or false, a number its digits.
+export const asIri = (value) => ({ kind: "iri", value });
+export const asIris = (values) => ({ kind: "iris", value: values });
+export const asLiteral = (value) => ({ kind: "literal", value });
+
+function termText(param, name) {
+  switch (param?.kind) {
+    case "iri": return iriText(param.value);
+    case "iris": return Array.from(param.value ?? [], iriText).join(" ");
+    case "literal": return literalText(param.value);
+    default:
+      throw new Error(`fillTemplate: the value of ${name} needs asIri(), asIris() or asLiteral()`);
+  }
+}
+
+// Replace each {{NAME}} of the template. A parameter with no value is an error.
+// A value that the template does not name has no effect.
+export function fillTemplate(template, params = {}) {
+  return String(template ?? "").replace(/\{\{(\w+)\}\}/g, (whole, name) => {
+    if (!(name in params)) throw new Error(`fillTemplate: no value for the parameter ${name}`);
+    return termText(params[name], name);
+  });
+}

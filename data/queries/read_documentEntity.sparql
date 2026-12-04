@@ -5,39 +5,39 @@ SELECT DISTINCT ?entity ?s ?p ?o
 WHERE {
   {
     ?entity schema:identifier ?id .
-    FILTER(LCASE(STR(?id)) = LCASE(__TAG__))
+    FILTER(LCASE(STR(?id)) = LCASE({{TAG}}))
   }
   UNION
   {
     ?entity a ?class .
     FILTER(
-      STRENDS(STR(?entity), CONCAT("#", __TAG__)) ||
-      STRENDS(STR(?entity), CONCAT("/", __TAG__))
+      STRENDS(STR(?entity), CONCAT("#", {{TAG}})) ||
+      STRENDS(STR(?entity), CONCAT("/", {{TAG}}))
     )
   }
   UNION
   {
     ?entity schema:name ?name .
-    FILTER(LCASE(STR(?name)) = LCASE(__TAG__))
+    FILTER(LCASE(STR(?name)) = LCASE({{TAG}}))
   }
   UNION
   {
     ?entity schema:identifier ?id .
-    FILTER(CONTAINS(LCASE(STR(?id)), LCASE(__TAG__)))
+    FILTER(CONTAINS(LCASE(STR(?id)), LCASE({{TAG}})))
     FILTER NOT EXISTS {
       ?exact schema:identifier ?exactId .
-      FILTER(LCASE(STR(?exactId)) = LCASE(__TAG__))
+      FILTER(LCASE(STR(?exactId)) = LCASE({{TAG}}))
     }
     FILTER NOT EXISTS {
       ?exact a ?exactClass .
       FILTER(
-        STRENDS(STR(?exact), CONCAT("#", __TAG__)) ||
-        STRENDS(STR(?exact), CONCAT("/", __TAG__))
+        STRENDS(STR(?exact), CONCAT("#", {{TAG}})) ||
+        STRENDS(STR(?exact), CONCAT("/", {{TAG}}))
       )
     }
     FILTER NOT EXISTS {
       ?exact schema:name ?exactName .
-      FILTER(LCASE(STR(?exactName)) = LCASE(__TAG__))
+      FILTER(LCASE(STR(?exactName)) = LCASE({{TAG}}))
     }
   }
 
