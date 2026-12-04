@@ -1,0 +1,25 @@
+# The code format of the Workbench, as ARCHITECTURE.md gives it.
+# An editor with EditorConfig support applies these values when it saves a file.
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Two spaces at the end of a line are a line break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+[*.py]
+indent_size = 4
+
+# Third-party files and the copies from OntoGSN stay as they are at their source.
+[{vendor/**,data/ontologies/ontogsn.ttl,data/queries/*.rq}]
+charset = unset
+indent_style = unset
+indent_size = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset

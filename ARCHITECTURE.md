@@ -66,7 +66,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Cleanup | `_unsubs` arrays, an `AbortController` for DOM listeners, sequence counters against late results. | `core/panes.js` |
 | View controller | A view returns an object with `fit` and `destroy`, plus its own methods. | `panes/graph/graph.renderer.js` |
 | Theme | Colors are CSS variables, and `html[data-theme="dark"]` sets the dark values. A pane uses the variables, not a fixed color. The page colors are in the core style sheet. A pane style sheet defines only the colors of its own notation, for example the GSN node colors. | `core/app.css`, `panes/graph/graph.css` |
-| Code format | 2 spaces, double quotes, semicolons, `// --- section ---` dividers, `_name` for private module state. | All files |
+| Code format | 2 spaces, double quotes, semicolons, `// --- section ---` dividers, `_name` for private module state. The file `.editorconfig` gives the indent, the character set and the end of a file to the editor. | All files |
 | Commit message | `<Area>: <what changed>` in plain English. | "Graph pane: take the state of the overload rule from the store" |
 
 ## Rules
