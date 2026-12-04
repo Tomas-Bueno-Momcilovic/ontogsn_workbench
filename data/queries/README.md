@@ -4,7 +4,7 @@ This directory contains all the SPARQL queries used by the frontend application 
 
 | Query | Purpose |
 | :--- | :--- |
-| `delete_defeater_overloadedCar.sparql` | **Deletes** the challenge that `write_defeater_overloadedCar.sparql` inserts. |
+| `delete_defeater_overloadedCar.sparql` | **Deletes** the challenge that `write_defeater_overloadedCar.sparql` inserts, and the `gsn:inDoubt` and `gsn:defeated` values of the goal that it challenges. |
 | `list_modules.sparql` | **Selects** all `gsn:Module` instances and their labels, used to populate the module selection bar at the bottom of the UI. |
 | `propagate_context.sparql` | **Selects** all nodes that are supported by (or are descendants of) a top-level element that is in the context of a specific IRI. Used for highlighting the graph. |
 | `propagate_defeater.sparql` | **Selects** all nodes in the hierarchy that are affected by a specific `gsn:Defeater`, traversing up the `supportedBy` chain from the challenged goal. |
@@ -21,6 +21,8 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `update_box_on.sparql` | **Inserts** the `ex:isActiveLoad` property for the roof box part, marking it as active for weight calculations. |
 | `update_luggage_off.sparql` | **Deletes** the `ex:isActiveLoad` property from the luggage part, marking it as inactive. |
 | `update_luggage_on.sparql` | **Inserts** the `ex:isActiveLoad` property for the luggage part, marking it as active. |
+| `visualize_defeated_nodes.sparql` | **Selects** all nodes that are marked as `gsn:defeated true` for highlighting. |
+| `visualize_doubt_nodes.sparql` | **Selects** all nodes that are marked as `gsn:inDoubt true` for highlighting. |
 | `visualize_graph_by_module.sparql` | A template query to **select** all visualizable triples (`?s ?p ?o`) that belong to a specific `gsn:Module`. |
 | `visualize_graph.sparql` | **Selects** all core GSN triples (supportedBy, inContextOf, challenges) to render the entire assurance case graph. |
 | `visualize_invalid_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:valid false` for highlighting. |
@@ -28,7 +30,7 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `visualize_untrue_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:true false` for highlighting. |
 | `visualize_undev_nodes.sparql` | **Selects** all nodes that are considered undeveloped, either by being explicitly marked or by being a Goal/Strategy with no further support. |
 | `visualize_valid_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:valid true` for highlighting. |
-| `write_defeater_overloadedCar.sparql` | **Inserts** a goal that challenges the goal G1.2 (`gsn:challenges`), if the active load on the roof is above the limit. The query does not assert `gsn:Defeater`, because OntoGSN infers that class for a goal that challenges. |
+| `write_defeater_overloadedCar.sparql` | **Inserts** a goal that challenges the goal G1.2 (`gsn:challenges`), if the active load on the roof is above the limit. The new goal is true (`gsn:true true`), so the rule `RL-GSN-challenge_doubt.rq` puts G1.2 in doubt. The query does not assert `gsn:Defeater`, because OntoGSN infers that class for a goal that challenges. |
 
 ## Queries of OntoGSN
 
@@ -39,6 +41,8 @@ A write query (`WQ`) holds its parameters in its first `VALUES` block, with one 
 | Query | Purpose |
 | :--- | :--- |
 | `RL-GSN-assumption_invalidation.rq` | Rule. **Sets** `gsn:valid false` on each element that is in the context of an invalid `gsn:Assumption`. |
+| `RL-GSN-challenge_defeat.rq` | Rule. **Sets** `gsn:defeated true` on each element that a valid `gsn:Solution` challenges. |
+| `RL-GSN-challenge_doubt.rq` | Rule. **Sets** `gsn:inDoubt true` on each element that a true goal challenges. |
 | `RL-GSN-contradictory_goal_truth.rq` | Rule. **Sets** `gsn:valid false` on each true element that has a false goal as its support. |
 | `RL-GSN-solution_propagation_false.rq` | Rule. **Sets** `gsn:true false` on each element that has a false `gsn:Solution` as its support. |
 | `WQ-GSN-create_goal_under_parent.rq` | **Inserts** a goal below an element. |

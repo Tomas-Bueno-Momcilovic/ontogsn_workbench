@@ -27,6 +27,16 @@
             not true
         </label>
 
+        <label class="gsn-chip" title="Mark the elements that a challenge puts in doubt">
+            <input type="checkbox" data-query="@data/queries/visualize_doubt_nodes.sparql" data-class="doubt">
+            in doubt
+        </label>
+
+        <label class="gsn-chip" title="Mark the elements that a challenge defeats">
+            <input type="checkbox" data-query="@data/queries/visualize_defeated_nodes.sparql" data-class="defeated">
+            defeated
+        </label>
+
         <label class="gsn-chip" title="Mark the goals that are undeveloped">
             <input type="checkbox" data-query="@data/queries/visualize_undev_nodes.sparql" data-class="undev">
             undeveloped
@@ -62,6 +72,20 @@
             <input type="checkbox" data-queries="@data/queries/RL-GSN-solution_propagation_false.rq;
                     @data/queries/visualize_untrue_nodes.sparql" data-class="untrue">
             Untrue solution
+        </label>
+
+        <label class="gsn-chip"
+            title="OntoGSN rule RL-GSN-challenge_doubt: an element that a true goal challenges is in doubt">
+            <input type="checkbox" data-queries="@data/queries/RL-GSN-challenge_doubt.rq;
+                    @data/queries/visualize_doubt_nodes.sparql" data-class="doubt">
+            Challenge doubt
+        </label>
+
+        <label class="gsn-chip"
+            title="OntoGSN rule RL-GSN-challenge_defeat: an element that a valid solution challenges is defeated">
+            <input type="checkbox" data-queries="@data/queries/RL-GSN-challenge_defeat.rq;
+                    @data/queries/visualize_defeated_nodes.sparql" data-class="defeated">
+            Challenge defeat
         </label>
 
         <label class="gsn-chip"><input type="checkbox" data-queries="@data/queries/rule_checkLoadWeight.sparql;
@@ -172,6 +196,24 @@
                         </g>
                     </svg>
                     not true
+                </span>
+
+                <span class="gsn-key-item">
+                    <svg class="gsn-legend-node" viewBox="0 0 80 36" aria-hidden="true">
+                        <g class="gsn-node doubt">
+                            <rect x="4" y="4" width="72" height="28"></rect>
+                        </g>
+                    </svg>
+                    in doubt
+                </span>
+
+                <span class="gsn-key-item">
+                    <svg class="gsn-legend-node" viewBox="0 0 80 36" aria-hidden="true">
+                        <g class="gsn-node defeated">
+                            <rect x="4" y="4" width="72" height="28"></rect>
+                        </g>
+                    </svg>
+                    defeated
                 </span>
 
                 <span class="gsn-key-item">

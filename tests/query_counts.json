@@ -3,6 +3,24 @@
     "added": 1,
     "removed": 0
   },
+  "RL-GSN-challenge_defeat.rq": {
+    "added": 0,
+    "after": [
+      "update_box_on.sparql",
+      "update_luggage_on.sparql",
+      "write_defeater_overloadedCar.sparql"
+    ],
+    "removed": 0
+  },
+  "RL-GSN-challenge_doubt.rq": {
+    "added": 1,
+    "after": [
+      "update_box_on.sparql",
+      "update_luggage_on.sparql",
+      "write_defeater_overloadedCar.sparql"
+    ],
+    "removed": 0
+  },
   "RL-GSN-contradictory_goal_truth.rq": {
     "added": 1,
     "removed": 1
@@ -71,9 +89,10 @@
     "after": [
       "update_box_on.sparql",
       "update_luggage_on.sparql",
-      "write_defeater_overloadedCar.sparql"
+      "write_defeater_overloadedCar.sparql",
+      "RL-GSN-challenge_doubt.rq"
     ],
-    "removed": 7
+    "removed": 9
   },
   "list_modules.sparql": {
     "rows": 4
@@ -215,6 +234,25 @@
     "added": 1,
     "removed": 1
   },
+  "visualize_defeated_nodes.sparql": {
+    "after": [
+      "update_box_on.sparql",
+      "update_luggage_on.sparql",
+      "write_defeater_overloadedCar.sparql",
+      "RL-GSN-challenge_doubt.rq",
+      "RL-GSN-challenge_defeat.rq"
+    ],
+    "rows": 0
+  },
+  "visualize_doubt_nodes.sparql": {
+    "after": [
+      "update_box_on.sparql",
+      "update_luggage_on.sparql",
+      "write_defeater_overloadedCar.sparql",
+      "RL-GSN-challenge_doubt.rq"
+    ],
+    "rows": 1
+  },
   "visualize_graph.sparql": {
     "rows": 57
   },
@@ -240,7 +278,7 @@
     "rows": 9
   },
   "write_defeater_overloadedCar.sparql": {
-    "added": 7,
+    "added": 8,
     "after": [
       "update_box_on.sparql",
       "update_luggage_on.sparql"
