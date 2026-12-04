@@ -85,11 +85,11 @@ To use the web app with your data [³](#footnote-id), follow the steps below:
 ```js
 // PREFIXES
 // --OntoGSN prefix (KEEP THIS)
-export const BASE_ONTO = "https://w3id.org/OntoGSN/ontology#";
+const BASE_ONTO = "https://w3id.org/OntoGSN/ontology#";
 // --Assurance case prefix (REPLACE THIS)
-export const BASE_CASE = "https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#";
+const BASE_CASE = "https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#";
 // --Domain ontology prefix (REPLACE THIS)
-export const BASE_CAR  = "https://example.org/car-demo#";
+const BASE_CAR  = "https://example.org/car-demo#";
 
 // FILE PATHS
 export const PATHS = {

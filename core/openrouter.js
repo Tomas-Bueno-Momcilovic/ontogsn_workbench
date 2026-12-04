@@ -5,7 +5,7 @@ export const OPENROUTER_CHAT_ENDPOINT =
 
 export const OPENROUTER_DEFAULT_MODEL = "openai/gpt-4o-mini";
 
-export const OPENROUTER_STORAGE_KEYS = {
+const OPENROUTER_STORAGE_KEYS = {
   apiKey: "ontogsn.chat.openrouter_api_key",
   model: "ontogsn.chat.openrouter_model",
 };

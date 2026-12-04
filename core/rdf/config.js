@@ -2,10 +2,10 @@
 export const MIME_TTL = "text/turtle";
 
 // Base IRIs / prefixes
-export const BASE_ONTO = "https://w3id.org/OntoGSN/ontology#";
-export const BASE_CASE = "https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#";
-export const BASE_CAR  = "https://example.org/car-demo#";
-export const BASE_CODE = "https://example.org/python-code#";
+const BASE_ONTO = "https://w3id.org/OntoGSN/ontology#";
+const BASE_CASE = "https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#";
+const BASE_CAR  = "https://example.org/car-demo#";
+const BASE_CODE = "https://example.org/python-code#";
 
 export const BASES = {
   onto: BASE_ONTO,

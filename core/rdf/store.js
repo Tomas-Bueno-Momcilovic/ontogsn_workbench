@@ -2,7 +2,6 @@ import init, { Store } from "https://cdn.jsdelivr.net/npm/oxigraph@0.5.2/web.js"
 import { MIME_TTL, DATASETS } from "@rdf/config.js";
 import { fetchText } from "@core/utils.js";
 
-let _store = null;
 let _initPromise = null;
 
 async function fetchTTL(pathOrUrl, { cache = "no-store", bust = true } = {}) {
@@ -34,17 +33,8 @@ export async function initStore({ cache = "no-store", bust = true } = {}) {
       }
     }
 
-    _store = store;
     return store;
   })();
 
   return _initPromise;
 }
-
-export function getStore() {
-  if (!_store) throw new Error("Store not initialized. Call initStore() first.");
-  return _store;
-}
-
-// Optional dev helper (only use if you need hot-reload reset)
-export function _resetStoreForDev() { _store = null; _initPromise = null; }

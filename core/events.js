@@ -1,4 +1,4 @@
-export function createEventBus() {
+function createEventBus() {
   const target = new EventTarget();
 
   function on(type, handler, options) {
