@@ -150,7 +150,8 @@ export async function renderModelView({ mount = null } = {}) {
     });
   }
 
-  // --- Overload propagation → color car parts + sync UI ------------------
+  // --- Overload propagation → color car parts ----------------------------
+  // The roof toggles follow the store, not the rule. syncFromStore() sets them.
 
   overloadEventListener = async (ev) => {
     const active = !!ev.detail?.active;
@@ -158,14 +159,6 @@ export async function renderModelView({ mount = null } = {}) {
 
     if (overloadWarningEl) {
       overloadWarningEl.style.display = active ? "block" : "none";
-    }
-
-    // Sync roof toggles from rule state
-    if (boxToggle && luggageToggle) {
-      boxToggle.checked = active;
-      luggageToggle.checked = active;
-      sceneCtl.setBoxVisible?.(active);
-      sceneCtl.setLuggageVisible?.(active);
     }
 
     if (!active) {
