@@ -7,6 +7,11 @@ export const NODE_H = 26;
 // With less, the fit uses the full height of the canvas, and the legend starts closed.
 export const MIN_GRAPH_H = 160;
 
+// The lowest and the highest scale of the zoom. The fit uses the same lowest scale, so the
+// view "All" of the example data fits a pane of 730 px.
+export const MIN_SCALE = 0.1;
+export const MAX_SCALE = 3;
+
 export const LAYOUT = {
   dx: 200,
   dy: 80,

@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import { MIN_GRAPH_H } from "./graph.config.js";
+import { MIN_GRAPH_H, MIN_SCALE, MAX_SCALE } from "./graph.config.js";
 
 export function requireChild(rootEl, selector, message = selector) {
   const el = rootEl.querySelector(selector);
@@ -329,7 +329,7 @@ export function highlightByIds({ nodeG, ctxG, defG, svg, ids, klass }) {
 // bottomInset gives the height at the bottom of the SVG that the fit leaves free.
 export function attachZoom(svg, viewport, svgNode, { bottomInset = () => 0 } = {}) {
   const zoom = d3.zoom()
-    .scaleExtent([0.25, 3])
+    .scaleExtent([MIN_SCALE, MAX_SCALE])
     .on("zoom", (ev) => {
       viewport.attr("transform", ev.transform);
     });
@@ -362,7 +362,7 @@ export function attachZoom(svg, viewport, svgNode, { bottomInset = () => 0 } = {
 
     const sx = (vw - pad * 2) / bbox.width;
     const sy = (vh - pad * 2) / bbox.height;
-    const s = Math.max(0.25, Math.min(2.5, Math.min(sx, sy)));
+    const s = Math.max(MIN_SCALE, Math.min(2.5, Math.min(sx, sy)));
 
     const tx = pad - bbox.x * s + (vw - (bbox.width * s + pad * 2)) / 2;
     const ty = pad - bbox.y * s + (vh - (bbox.height * s + pad * 2)) / 2;
