@@ -11,6 +11,7 @@ Interactive SVG renderer for OntoGSN/GSN graphs (DAG) using D3. Visualizes `supp
 - Toolbar check boxes for context/defeaters + overlay classes (valid/invalid/not true/in doubt/defeated/undeveloped/artefacts/rules)
 - Rule check boxes run one or more SPARQL queries. An OntoGSN rule (`RL-GSN-*.rq`) is an update, and the read query after it marks each element that has the flag of the rule. The store keeps the result of the rule until the page loads again
 - Each check box that is on reads its marks from the store again after each render
+- The button "Reset data" at the end of the Rules row loads the datasets again (`queries.reset()`), because a rule has no inverse. The rule check boxes then go off
 - Modules control to filter visualization per module
 - Legend box for the node and link kinds, which the user can close. In a low pane, the legend starts closed: the graph above the open legend has less than `MIN_GRAPH_H` (160 px, `graph.config.js`)
 - The view takes the size of the pane and fits again when the size changes

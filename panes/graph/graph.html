@@ -98,6 +98,13 @@
                 data-state-query="@data/queries/read_challenge_overloadedCar.sparql" data-class="rule" data-event="car:overloadChanged">
             Overloaded car
         </label>
+
+        <!-- A rule has no inverse. The button loads the data from the files again, and the
+             rule check boxes go off. -->
+        <button class="gsn-reset" type="button" data-act="reset-data"
+            title="Load the data again from the files. The results of the rules and the changes of the editor go away.">
+            Reset data
+        </button>
     </div>
 </div>
 

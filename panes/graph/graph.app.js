@@ -306,6 +306,32 @@ class GraphApp {
     }
   }
 
+  // Load the data again. The store then holds no result of a rule, so each rule check box
+  // goes off. The store change draws the graph again, and the marks follow the check boxes.
+  async _resetData(btn) {
+    const rules = [...this.rootEl.querySelectorAll(".gsn-graph-rules input[type=\"checkbox\"]")];
+
+    btn.disabled = true;
+    this._beginBusy();
+    try {
+      await this.queries.reset();
+
+      for (const el of rules) {
+        if (!el.checked) continue;
+        el.checked = false;
+
+        const eventName = el.getAttribute("data-event");
+        if (eventName) this.bus.emit(eventName, { active: false });
+      }
+      await this._refreshMarks();
+    } catch (err) {
+      console.error("[GraphApp] reset of the data failed:", err);
+    } finally {
+      btn.disabled = false;
+      this._endBusy();
+    }
+  }
+
   // A rule with no data-state-query is on after its queries ran.
   async _ruleIsOn(el) {
     const path = el.getAttribute("data-state-query");
@@ -563,6 +589,11 @@ class GraphApp {
       if (!target) return;
 
       const act = target.closest("[data-act]");
+      if (act?.dataset?.act === "reset-data") {
+        void this._resetData(act);
+        return;
+      }
+
       if (act?.dataset?.act === "toggle-key") {
         this.rootEl.classList.toggle("gsn-key-collapsed");
         this._syncKeyToggle();

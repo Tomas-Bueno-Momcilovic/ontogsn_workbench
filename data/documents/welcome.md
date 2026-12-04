@@ -20,6 +20,8 @@ The rule **Challenge doubt** is a rule of OntoGSN. It found that a true goal cha
 
 The rule **Challenge defeat** runs two rules of OntoGSN. One of them found that G1.2 is in doubt and that its challenge is a developed goal, and it defeated G1.2. The graph marks G1.2 as **defeated**.
 
+To start again, select **Reset data** at the end of the **Rules** row. The data is then the same as in the files.
+
 ## The screen
 
 | Area | Contents |

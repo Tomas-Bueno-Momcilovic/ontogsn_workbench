@@ -1,4 +1,4 @@
-import { initStore } from "@rdf/store.js";
+import { initStore, reloadStore } from "@rdf/store.js";
 import { createQueryService } from "@rdf/queryService.js";
 import { isUpdateQuery } from "@rdf/sparql.js";
 import { MIME_TTL } from "@rdf/config.js";
@@ -65,6 +65,17 @@ class QueriesApp {
     await this.init();
 
     this._store.load(String(turtleText ?? ""), { format: MIME_TTL, base_iri: base || undefined });
+    bus.emit("store:changed", { source });
+
+    return { kind: "update", source };
+  }
+
+  // Load the datasets again from their files. Each change of the session goes away, for
+  // example the result of a rule or of an editor action. The panes hear store:changed one time.
+  async reset({ source = "reset" } = {}) {
+    await this.init();
+
+    await reloadStore(this._store);
     bus.emit("store:changed", { source });
 
     return { kind: "update", source };
