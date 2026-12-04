@@ -128,6 +128,29 @@ export function ensureCss(href) {
   _cssLinked.add(key);
 }
 
+const _scripts = new Map();     // key: url.href -> Promise
+
+// Load a classic script one time. A pane calls it for a library that sets a global name,
+// so that the page does not fetch the library before the pane opens.
+export function ensureScript(src) {
+  const key = resolvePath(src);
+
+  if (!_scripts.has(key)) {
+    _scripts.set(key, new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = key;
+      el.onload = () => resolve();
+      el.onerror = () => {
+        _scripts.delete(key);
+        reject(new Error(`The script did not load: ${key}`));
+      };
+      document.head.appendChild(el);
+    }));
+  }
+
+  return _scripts.get(key);
+}
+
 /**
  * Convenience: ensureCss + mount template into root.
  */
@@ -244,11 +267,6 @@ export function bindingsToRows(iter) {
     rows.push(obj);
   }
   return rows;
-}
-
-export function highlightCode(root = document) {
-  if (!window.hljs) return;
-  root.querySelectorAll("pre code").forEach(block => window.hljs.highlightElement(block));
 }
 
 export function readFileText(file, { encoding = "utf-8" } = {}) {

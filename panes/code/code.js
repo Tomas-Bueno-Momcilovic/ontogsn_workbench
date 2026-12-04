@@ -6,7 +6,7 @@ import {
   escapeHtml,
   fetchText,
   resolvePath,
-  highlightCode
+  ensureScript
 } from "@core/utils.js";
 
 const HTML = new URL("./code.html", import.meta.url);
@@ -17,6 +17,11 @@ const TARGET_SOLUTION_IRI =
   "https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#Sn11";
 
 const CODE_SOLUTION_QUERY = "@data/queries/read_solutionWithCode.sparql";
+
+// highlight.js is a classic script that sets window.hljs. Only this pane uses it,
+// so the pane loads it. The two style sheets of its themes are in index.html,
+// because core/dark_mode.js switches them.
+const HIGHLIGHT_JS = "@vendor/highlight.min.js";
 
 // --- module state ----------------------------------------------------------
 let _root = null;
@@ -35,11 +40,18 @@ function setStatus(msg = "") {
   if (_statusEl) _statusEl.textContent = msg;
 }
 
-function setCodeHtml(codeLanguage, codeText) {
+async function setCodeHtml(codeLanguage, codeText) {
   if (!_codeBox) return;
   _codeBox.innerHTML =
     `<pre class="code-block"><code class="language-${escapeHtml(codeLanguage)}">${escapeHtml(codeText)}</code></pre>`;
-  highlightCode(_codeBox);
+
+  // The code shows without colors if the library does not load.
+  try {
+    await ensureScript(HIGHLIGHT_JS);
+    _codeBox?.querySelectorAll("pre code").forEach(block => window.hljs.highlightElement(block));
+  } catch (err) {
+    console.warn("[code] no syntax colors:", err);
+  }
 }
 
 function setErrorHtml(solutionIri, err) {
@@ -104,7 +116,7 @@ async function render(solutionIri) {
     const codeText = await fetchText(meta.codeUrl);
 
     setStatus(`Loaded (${meta.codeLanguage})`);
-    setCodeHtml(meta.codeLanguage, codeText);
+    await setCodeHtml(meta.codeLanguage, codeText);
 
     // Optional: you could use meta.fragment later to scroll to a section/line
     // (currently unused)
