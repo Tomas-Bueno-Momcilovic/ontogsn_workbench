@@ -8,7 +8,7 @@
     "after": [
       "update_box_on.sparql",
       "update_luggage_on.sparql",
-      "write_defeater_overloadedCar.sparql"
+      "write_challenge_overloadedCar.sparql"
     ],
     "removed": 0
   },
@@ -17,7 +17,7 @@
     "after": [
       "update_box_on.sparql",
       "update_luggage_on.sparql",
-      "write_defeater_overloadedCar.sparql"
+      "write_challenge_overloadedCar.sparql"
     ],
     "removed": 0
   },
@@ -34,7 +34,7 @@
     "after": [
       "update_box_on.sparql",
       "update_luggage_on.sparql",
-      "write_defeater_overloadedCar.sparql",
+      "write_challenge_overloadedCar.sparql",
       "RL-GSN-challenge_doubt.rq"
     ],
     "removed": 0
@@ -94,12 +94,12 @@
     "removed": 2,
     "values": "(\"Sn1\" \"Ev-CarModel\")"
   },
-  "delete_defeater_overloadedCar.sparql": {
+  "delete_challenge_overloadedCar.sparql": {
     "added": 0,
     "after": [
       "update_box_on.sparql",
       "update_luggage_on.sparql",
-      "write_defeater_overloadedCar.sparql",
+      "write_challenge_overloadedCar.sparql",
       "RL-GSN-challenge_doubt.rq"
     ],
     "removed": 10
@@ -107,17 +107,17 @@
   "list_modules.sparql": {
     "rows": 4
   },
+  "propagate_challenge.sparql": {
+    "params": {
+      "DFT_IRI": "<https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#D1_2_2>"
+    },
+    "rows": 4
+  },
   "propagate_context.sparql": {
     "params": {
       "CTX_IRI": "<https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#C1>"
     },
     "rows": 14
-  },
-  "propagate_defeater.sparql": {
-    "params": {
-      "DFT_IRI": "<https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#D1_2_2>"
-    },
-    "rows": 4
   },
   "propagate_overloadedCar.sparql": {
     "after": [
@@ -147,6 +147,14 @@
   "read_carParts.sparql": {
     "rows": 28
   },
+  "read_challenge_overloadedCar.sparql": {
+    "after": [
+      "update_box_on.sparql",
+      "update_luggage_on.sparql",
+      "write_challenge_overloadedCar.sparql"
+    ],
+    "rows": 1
+  },
   "read_chatContext.sparql": {
     "params": {
       "PATTERN": "\"robustness|adversarial\""
@@ -158,14 +166,6 @@
       "SUBJECTS": "<https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#G1>"
     },
     "rows": 10
-  },
-  "read_defeater_overloadedCar.sparql": {
-    "after": [
-      "update_box_on.sparql",
-      "update_luggage_on.sparql",
-      "write_defeater_overloadedCar.sparql"
-    ],
-    "rows": 1
   },
   "read_docLinkIndex.sparql": {
     "rows": 17
@@ -254,7 +254,7 @@
     "after": [
       "update_box_on.sparql",
       "update_luggage_on.sparql",
-      "write_defeater_overloadedCar.sparql",
+      "write_challenge_overloadedCar.sparql",
       "RL-GSN-challenge_doubt.rq",
       "RL-GSN-challenge_defeat.rq",
       "RL-GSN-undeveloped_defeat.rq"
@@ -265,7 +265,7 @@
     "after": [
       "update_box_on.sparql",
       "update_luggage_on.sparql",
-      "write_defeater_overloadedCar.sparql",
+      "write_challenge_overloadedCar.sparql",
       "RL-GSN-challenge_doubt.rq"
     ],
     "rows": 1
@@ -294,7 +294,7 @@
   "visualize_valid_nodes.sparql": {
     "rows": 9
   },
-  "write_defeater_overloadedCar.sparql": {
+  "write_challenge_overloadedCar.sparql": {
     "added": 9,
     "after": [
       "update_box_on.sparql",

@@ -31,7 +31,7 @@ export function ensureModelQueriesCached() {
   }
   // The state query of the overload rule, the same file that graph.html names.
   if (!overloadStateQueryTextPromise) {
-    overloadStateQueryTextPromise = fetchText("@data/queries/read_defeater_overloadedCar.sparql");
+    overloadStateQueryTextPromise = fetchText("@data/queries/read_challenge_overloadedCar.sparql");
   }
 }
 

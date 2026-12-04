@@ -4,10 +4,10 @@ This directory contains all the SPARQL queries used by the frontend application 
 
 | Query | Purpose |
 | :--- | :--- |
-| `delete_defeater_overloadedCar.sparql` | **Deletes** the challenge that `write_defeater_overloadedCar.sparql` inserts, and the `gsn:inDoubt` and `gsn:defeated` values of the goal that it challenges. |
+| `delete_challenge_overloadedCar.sparql` | **Deletes** the challenge that `write_challenge_overloadedCar.sparql` inserts, and the `gsn:inDoubt` and `gsn:defeated` values of the goal that it challenges. |
 | `list_modules.sparql` | **Selects** all `gsn:Module` instances and their labels, used to populate the module selection bar at the bottom of the UI. |
+| `propagate_challenge.sparql` | **Selects** all nodes in the hierarchy that are affected by a specific `gsn:Defeater`, traversing up the `supportedBy` chain from the challenged goal. |
 | `propagate_context.sparql` | **Selects** all nodes that are supported by (or are descendants of) a top-level element that is in the context of a specific IRI. Used for highlighting the graph. |
-| `propagate_defeater.sparql` | **Selects** all nodes in the hierarchy that are affected by a specific `gsn:Defeater`, traversing up the `supportedBy` chain from the challenged goal. |
 | `propagate_overloadedCar.sparql` | **Selects** all car part IRIs that are affected when the "overloaded car" rule is active. |
 | `read_all_collections.sparql` | **Selects** all `prov:Collection` instances, the context they are about, and their members. |
 | `read_all_goals.sparql` | **Selects** each goal with its label and its module. The terminal pane runs it. |
@@ -16,9 +16,9 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `read_all_solutions.sparql` | **Selects** each solution with its label and its module. The terminal pane runs it. |
 | `read_carLoadWeight.sparql` | **Selects** and calculates the current total weight of "active" loads on the car roof and retrieves the maximum allowed roof load from the ontology. |
 | `read_carParts.sparql` | **Selects** one row for each part of the car, with its shape, its pose and its style. The model pane builds the 3D model from the rows. |
+| `read_challenge_overloadedCar.sparql` | **Selects** the challenge of the "overloaded car" rule when it is in the store. The graph pane sets the rule checkbox from the result. |
 | `read_chatContext.sparql` | A template query to **select** the elements whose IRI, label, identifier or statement matches a pattern. The chat pane finds the elements for a question with it. |
 | `read_chatNeighborhood.sparql` | A template query to **select** the triples of a list of elements. The chat pane sends them as the context of a question. |
-| `read_defeater_overloadedCar.sparql` | **Selects** the challenge of the "overloaded car" rule when it is in the store. The graph pane sets the rule checkbox from the result. |
 | `read_docLinkIndex.sparql` | **Selects** each element that links to a passage of a document, with the path of the document and the key of the passage. The bridge marks these elements in the graph. |
 | `read_docToGraph.sparql` | A template query to **select** the GSN element that a document passage links to, by the key or the tag of the passage. The bridge between the document and the graph uses it for a double-click on a passage. |
 | `read_document.sparql` | **Selects** the URL of the Markdown document that is associated with the main assurance case for display in the "Document" tab. |
@@ -45,7 +45,7 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `visualize_undev_nodes.sparql` | **Selects** all nodes that are considered undeveloped, either by being explicitly marked or by being a Goal/Strategy with no further support. A node with `gsn:undeveloped false` is not in the result. |
 | `visualize_untrue_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:true false` for highlighting. |
 | `visualize_valid_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:valid true` for highlighting. |
-| `write_defeater_overloadedCar.sparql` | **Inserts** a goal that challenges the goal G1.2 (`gsn:challenges`), if the active load on the roof is above the limit. The new goal is true (`gsn:true true`), so the rule `RL-GSN-challenge_doubt.rq` puts G1.2 in doubt. The new goal is developed (`gsn:undeveloped false`), so the rule `RL-GSN-undeveloped_defeat.rq` then defeats G1.2. The query does not assert `gsn:Defeater`, because OntoGSN infers that class for a goal that challenges. |
+| `write_challenge_overloadedCar.sparql` | **Inserts** a goal that challenges the goal G1.2 (`gsn:challenges`), if the active load on the roof is above the limit. The new goal is true (`gsn:true true`), so the rule `RL-GSN-challenge_doubt.rq` puts G1.2 in doubt. The new goal is developed (`gsn:undeveloped false`), so the rule `RL-GSN-undeveloped_defeat.rq` then defeats G1.2. The query does not assert `gsn:Defeater`, because OntoGSN infers that class for a goal that challenges. |
 
 ## Templates
 

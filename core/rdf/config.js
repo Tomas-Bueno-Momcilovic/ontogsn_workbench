@@ -32,7 +32,7 @@ export const PATHS = {
     rels           : "@data/queries/read_all_relations.sparql",
     visualize      : "@data/queries/visualize_graph.sparql",
     propCtx        : "@data/queries/propagate_context.sparql",
-    propDef        : "@data/queries/propagate_defeater.sparql",
+    propDef        : "@data/queries/propagate_challenge.sparql",
     listModules    : "@data/queries/list_modules.sparql",
     visualizeByMod : "@data/queries/visualize_graph_by_module.sparql",
 
