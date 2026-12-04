@@ -90,7 +90,6 @@ export function wireImageDescribeAI(opts = {}) {
     setBusy = () => { },
     setStatus = () => { },
     setOutput = () => { },
-    emit = () => { },
     title = "OntoGSN Workbench (Image pane)",
     model = DEFAULT_MODEL,
     prompt = DEFAULT_PROMPT,
@@ -150,13 +149,10 @@ export function wireImageDescribeAI(opts = {}) {
       const text = String(data?.choices?.[0]?.message?.content || "");
       setOutput(text);
 
-      emit("image:described", { model, text, copied: false, raw: data });
-
       setStatus("Description ready below.");
     } catch (err) {
       setOutput("");
       const msg = `Describe error: ${err?.message || String(err)}`;
-      emit("image:describe:error", { error: msg });
       setStatus(msg);
     } finally {
       _setBusy(false);

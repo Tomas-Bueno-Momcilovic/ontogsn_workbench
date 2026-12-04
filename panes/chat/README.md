@@ -11,7 +11,6 @@ Minimal chat UI that connects **OntoGSN** to **OpenRouter** for asking questions
 
 ## Events
 - Listens: `left:tab` (focus input when activated)
-- Listens: `chat:ask` (other panes can trigger a question)
 
 ## Files
 - `chat.html` — UI layout

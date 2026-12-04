@@ -15,11 +15,16 @@ Interactive SVG renderer for OntoGSN/GSN graphs (DAG) using D3. Visualizes `supp
 
 ## Events
 Emits:
-- `gsn:nodeClick`, `gsn:nodeDblClick`
-- `gsn:contextClick`, `gsn:defeaterClick`
+- `graph:nodeDblClick` with `{ iri, label, kind, typeIri }`
+- `graph:contextClick`, `graph:defeaterClick` with `{ iri, label }`
+- The event that a rule check box names in `data-event`, with `{ active }`. The rule "Overloaded car" names `car:overloadChanged`
+
 Listens:
 - `right:tab` (re-render with requested query)
-- `graph:highlight` / `graph:clearHighlights`. A highlight with `show: true` opens the whole graph if an element is not in the module on the page.
+- `graph:highlight` with `{ iris, cls, replace, show }`. A highlight with `show: true` opens the whole graph if an element is not in the module on the page.
+- `store:changed`
+
+The catalog of all events is `EVENTS` in `core/events.js`.
 
 ## Pane lifecycle
 Exports PaneManager hooks:

@@ -31,7 +31,6 @@ let _cleanup = null;
 
 let _onSubmit = null;
 let _offLeftTab = null;
-let _offChatAsk = null;
 
 // ---- helpers -------------------------------------------------------------
 
@@ -266,27 +265,13 @@ export async function mount({ root, bus, queries }) {
     setTimeout(() => focusInput(root), 0);
   });
 
-  // external panes can trigger a chat question
-  _offChatAsk = onBus(theBus, "chat:ask", (ev) => {
-    const q = String(ev?.detail?.question ?? "").trim();
-    if (!q) return;
-
-    const inputEl = resolveEl("#chat-input", { root, required: false });
-    if (inputEl) inputEl.value = q;
-
-    // submit programmatically
-    safeInvoke(formEl, "dispatchEvent", new Event("submit", { bubbles: true, cancelable: true }));
-  });
-
   _cleanup = () => {
     try { formEl?.removeEventListener("submit", _onSubmit); } catch {}
     _onSubmit = null;
     try { keyEl?.removeEventListener("change", onKeyChange); } catch {}
 
     try { _offLeftTab?.(); } catch {}
-    try { _offChatAsk?.(); } catch {}
     _offLeftTab = null;
-    _offChatAsk = null;
 
     _root = null;
   };

@@ -1,4 +1,3 @@
-import { bus as coreBus } from "@core/events.js";
 import { mountTemplate, resolveEl } from "@core/utils.js";
 import { wireImageDescribeAI } from "./ai.js";
 
@@ -7,7 +6,6 @@ const CSS = new URL("./image.css", import.meta.url);
 
 // --- module state ----------------------------------------------------------
 let _root = null;
-let _bus = null;
 
 let _els = {};
 let _stream = null;
@@ -30,15 +28,6 @@ let _current = {
 let _cameraHasCapture = false;
 
 // --- small helpers ---------------------------------------------------------
-function _emit(type, detail) {
-  try {
-    _bus?.emit?.(type, detail);
-  } catch {}
-  try {
-    window.dispatchEvent(new CustomEvent(type, { detail }));
-  } catch {}
-}
-
 function _fmtBytes(n) {
   const x = Number(n || 0);
   if (!isFinite(x) || x <= 0) return "-";
@@ -208,16 +197,6 @@ async function _setImageFromBlob(
   });
 
   _updateButtons();
-
-  _emit("image:changed", {
-    source,
-    name,
-    size: blob.size,
-    type: blob.type,
-    width: _current.width,
-    height: _current.height,
-    blob,
-  });
 }
 
 function _clearImage({ keepCamera = false } = {}) {
@@ -245,7 +224,6 @@ function _clearImage({ keepCamera = false } = {}) {
 
   _updateButtons();
 
-  _emit("image:cleared", {});
 }
 
 async function _startCamera() {
@@ -443,9 +421,8 @@ function _wireDragDrop(stageEl) {
 }
 
 // --- PaneManager lifecycle exports -----------------------------------------
-export async function mount({ root, bus }) {
+export async function mount({ root }) {
   _root = root;
-  _bus = bus || coreBus;
 
   await mountTemplate(root, {
     templateUrl: HTML,
@@ -489,7 +466,6 @@ export async function mount({ root, bus }) {
     },
     setStatus: _setStatus,
     setOutput: _setAiOutput,
-    emit: _emit,
     title: "OntoGSN Workbench (Image pane)",
   });
 
@@ -550,7 +526,6 @@ export async function mount({ root, bus }) {
     _aiOutput = "";
 
     _root = null;
-    _bus = null;
     _els = {};
   };
 }

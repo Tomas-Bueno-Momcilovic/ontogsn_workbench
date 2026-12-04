@@ -454,8 +454,8 @@ class GraphApp {
   _wireGraphBus() {
     // Context click -> propagate context relation
     this._unsubs.push(
-      this.bus.on("gsn:contextClick", async (ev) => {
-        const iri = ev?.detail?.id;
+      this.bus.on("graph:contextClick", async (ev) => {
+        const iri = ev?.detail?.iri;
         if (!iri || !this.graphCtl) return;
 
         const tmpl = await fetchText(this.paths.q.propCtx);
@@ -471,8 +471,8 @@ class GraphApp {
 
     // Defeater click -> propagate defeated / challenged relation
     this._unsubs.push(
-      this.bus.on("gsn:defeaterClick", async (ev) => {
-        const iri = ev?.detail?.id;
+      this.bus.on("graph:defeaterClick", async (ev) => {
+        const iri = ev?.detail?.iri;
         if (!iri || !this.graphCtl) return;
 
         const tmpl = await fetchText(this.paths.q.propDef);
@@ -489,13 +489,13 @@ class GraphApp {
     // External highlight command
     this._unsubs.push(
       this.bus.on("graph:highlight", (ev) => {
-        const { ids = [], cls = "overlay", replace = true, show = false } = ev.detail || {};
+        const { iris = [], cls = "overlay", replace = true, show = false } = ev.detail || {};
 
         if (replace) {
-          this.overlays.set(cls, new Set(ids));
+          this.overlays.set(cls, new Set(iris));
         } else {
           const cur = this.overlays.get(cls) ?? new Set();
-          ids.forEach((x) => cur.add(x));
+          iris.forEach((x) => cur.add(x));
           this.overlays.set(cls, cur);
         }
 
@@ -506,18 +506,10 @@ class GraphApp {
         // A sender that needs the elements on the page sets `show`. A mark on each
         // element that has a property, such as a document link, does not change the view.
         if (show) {
-          this._showAllIfMissing(ids).catch((err) =>
+          this._showAllIfMissing(iris).catch((err) =>
             console.warn("[GraphApp] highlight outside the module failed:", err)
           );
         }
-      })
-    );
-
-    // External clear command
-    this._unsubs.push(
-      this.bus.on("graph:clearHighlights", () => {
-        this.overlays.clear();
-        this._reapplyOverlays();
       })
     );
 

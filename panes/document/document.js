@@ -13,10 +13,7 @@ import {
   resetDocState
 } from "./document.state.js";
 
-import {
-  clearDocHighlights,
-  applyHighlight
-} from "./document.highlight.js";
+import { applyHighlight } from "./document.highlight.js";
 
 import {
   closeDocTooltip,
@@ -36,7 +33,6 @@ let _onDocGlobalClick = null;
 
 // bus listeners
 let _busDocOpen = null;
-let _busClear = null;
 let _busHighlight = null;
 let _busLeftTab = null;
 
@@ -110,9 +106,6 @@ export async function mount({ root, queries }) {
   };
   bus.on("doc:open", _busDocOpen);
 
-  _busClear = () => clearDocHighlights(docRoot);
-  bus.on("doc:clearHighlights", _busClear);
-
   _busHighlight = (ev) => {
     const detail = ev.detail || {};
     const hits = applyHighlight(detail);
@@ -144,7 +137,6 @@ export async function mount({ root, queries }) {
     try { document.removeEventListener("click", _onDocGlobalClick); } catch {}
 
     safeInvoke(bus, "off", "doc:open", _busDocOpen);
-    safeInvoke(bus, "off", "doc:clearHighlights", _busClear);
     safeInvoke(bus, "off", "doc:highlight", _busHighlight);
     safeInvoke(bus, "off", "left:tab", _busLeftTab);
 
@@ -153,7 +145,6 @@ export async function mount({ root, queries }) {
     _onDocGlobalClick = null;
 
     _busDocOpen = null;
-    _busClear = null;
     _busHighlight = null;
     _busLeftTab = null;
 

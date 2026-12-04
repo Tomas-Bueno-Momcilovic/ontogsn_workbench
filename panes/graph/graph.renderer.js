@@ -76,19 +76,8 @@ export async function visualizeSPO(rows, {
   function emitNodeDbl(ev, payload) {
     ev.preventDefault();
     ev.stopPropagation();
-    eventBus?.emit("gsn:nodeDblClick", payload);
+    eventBus?.emit("graph:nodeDblClick", payload);
   }
-
-  nodeG.on("click", (ev, d) => {
-    if (ev.detail > 1) return;
-
-    eventBus?.emit("gsn:nodeClick", {
-      id: d.id,
-      label: d.label,
-      kind: d.kind,
-      typeIri: d.typeIri,
-    });
-  });
 
   nodeG.on("dblclick", (ev, d) => {
     emitNodeDbl(ev, {
@@ -100,8 +89,8 @@ export async function visualizeSPO(rows, {
   });
 
   ctxG.on("click", (ev, d) => {
-    eventBus?.emit("gsn:contextClick", {
-      id: d.id,
+    eventBus?.emit("graph:contextClick", {
+      iri: d.id,
       label: d.label,
     });
   });
@@ -116,8 +105,8 @@ export async function visualizeSPO(rows, {
   });
 
   defG.on("click", (ev, d) => {
-    eventBus?.emit("gsn:defeaterClick", {
-      id: d.id,
+    eventBus?.emit("graph:defeaterClick", {
+      iri: d.id,
       label: d.label,
     });
   });

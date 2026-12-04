@@ -120,7 +120,6 @@ export async function handleDocEntityClick(tag, targetEl) {
   const rows = await queries.selectBindings(queryText);
 
   showDocEntityTooltip(targetEl, tag, rows);
-  bus.emit("ontogsndoc:entityClick", { tag, rows });
 }
 
 function resolveDocUrl(relOrAbs) {

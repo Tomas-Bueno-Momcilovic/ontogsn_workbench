@@ -175,7 +175,7 @@ function normalizeDocLinkRow(r) {
   };
 }
 
-async function refreshDocLinkIndex({ applyToGraph = true, emitEvent = true } = {}) {
+async function refreshDocLinkIndex({ applyToGraph = true } = {}) {
   await queries.init();
 
   let rows = [];
@@ -208,19 +208,6 @@ async function refreshDocLinkIndex({ applyToGraph = true, emitEvent = true } = {
     applyDocLinkMarkersToGraph();
   }
 
-  // (B) publish index for any consumer pane (doc, graph, etc.)
-  if (emitEvent) {
-    // Convert Maps to plain objects for safer transport.
-    const byNodeObj = Object.fromEntries(Array.from(byNode.entries()));
-    const byDocObj = Object.fromEntries(Array.from(byDoc.entries()));
-    bus.emit("bridge:docLinkIndex", {
-      rows: norm,
-      byNode: byNodeObj,
-      byDoc: byDocObj,
-      nodeIds,
-    });
-  }
-
   return _docLinkIndex;
 }
 
@@ -229,7 +216,7 @@ function applyDocLinkMarkersToGraph() {
   if (!ids.length) return;
 
   bus.emit("graph:highlight", {
-    ids,
+    iris: ids,
     cls: CFG.graphLinkCls,
     replace: true,
   });
@@ -239,7 +226,7 @@ function applyDocLinkMarkersToGraph() {
 
 async function onGraphNodeDblClick(ev) {
   const d = ev?.detail || {};
-  const iri = d.iri || d.id || null;
+  const iri = d.iri || null;
   if (!iri) return;
 
   // Ensure query infra
@@ -333,7 +320,7 @@ async function onDocHitDblClick(ev) {
   if (!ids.length) return;
 
   await showGraphTab();
-  bus.emit("graph:highlight", { ids, cls: CFG.graphCls, replace: true, show: true });
+  bus.emit("graph:highlight", { iris: ids, cls: CFG.graphCls, replace: true, show: true });
 }
 
 // --- init ------------------------------------------------------------------
@@ -347,7 +334,7 @@ export async function initBridgeGraphDocument() {
   // Make sure query infra is ready (safe even if boot already did it)
   await queries.init();
 
-  bus.on("gsn:nodeDblClick", onGraphNodeDblClick);
+  bus.on("graph:nodeDblClick", onGraphNodeDblClick);
   bus.on("doc:hitDblClick", onDocHitDblClick);
   bus.on("right:tab", (ev) => {
     // Each tab that opens the graph pane names the view "graph" in its parameters.
@@ -356,7 +343,5 @@ export async function initBridgeGraphDocument() {
     applyDocLinkMarkersToGraph();
   });
 
-  await refreshDocLinkIndex({ applyToGraph: true, emitEvent: true });
-
-  bus.on("bridge:refreshDocLinkIndex", () => refreshDocLinkIndex({ applyToGraph: true, emitEvent: true }));
+  await refreshDocLinkIndex({ applyToGraph: true });
 }

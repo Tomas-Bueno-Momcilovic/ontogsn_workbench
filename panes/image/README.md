@@ -22,12 +22,5 @@ Local-first image capture/viewer pane with optional AI description via OpenRoute
 - Pane logic + lifecycle: `image.js`
 - OpenRouter wiring: `ai.js`
 
-## Events
-- Emits (via pane bus + `window`):
-  - `image:changed` (new image loaded/captured)
-  - `image:cleared`
-  - `image:described` (AI output ready)
-  - `image:describe:error`
-
 ## Exports
 - Pane lifecycle: `mount`, `resume`, `suspend`, `unmount`
