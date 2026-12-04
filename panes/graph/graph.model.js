@@ -57,6 +57,7 @@ export function buildGraphScene(rows, {
   const parents = new Map();
   const context = new Map();
   const defeat = new Map();
+  const relEnds = new Map();   // relationship -> { s, o }, for a challenge to a relationship
   const allNodes = new Set();
 
   for (const r of rows) {
@@ -90,6 +91,7 @@ export function buildGraphScene(rows, {
     } else if (chalSet.has(P)) {
       // O is the challenged node; S is the defeater
       addToSetMap(defeat, O, S);
+      if (r.relS && r.relO) relEnds.set(O, { s: norm(r.relS), o: norm(r.relO) });
     }
   }
 
@@ -240,34 +242,84 @@ export function buildGraphScene(rows, {
     });
   }
 
-  // Defeaters placed to the left
+  // Challenges. OntoGSN permits a challenge against any element and against a relationship.
+  // The place of a challenge depends on its target:
+  //   main node       to the left, on the same rank
+  //   context node    above the context, in the gap between two ranks
+  //   challenge       to the left of that challenge
+  //   relationship    to the left of the middle of the link between its two ends
+  // A challenge whose target is not in the view is not drawn.
   const defNodes = [];
   const defLinks = [];
 
-  for (const n of nodes) {
-    const defs = defeat.get(n.id) ? [...defeat.get(n.id)] : [];
+  // The drawn boxes that a challenge can attach to.
+  // A context shows once for each element that it is the context of. A challenge to the
+  // context goes to the first copy. A challenge to a context link goes to the copy of its host.
+  const anchors = new Map();
+  const ctxAnchors = new Map();   // "host|context" -> anchor
+  for (const n of nodes) anchors.set(n.id, { x: n.x, y: n.y, w: n.w, place: "left" });
+  for (const c of ctxNodes) {
+    const anchor = { x: c.x, y: c.y, w: c.w, place: "above" };
+    ctxAnchors.set(`${c.contextOf}|${c.id}`, anchor);
+    if (!anchors.has(c.id)) anchors.set(c.id, anchor);
+  }
+
+  const defWidth = (lab) => Math.max(36, Math.min(120, 7.2 * String(lab).length + 10));
+  const DEF_H = 18;
+  const ABOVE = NODE_H / 2 + DEF_H / 2 + 8;
+
+  function anchorOf(target) {
+    if (anchors.has(target)) return anchors.get(target);
+
+    const ends = relEnds.get(target);
+    const a = ends && anchors.get(ends.s);
+    const b = ends && (ctxAnchors.get(`${ends.s}|${ends.o}`) ?? anchors.get(ends.o));
+    if (!a || !b) return null;
+
+    // The middle of the link. A link on one rank is a context link: the challenge goes above it.
+    const sameRank = Math.abs(a.y - b.y) < 1;
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, w: 0, place: sameRank ? "above" : "left" };
+  }
+
+  function placeChallenges(target, anchor) {
+    const defs = defeat.get(target) ? [...defeat.get(target)] : [];
 
     defs.forEach((dft, i) => {
-      const x = n.x - LAYOUT.defOffsetX - i * LAYOUT.defOffsetY;
-      const y = n.y;
       const lab = label(dft);
-      const w = Math.max(36, Math.min(120, 7.2 * String(lab).length + 10));
+      const w = defWidth(lab);
 
-      defNodes.push({
-        id: dft,
-        label: lab,
-        x,
-        y,
-        challenges: n.id,
-        w,
-        h: 18,
-      });
+      let x;
+      let y;
+      if (anchor.place === "above") {
+        x = anchor.x - anchor.w / 2 - 8 - w / 2 - i * LAYOUT.defOffsetY;
+        y = anchor.y - ABOVE;
+      } else {
+        x = anchor.x - LAYOUT.defOffsetX - i * LAYOUT.defOffsetY;
+        y = anchor.y;
+      }
 
-      defLinks.push({
-        source: { x, y, w },
-        target: { x: n.x, y: n.y, w: n.w },
-      });
+      defNodes.push({ id: dft, label: lab, x, y, challenges: target, w, h: DEF_H });
+      defLinks.push({ source: { x, y, w }, target: { x: anchor.x, y: anchor.y, w: anchor.w } });
+
+      // A challenge can have its own challenge.
+      if (!anchors.has(dft)) anchors.set(dft, { x, y, w, place: "left" });
     });
+  }
+
+  // Each target in the order: drawn boxes first, then relationships, then challenges of
+  // challenges. A target is placed one time. The loop ends when a round places nothing.
+  const done = new Set();
+  for (let round = 0; round < 10; round++) {
+    let placed = 0;
+    for (const target of defeat.keys()) {
+      if (done.has(target)) continue;
+      const anchor = anchorOf(target);
+      if (!anchor) continue;
+      placeChallenges(target, anchor);
+      done.add(target);
+      placed++;
+    }
+    if (!placed) break;
   }
 
   return {

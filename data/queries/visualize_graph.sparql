@@ -1,13 +1,16 @@
 PREFIX schema: <http://schema.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
 PREFIX ex:   <https://example.org/car-demo#>
 
-SELECT DISTINCT ?s ?p ?o ?typeS ?typeO
+SELECT DISTINCT ?s ?p ?o ?typeS ?typeO ?relS ?relO
 WHERE {
     ?s ?p ?o .
     OPTIONAL { ?s a ?typeS . }
     OPTIONAL { ?o a ?typeO . }
+    # A challenge can target a gsn:Relationship. Its two ends place it in the graph.
+    OPTIONAL { ?o rdf:subject ?relS ; rdf:object ?relO . }
     FILTER(?p IN (gsn:supportedBy, gsn:inContextOf, gsn:challenges))
 } 
 ORDER BY ?s

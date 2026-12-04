@@ -38,8 +38,8 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `update_luggage_on.sparql` | **Inserts** the `ex:isActiveLoad` property for the luggage part, marking it as active. |
 | `visualize_defeated_nodes.sparql` | **Selects** all nodes that are marked as `gsn:defeated true` for highlighting. |
 | `visualize_doubt_nodes.sparql` | **Selects** all nodes that are marked as `gsn:inDoubt true` for highlighting. |
-| `visualize_graph.sparql` | **Selects** all core GSN triples (supportedBy, inContextOf, challenges) to render the entire assurance case graph. |
-| `visualize_graph_by_module.sparql` | A template query to **select** all visualizable triples (`?s ?p ?o`) that belong to a specific `gsn:Module`. |
+| `visualize_graph.sparql` | **Selects** all core GSN triples (supportedBy, inContextOf, challenges) to render the entire assurance case graph. For a challenge to a `gsn:Relationship`, it also gives the two ends of the relationship (`?relS`, `?relO`). |
+| `visualize_graph_by_module.sparql` | A template query to **select** all visualizable triples (`?s ?p ?o`) that belong to a specific `gsn:Module`. For a challenge to a `gsn:Relationship`, it also gives the two ends of the relationship (`?relS`, `?relO`). |
 | `visualize_invalid_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:valid false` for highlighting. |
 | `visualize_layers.sparql` | **Selects** nodes and their corresponding "defence-in-depth" layers for rendering the layered or swimlane visualization. |
 | `visualize_undev_nodes.sparql` | **Selects** all nodes that are considered undeveloped, either by being explicitly marked or by being a Goal/Strategy with no further support. A node with `gsn:undeveloped false` is not in the result. |
