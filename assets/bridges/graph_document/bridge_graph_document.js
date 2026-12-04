@@ -334,7 +334,7 @@ async function onDocHitDblClick(ev) {
   if (!ids.length) return;
 
   await showGraphTab();
-  bus.emit("graph:highlight", { ids, cls: CFG.graphCls, replace: true });
+  bus.emit("graph:highlight", { ids, cls: CFG.graphCls, replace: true, show: true });
 }
 
 // --- init ------------------------------------------------------------------
