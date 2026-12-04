@@ -23,8 +23,6 @@ const CFG = {
   graphCls: "doc-hit",
 
   graphLinkCls: "has-doclink",
-  cache: "no-store",
-  bust: true,
 };
 
 let _docLinkIndex = {
@@ -44,8 +42,6 @@ async function mountBridgeCss() {
   await mountTemplate(root, {
     templateUrl: null,
     cssUrl: BRIDGE_CSS.href,
-    cache: "force-cache",
-    bust: false,
   });
 }
 
@@ -65,7 +61,7 @@ function firstNonNull(obj, keys) {
 }
 
 async function loadQueryText(path) {
-  return fetchText(path, { cache: CFG.cache, bust: CFG.bust });
+  return fetchText(path);
 }
 
 function substTemplate(tmpl, vars) {

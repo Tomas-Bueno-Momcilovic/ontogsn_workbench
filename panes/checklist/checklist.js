@@ -88,10 +88,7 @@ function normalizeItem(row) {
 }
 
 async function getUpdateDoneTemplate() {
-  return fetchTextCached(UPDATE_DONE_PATH, {
-    cache: "no-store",
-    bust: true
-  });
+  return fetchTextCached(UPDATE_DONE_PATH);
 }
 
 // One call for all the goals, so that the other panes hear store:changed one time.
@@ -134,19 +131,13 @@ function emitSelect(goalIri) {
 
 // --- queries ---------------------------------------------------------------
 async function queryGoals() {
-  const queryText = await fetchText(GOALS_QUERY_PATH, {
-    cache: "no-store",
-    bust: true
-  });
+  const queryText = await fetchText(GOALS_QUERY_PATH);
   const bindings = await _queries.selectBindings(queryText);
   return (bindings || []).map(normalizeItem).filter(x => x.goal);
 }
 
 async function queryGoalParents() {
-  const queryText = await fetchText(PARENTS_QUERY_PATH, {
-    cache: "no-store",
-    bust: true
-  });
+  const queryText = await fetchText(PARENTS_QUERY_PATH);
 
   const bindings = await _queries.selectBindings(queryText);
   const parentsByChild = new Map();
@@ -481,8 +472,6 @@ export async function mount({ root, bus, queries }) {
   await mountTemplate(root, {
     templateUrl: HTML,
     cssUrl: CSS,
-    cache: "no-store",
-    bust: true,
     replace: true
   });
 

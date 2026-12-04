@@ -60,9 +60,7 @@ class TerminalApp {
 
     await mountTemplate(this.rootEl, {
       templateUrl: HTML,
-      cssUrl: CSS,
-      cache: "no-store",
-      bust: true
+      cssUrl: CSS
     });
 
     this._history = this._loadHistory();
@@ -256,7 +254,7 @@ class TerminalApp {
   // ---------- SPARQL runners ----------------------------------------------
 
   async _runAppPath(path) {
-    return this.app.runPath(path, { cache: "no-store", bust: true });
+    return this.app.runPath(path);
   }
 
   async _runAppText(text) {

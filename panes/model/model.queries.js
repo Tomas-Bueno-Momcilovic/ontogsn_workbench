@@ -24,23 +24,14 @@ export async function setLoadActive(queries, name, active) {
 
 export function ensureModelQueriesCached() {
   if (!overloadedQueryTextPromise) {
-    overloadedQueryTextPromise = fetchText(
-      "@data/queries/propagate_overloadedCar.sparql",
-      { cache: "force-cache" }
-    );
+    overloadedQueryTextPromise = fetchText("@data/queries/propagate_overloadedCar.sparql");
   }
   if (!carLoadWeightQueryTextPromise) {
-    carLoadWeightQueryTextPromise = fetchText(
-      "@data/queries/read_carLoadWeight.sparql",
-      { cache: "force-cache" }
-    );
+    carLoadWeightQueryTextPromise = fetchText("@data/queries/read_carLoadWeight.sparql");
   }
   // The state query of the overload rule, the same file that graph.html names.
   if (!overloadStateQueryTextPromise) {
-    overloadStateQueryTextPromise = fetchText(
-      "@data/queries/read_defeater_overloadedCar.sparql",
-      { cache: "force-cache" }
-    );
+    overloadStateQueryTextPromise = fetchText("@data/queries/read_defeater_overloadedCar.sparql");
   }
 }
 

@@ -59,10 +59,7 @@ function escapeRegexLiteral(s) {
 }
 
 async function loadQueryText(path) {
-  return fetchTextCached(path, {
-    cache: "no-store",
-    bust: true
-  });
+  return fetchTextCached(path);
 }
 
 async function makeContextQuery(words) {
@@ -236,8 +233,6 @@ export async function mount({ root, bus, queries }) {
   await mountTemplate(root, {
     templateUrl: HTML,
     cssUrl: CSS,
-    cache: "no-store",
-    bust: true,
     replace: true
   });
 

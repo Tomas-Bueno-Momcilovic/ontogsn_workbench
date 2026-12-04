@@ -16,16 +16,11 @@ import { isUpdateQuery, bindingsToRows } from "@rdf/sparql.js";
  * `onUpdate(result)` runs after each update query, so the caller can tell others.
  */
 export function createQueryService(store, {
-  defaultFetch = { cache: "no-store", bust: true },
   onUpdate = null,
 } = {}) {
   if (!store) throw new Error("createQueryService(store): store is required");
 
   const now = () => (globalThis.performance?.now?.() ?? Date.now());
-
-  async function fetchQueryText(path, fetchOpts = {}) {
-    return fetchText(path, { ...defaultFetch, ...fetchOpts });
-  }
 
   async function runText(queryText, { source = "inline" } = {}) {
 
@@ -56,10 +51,10 @@ export function createQueryService(store, {
     });
   }
 
-  async function runPath(path, fetchOpts = {}) {
-    const queryText = await fetchQueryText(path, fetchOpts);
+  async function runPath(path) {
+    const queryText = await fetchText(path);
     return runText(queryText, { source: path });
   }
 
-  return { fetchQueryText, runText, runPath };
+  return { runText, runPath };
 }

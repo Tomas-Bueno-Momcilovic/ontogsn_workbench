@@ -1,3 +1,5 @@
+import { APP } from "@core/app.config.js";
+
 // Cache fetched text by normalized URL
 const _textCache = new Map();   // key: url.href -> string
 const _cssLinked = new Set();   // key: url.href -> true
@@ -22,12 +24,18 @@ export function resolvePath(path) {
   return import.meta.resolve("@data/" + s.replace(/^(\.?\/)+/, ""));
 }
 
-/**
- * Fetch text with optional caching. The path goes through resolvePath().
- * - cache: "force-cache" (default) is good for GH Pages / production.
- * - for dev, use cache:"no-store" or bust:true
- */
-export async function fetchText(path, { cache = "force-cache", bust = false } = {}) {
+// --- Fetch ----------------------------------------------------------------
+
+// The development flag of core/app.config.js sets the default for each request.
+//   dev true:  each request goes to the network, so an edited file shows after a reload
+//              of the page, or the next time that a pane reads it.
+//   dev false: the HTTP cache of the browser answers, and a file is read one time
+//              for each page load.
+// A call site passes no fetch parameters.
+const DEV = APP.dev === true;
+
+// Fetch a text file. The path goes through resolvePath().
+export async function fetchText(path, { cache = DEV ? "no-store" : "default", bust = DEV } = {}) {
   const u = new URL(resolvePath(path));
   const key = u.href;
 
@@ -76,11 +84,10 @@ export function sparqlIri(iri) {
 const _onceTextCache = new Map(); // key: resolved URL -> text
 
 // Fetch a file one time for each page load, then answer from memory.
-// The fetch parameters apply to that first request only.
-export async function fetchTextCached(path, opts = {}) {
+export async function fetchTextCached(path) {
   const key = resolvePath(path);
   if (_onceTextCache.has(key)) return _onceTextCache.get(key);
-  const txt = await fetchText(key, opts);
+  const txt = await fetchText(key);
   _onceTextCache.set(key, txt);
   return txt;
 }
@@ -88,8 +95,8 @@ export async function fetchTextCached(path, opts = {}) {
 /**
  * Load an HTML file and return a fresh DocumentFragment each call.
  */
-async function loadTemplate(url, opts) {
-  const html = await fetchText(url, opts);
+async function loadTemplate(url) {
+  const html = await fetchText(url);
   const tpl = document.createElement("template");
   tpl.innerHTML = html.trim();
   return tpl.content.cloneNode(true);
@@ -127,9 +134,7 @@ export function ensureCss(href) {
 export async function mountTemplate(rootEl, {
   templateUrl = null, // OPTIONAL now
   cssUrl = null,      // already optional
-  replace = true,
-  cache = "force-cache",
-  bust = false
+  replace = true
 } = {}) {
   if (!rootEl) return null;
 
@@ -141,7 +146,7 @@ export async function mountTemplate(rootEl, {
   // If no templateUrl provided, do nothing template-wise (CSS-only mount).
   if (!templateUrl) return rootEl;
 
-  const frag = await loadTemplate(templateUrl, { cache, bust });
+  const frag = await loadTemplate(templateUrl);
   if (replace) rootEl.replaceChildren(frag);
   else rootEl.appendChild(frag);
 

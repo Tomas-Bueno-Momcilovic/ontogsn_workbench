@@ -104,10 +104,7 @@ class GraphApp {
 
     this._beginBusy();
     try {
-      const res = await this.queries.runPath(queryPath, {
-        cache: "no-store",
-        bust: true,
-      });
+      const res = await this.queries.runPath(queryPath);
 
       await this._handleQueryResult(res, overlayClass);
       return res;
@@ -293,7 +290,7 @@ class GraphApp {
 
       try {
         for (const path of splitTokens(raw)) {
-          const text = await fetchText(path, { cache: "no-store", bust: true });
+          const text = await fetchText(path);
           if (isUpdateQuery(text)) continue;
 
           const res = await this.queries.runText(text, { source: path });
@@ -311,7 +308,7 @@ class GraphApp {
     const path = el.getAttribute("data-state-query");
     if (!path) return true;
 
-    const state = await this.queries.runPath(path, { cache: "no-store", bust: true });
+    const state = await this.queries.runPath(path);
     return (state.rows ?? []).length > 0;
   }
 
@@ -331,10 +328,7 @@ class GraphApp {
       hud.appendChild(bar);
     }
 
-    const res = await this.queries.runPath(this.paths.q.listModules, {
-      cache: "no-store",
-      bust: true,
-    });
+    const res = await this.queries.runPath(this.paths.q.listModules);
 
     const rows = res.rows ?? [];
     bar.innerHTML = "";
@@ -379,10 +373,7 @@ class GraphApp {
   async _renderModule(iri) {
     this._activeModuleIri = iri;
 
-    const tmpl = await fetchText(this.paths.q.visualizeByMod, {
-      cache: "no-store",
-      bust: true,
-    });
+    const tmpl = await fetchText(this.paths.q.visualizeByMod);
 
     let q = tmpl;
     q = q.replaceAll("<{{MODULE_IRI}}>", `<${iri}>`);
@@ -467,7 +458,7 @@ class GraphApp {
         const iri = ev?.detail?.id;
         if (!iri || !this.graphCtl) return;
 
-        const tmpl = await fetchText(this.paths.q.propCtx, { cache: "no-store", bust: true });
+        const tmpl = await fetchText(this.paths.q.propCtx);
         const q = tmpl.replaceAll("{{CTX_IRI}}", `<${iri}>`);
 
         const { rows } = await this.queries.runText(q, { source: this.paths.q.propCtx });
@@ -484,7 +475,7 @@ class GraphApp {
         const iri = ev?.detail?.id;
         if (!iri || !this.graphCtl) return;
 
-        const tmpl = await fetchText(this.paths.q.propDef, { cache: "no-store", bust: true });
+        const tmpl = await fetchText(this.paths.q.propDef);
         const q = tmpl.replaceAll("{{DFT_IRI}}", `<${iri}>`);
 
         const { rows } = await this.queries.runText(q, { source: this.paths.q.propDef });

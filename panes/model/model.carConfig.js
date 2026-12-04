@@ -98,7 +98,7 @@ function getFloatWithTypeFallback(store, s, pIri) {
 // Main loader
 // -------------------------
 export async function loadCarConfigFromTTL(url) {
-  const ttl = await fetchText(url, { cache: "no-store", bust: true });
+  const ttl = await fetchText(url);
   const parser = new Parser({ format: "text/turtle" });
   const store = new Store(parser.parse(ttl));
 

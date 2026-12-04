@@ -54,10 +54,7 @@ function setErrorHtml(solutionIri, err) {
 }
 
 async function fetchCodeMeta(solutionIri) {
-  const raw = await fetchText(CODE_SOLUTION_QUERY, {
-    cache: "no-store",
-    bust: true
-  });
+  const raw = await fetchText(CODE_SOLUTION_QUERY);
 
   const query = raw.replaceAll("${solutionIri}", solutionIri);
   const bindings = await _queries.selectBindings(query);
@@ -104,7 +101,7 @@ async function render(solutionIri) {
     const meta = await fetchCodeMeta(_currentIri);
 
     // 2) Fetch actual code file
-    const codeText = await fetchText(meta.codeUrl, { cache: "no-store", bust: true });
+    const codeText = await fetchText(meta.codeUrl);
 
     setStatus(`Loaded (${meta.codeLanguage})`);
     setCodeHtml(meta.codeLanguage, codeText);
@@ -127,8 +124,6 @@ export async function mount({ root, bus, queries, payload }) {
   await mountTemplate(root, {
     templateUrl: HTML,
     cssUrl: CSS,
-    cache: "no-store",
-    bust: true,
     replace: true
   });
 

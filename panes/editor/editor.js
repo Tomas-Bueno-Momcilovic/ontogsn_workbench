@@ -107,7 +107,7 @@ function fillQuery(action, values) {
 async function loadAction(path) {
   if (_actionCache.has(path)) return _actionCache.get(path);
 
-  const text = await fetchText(path, { cache: "no-store", bust: true });
+  const text = await fetchText(path);
   const action = { path, text, ...readParameters(text) };
 
   _actionCache.set(path, action);
@@ -168,8 +168,6 @@ export async function mount({ root, queries }) {
   await mountTemplate(root, {
     templateUrl: HTML,
     cssUrl: CSS,
-    cache: "no-store",
-    bust: true,
     replace: true
   });
 

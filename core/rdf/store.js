@@ -4,8 +4,8 @@ import { fetchText } from "@core/utils.js";
 
 let _initPromise = null;
 
-async function fetchTTL(pathOrUrl, { cache = "no-store", bust = true } = {}) {
-  const txt = await fetchText(pathOrUrl, { cache, bust });
+async function fetchTTL(pathOrUrl) {
+  const txt = await fetchText(pathOrUrl);
 
   const first = txt.split(/\r?\n/).find(l => l.trim().length) || "";
   if (first.startsWith("<!")) {
@@ -14,7 +14,7 @@ async function fetchTTL(pathOrUrl, { cache = "no-store", bust = true } = {}) {
   return txt;
 }
 
-export async function initStore({ cache = "no-store", bust = true } = {}) {
+export async function initStore() {
   if (_initPromise) return _initPromise;
 
   _initPromise = (async () => {
@@ -22,7 +22,7 @@ export async function initStore({ cache = "no-store", bust = true } = {}) {
     const store = new Store();
 
     for (const ds of DATASETS) {
-      const ttl = await fetchTTL(ds.path, { cache, bust });
+      const ttl = await fetchTTL(ds.path);
       try {
         store.load(ttl, { format: MIME_TTL, base_iri: ds.base || undefined });
       } catch (e) {

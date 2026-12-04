@@ -9,6 +9,11 @@ export const APP = {
 
   // An optional link in the application bar: { href, label }.
   link: null,
+
+  // The development flag. true: fetchText() reads each file from the network, so an
+  // edited query, template or data file shows with no hard reload. false, or no value:
+  // the HTTP cache of the browser answers.
+  dev: true,
 };
 
 // One entry for each tab, in the order of the tab strip.

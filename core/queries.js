@@ -25,9 +25,9 @@ class QueriesApp {
   }
 
   // Run a query file. A read query gives rows of display strings, and an update gives kind "update".
-  async runPath(queryPath, fetchOpts = { cache: "no-store", bust: true }) {
+  async runPath(queryPath) {
     await this.init();
-    return this._qs.runPath(queryPath, fetchOpts);
+    return this._qs.runPath(queryPath);
   }
 
   // Run query text. The result is the same as for runPath().

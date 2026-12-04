@@ -703,8 +703,6 @@ export async function mount({ root, bus }) {
     await mountTemplate(root, {
         templateUrl: HTML,
         cssUrl: CSS,
-        cache: "no-store",
-        bust: true,
         replace: true,
     });
 

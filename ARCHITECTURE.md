@@ -45,6 +45,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 |---|---|---|
 | Registration | A new pane needs its folder and one entry in `PANES`: `id`, `slot`, `label`, `pane`, `module`, and optional `cache`, `active`, `icon`, `rootClass` and `params`. `panes.build(PANES)` makes the button and the root and registers the pane. The import of the module is lazy. | `core/app.config.js` |
 | Paths | Code and HTML name a file through an alias of the import map: `@data/queries/read_graph.sparql`. `resolvePath` in `core/utils.js` gives the URL, and `fetchText` calls it. A path in the store has no alias and is relative to the data folder: `documents/report.md`. | `core/rdf/config.js`, `panes/graph/graph.html` |
+| Fetch | A call of `fetchText`, `mountTemplate` or `queries.runPath` passes no cache parameters. The flag `APP.dev` sets the one default: with `true`, each request goes to the network. With `false`, the HTTP cache of the browser answers. | `core/app.config.js`, `core/utils.js` |
 | Tabs | PaneManager builds a `button.tab` with the element id `tab-<id>` inside the `[data-tab-group]` element of its slot. The button names the pane in `data-pane`. It passes the `params` of its entry in `data-view`, `data-query`, `data-module`, `data-doc-query` and `data-doc-var`. A tab that shows only an icon has the class `tab-icon` and gives its name in `data-label`. | `index.html` |
 | Opening a tab | `panes.activate(id)` opens the tab with this id of `PANES`. The promise resolves after the pane is mounted, so the pane hears the event that the caller emits next. A pane finds its own tab events with `detail.paneId === root.id`. | `bridges/graph_document/bridge_graph_document.js` |
 | Layout | The layout module sets two values on `#shell`, and the style sheet does the rest. The variable `--split` is the share of the left slot, from 0 to 1. The attribute `data-max` names the slot at full size. A button with `data-layout-max` switches the full size. The browser stores the share as `ontogsn.layout.split`. | `core/layout.js`, `core/app.css` |
@@ -95,7 +96,7 @@ The Playground has its own versions of two files: `core/app.config.js` and `data
 
 | File | What differs in the Playground |
 |---|---|
-| `core/app.config.js` | `APP.name` is "Playground". `APP.link` is the link back to the OntoGSN website. `PANES` has no entry for the terminal, audio, video and image panes. |
+| `core/app.config.js` | `APP.name` is "Playground". `APP.link` is the link back to the OntoGSN website. `PANES` has no entry for the terminal, audio, video and image panes. `APP.dev` has no value, so the Playground uses the HTTP cache. |
 | `data/documents/welcome.md` | The text names the Playground and its ontology version. |
 
 All other files are copies, and this includes `index.html` and `core/boot.js`. A change to the name, the link or the tabs of the page goes into `core/app.config.js`, not into `index.html`. A new entry in `PANES` here needs the same entry there, if the Playground gets the pane.

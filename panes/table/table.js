@@ -86,9 +86,7 @@ class TableApp {
 
     await mountTemplate(this.rootEl, {
       templateUrl: HTML,
-      cssUrl: CSS,
-      cache: "no-store",
-      bust: true
+      cssUrl: CSS
     });
 
     this.contentEl = resolveEl("#table-content", {
@@ -133,10 +131,7 @@ class TableApp {
     this._current = { queryPath, label };
 
     try {
-      const queryText = await fetchText(queryPath, {
-        cache: "no-store",
-        bust: true
-      });
+      const queryText = await fetchText(queryPath);
 
       const bindingRows = await this.queries.selectBindings(queryText);
       const displayRows = bindingsToDisplayRows(bindingRows);

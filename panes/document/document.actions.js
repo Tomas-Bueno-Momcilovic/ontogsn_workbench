@@ -97,10 +97,7 @@ function showDocEntityTooltip(targetEl, tag, rows) {
 
 export async function handleDocEntityClick(tag, targetEl) {
   const qPath = "@data/queries/read_documentEntity.sparql";
-  let queryText = await fetchText(qPath, {
-    cache: "no-store",
-    bust: true
-  });
+  let queryText = await fetchText(qPath);
 
   queryText = queryText.replaceAll("__TAG__", JSON.stringify(String(tag)));
   const rows = await queries.selectBindings(queryText);
@@ -129,7 +126,7 @@ function resolveDocUrl(relOrAbs) {
 async function fetchDoc(pathLiteral) {
   const url = resolveDocUrl(pathLiteral);
   if (!url) throw new Error("Empty document path from query.");
-  return fetchText(url, { cache: "no-store", bust: true });
+  return fetchText(url);
 }
 
 // A document names its images relative to itself, as a Markdown viewer expects.
@@ -165,10 +162,7 @@ function isDocShown(rootEl, pathLiteral) {
 export async function runDocQueryInto(rootEl, queryPath, varHint) {
   const reqId = nextDocReq();
 
-  const queryText = await fetchText(queryPath, {
-    cache: "no-store",
-    bust: true
-  });
+  const queryText = await fetchText(queryPath);
 
   const rows = await queries.selectBindings(queryText);
   if (!isLatestDocReq(reqId)) return;
