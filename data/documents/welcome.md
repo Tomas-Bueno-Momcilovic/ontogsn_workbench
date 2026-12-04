@@ -10,9 +10,12 @@ The Workbench loads a fixed copy of the OntoGSN ontology, which can be older tha
 2. Below the car, select **Box** and **Luggage**. They go on the roof rack. The roof load is now 70 kg, and the limit is 50 kg.
 3. Select the tab **Tree**.
 4. Next to **Rules**, select **Overloaded car**.
-5. At the bottom right of the graph, select **M:Car**.
+5. Next to **Rules**, select **Challenge doubt**.
+6. At the bottom right of the graph, select **M:Car**.
 
-The rule calculated that the roof load is above its limit. It added a challenge (the red node D1.2) to the goal G1.2, which claims that the roof load stays within its limit. The **Model** view now shows a warning and marks the parts of the car that carry the load.
+The rule **Overloaded car** calculated that the roof load is above its limit. It added a challenge (the red node D1.2) to the goal G1.2, which claims that the roof load stays within its limit. The **Model** view now shows a warning and marks the parts of the car that carry the load.
+
+The rule **Challenge doubt** is a rule of OntoGSN. It found that a true goal challenges G1.2, and it put G1.2 in doubt. The graph marks G1.2 as **in doubt**.
 
 ## The screen
 
@@ -35,9 +38,9 @@ The rule calculated that the roof load is above its limit. It added a challenge 
 | **Layer** | Sorts the elements into swimlanes, one for each defence layer |
 | **Model** | Shows the car that one of the cases is about. Changes to the car change the case. |
 | **context**, **defeater** | Show or hide context, assumptions, justifications and challenges |
-| **valid**, **invalid**, **undeveloped** | Mark the elements with that status |
+| **valid**, **invalid**, **not true**, **in doubt**, **defeated**, **undeveloped** | Mark the elements with that status |
 | **artefacts** | Show the artefacts that are linked to the elements |
-| **Rules** | Run a rule on the case and mark the elements that it finds |
+| **Rules** | Run a rule on the case and mark the elements that it finds. The first five rules are rules of OntoGSN. |
 | **All**, **M1**, **M2**, **M:Car**, **M:SQL** | Show the whole graph or one module. The graph opens with M1. |
 
 ## The left pane
@@ -46,7 +49,7 @@ The rule calculated that the roof load is above its limit. It added a challenge 
 | :--- | :--- |
 | **Table** | Shows the triples in the graph |
 | **Checklist** | Lists the goals and solutions, and records which ones are done |
-| **Editor** | Adds a new element to the graph |
+| **Editor** | Changes the graph with the write queries of OntoGSN, for example "Add a goal below an element" or "Delete a challenge and its effects" |
 | **Document** | Shows the report on the car. A click on a marked term shows its data. |
 | **Code** | Shows the code that is used as evidence |
 | **Converter** | Converts an ASCE assurance case (`.axml`) to OntoGSN |
