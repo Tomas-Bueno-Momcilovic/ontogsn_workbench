@@ -75,6 +75,10 @@ export async function visualizeSPO(rows, {
     challenges,
   });
 
+  // Tell the user when the query gave no element to draw.
+  const emptyEl = rootEl.querySelector(".gsn-empty");
+  if (emptyEl) emptyEl.hidden = scene.nodes.length > 0;
+
   renderTreeLinks(layers.links, scene.treeLinks, markerIds.arrow);
   renderExtraLinks(layers.extraLinks, scene.extraLinks, markerIds.arrow);
   renderContextLinks(layers.ctxLinks, scene.ctxLinks, markerIds.arrowCtx);

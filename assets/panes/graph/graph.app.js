@@ -79,6 +79,11 @@ class GraphApp {
       this._onDocChange = null;
     }
 
+    if (this._onResize) {
+      window.removeEventListener("resize", this._onResize);
+      this._onResize = null;
+    }
+
     try {
       this.graphCtl?.destroy?.();
     } catch {}
@@ -134,7 +139,15 @@ class GraphApp {
     }
 
     const rows = result.rows || [];
-    if (!rows.length) return;
+    if (!rows.length) {
+      // An empty result has no columns to show its kind, so the query path decides.
+      // A graph query with no rows draws the pane with a message in place of the graph.
+      const q = this.paths?.q ?? {};
+      if (result.source === q.visualize || result.source === q.visualizeByMod) {
+        await this._renderGraph(rows);
+      }
+      return;
+    }
 
     const r0 = rows[0];
     const hasS = Object.prototype.hasOwnProperty.call(r0, "s");
@@ -187,7 +200,6 @@ class GraphApp {
     // The template is mounted again on each render. Keep what the user selected.
     const checked = [...host.querySelectorAll('input[type="checkbox"]')].map((el) => el.checked);
 
-    this.panes.clearRightPane?.();
     this.graphCtl = null;
     host.innerHTML = "";
 
@@ -436,6 +448,15 @@ class GraphApp {
         this._reapplyOverlays();
       })
     );
+
+    // An update query changed the store, from this pane or from another one.
+    this._unsubs.push(
+      this.bus.on("store:changed", () => {
+        this._rerender().catch((err) =>
+          console.warn("[GraphApp] render after an update failed:", err)
+        );
+      })
+    );
   }
 
   _attachUI() {
@@ -482,19 +503,12 @@ class GraphApp {
 
       const deletePath = el.getAttribute("data-delete-query");
       const eventName = el.getAttribute("data-event");
-      const isOverloadRule = paths.some((p) => p.includes("propagate_overloadedCar.sparql"));
 
+      // An update query in these lists emits store:changed, and the graph draws again.
       if (el.checked) {
         void (async () => {
-          let updated = false;
           for (const path of paths) {
-            const res = await this.run(path, cls);
-            if (res?.kind === "update") updated = true;
-          }
-          if (updated) await this._rerender();
-
-          if (isOverloadRule) {
-            emitCompat(this.bus, "car:overloadChanged", { active: true });
+            await this.run(path, cls);
           }
 
           if (eventName) {
@@ -510,14 +524,8 @@ class GraphApp {
           this.overlays.set(cls, new Set());
           this._reapplyOverlays();
 
-          if (deletePath) await this._rerender();
-
           if (cls === "collection") {
             this.graphCtl?.clearCollections?.();
-          }
-
-          if (isOverloadRule) {
-            emitCompat(this.bus, "car:overloadChanged", { active: false });
           }
 
           if (eventName) {
@@ -527,8 +535,12 @@ class GraphApp {
       }
     };
 
+    // The SVG follows the width of the pane. Fit the graph again after a resize.
+    this._onResize = () => this.graphCtl?.fit?.();
+
     this.rootEl.addEventListener("click", this._onDocClick);
     this.rootEl.addEventListener("change", this._onDocChange);
+    window.addEventListener("resize", this._onResize);
   }
 
   _beginBusy() {
