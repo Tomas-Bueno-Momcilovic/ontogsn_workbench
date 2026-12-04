@@ -1,9 +1,9 @@
 # OntoGSN Workbench 
 *Ontology-based framework for semantic management and extension of assurance cases*
 
-![Screenshot showing two interface views: a Markdown document view on the left detailing an assurance case, and a 3D interactive car model view on the right highlighting vehicle parts and displaying roof load status.](assets/images/interface_docVSmodel.PNG "Interface, document view (left pane) and model view (right pane).")
+![Screenshot showing two interface views: a Markdown document view on the left detailing an assurance case, and a 3D interactive car model view on the right highlighting vehicle parts and displaying roof load status.](images/interface_docVSmodel.PNG "Interface, document view (left pane) and model view (right pane).")
 
-![Screenshot showing two interface views: a scrollable table displaying GSN node details (ID, type, statement) on the left, and a graph visualization of an OntoGSN assurance case with interconnected nodes and edges on the right.](assets/images/interface_tableVSgraph.PNG "Interface, table view (left pane) and graph view (right pane).")
+![Screenshot showing two interface views: a scrollable table displaying GSN node details (ID, type, statement) on the left, and a graph visualization of an OntoGSN assurance case with interconnected nodes and edges on the right.](images/interface_tableVSgraph.PNG "Interface, table view (left pane) and graph view (right pane).")
 
 This is the client-side OntoGSN workbench for visualizing, interacting and building on Goal Structuring Notation (GSN v3) assurance cases. The interface has two facets:
 1. a **prototypical app** for users to explore complex arguments, view underlying data in different ways, and dynamically integrate domain ontologies;

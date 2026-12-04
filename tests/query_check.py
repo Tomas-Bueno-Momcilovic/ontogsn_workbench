@@ -5,9 +5,9 @@
     python tests/query_check.py --update   # write the counts of this run to the record
     python tests/query_check.py -v         # show each query, not only the differences
 
-The script loads the datasets that assets/core/rdf/config.js names, in the same order and
+The script loads the datasets that core/rdf/config.js names, in the same order and
 with the same base IRIs, into an in-memory Oxigraph store. It then runs each file in
-assets/data/queries/. A read query gives a number of rows. An update gives the number of
+data/queries/. A read query gives a number of rows. An update gives the number of
 triples that it adds and the number that it removes. Each query starts from the same store.
 
 The record is tests/query_counts.json. An entry can hold two more keys:
@@ -30,12 +30,12 @@ import sys
 import pyoxigraph as ox
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(REPO, "assets", "data")
+DATA = os.path.join(REPO, "data")
 QUERIES = os.path.join(DATA, "queries")
-CONFIG = os.path.join(REPO, "assets", "core", "rdf", "config.js")
+CONFIG = os.path.join(REPO, "core", "rdf", "config.js")
 RECORD = os.path.join(REPO, "tests", "query_counts.json")
 
-# The words that start a SPARQL update, as in assets/core/rdf/sparql.js.
+# The words that start a SPARQL update, as in core/rdf/sparql.js.
 UPDATE_KEYWORDS = {"INSERT", "DELETE", "WITH", "LOAD", "CREATE", "DROP", "CLEAR", "COPY", "MOVE", "ADD"}
 
 # The three parameter styles of the query templates.
