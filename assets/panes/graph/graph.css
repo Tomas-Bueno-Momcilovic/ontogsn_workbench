@@ -509,6 +509,18 @@ html[data-theme="dark"] .gsn-host {
   position: relative;
 }
 
+/* Shown in place of the graph when a query returns no element */
+.gsn-empty {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  color: var(--muted-text);
+  pointer-events: none;
+}
+
 .gsn-graph-hud {
   position: absolute;
   right: 12px;
