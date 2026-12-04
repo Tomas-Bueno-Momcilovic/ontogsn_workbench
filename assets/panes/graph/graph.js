@@ -1,6 +1,5 @@
 // assets/panes/graph/graph.js
 
-import queries from "@core/queries.js";
 import panes from "@core/panes.js";
 import { PATHS } from "@rdf/config.js";
 import { shortenIri } from "@rdf/sparql.js";
@@ -11,15 +10,13 @@ import { createGraphApp } from "./graph.app.js";
 let _app = null;
 let _offRightTab = null;
 
-async function ensureApp(rootEl = null) {
+async function ensureApp(rootEl = null, queries = null) {
   if (_app) return _app;
-
-  await queries.init();
 
   _app = createGraphApp({
     panes,
     bus,
-    qs: queries.qs,
+    queries,
     paths: PATHS,
     labelFn: shortenIri,
   });
@@ -40,8 +37,8 @@ function onRightTab(ev) {
     .catch((err) => console.warn("[graph] right:tab render failed:", err));
 }
 
-export async function mount({ root }) {
-  await ensureApp(root);
+export async function mount({ root, queries }) {
+  await ensureApp(root, queries);
 
   if (!_offRightTab) {
     _offRightTab = bus.on("right:tab", onRightTab);

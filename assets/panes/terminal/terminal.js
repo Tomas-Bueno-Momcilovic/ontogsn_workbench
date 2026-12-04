@@ -1,4 +1,3 @@
-import app from "@core/queries.js";
 import panes from "@core/panes.js";
 import { bus } from "@core/events.js";
 import { mountTemplate, resolveEl, safeInvoke } from "@core/utils.js";
@@ -589,15 +588,15 @@ class TerminalApp {
 
 let _app = null;
 
-async function ensureApp(root) {
+async function ensureApp(root, queries) {
   if (_app) return _app;
-  _app = new TerminalApp({ panes, bus, app });
+  _app = new TerminalApp({ panes, bus, app: queries });
   await _app.init({ root });
   return _app;
 }
 
-export async function mount({ root } = {}) {
-  await ensureApp(root);
+export async function mount({ root, queries } = {}) {
+  await ensureApp(root, queries);
 
   // cleanup for PaneManager
   return () => {

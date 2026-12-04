@@ -10,6 +10,7 @@ import {
   docRoot,
   currentDocPath,
   setDocRoot,
+  setQueries,
   setPendingHighlight,
   resetDocState
 } from "./document.state.js";
@@ -41,8 +42,9 @@ let _busClear = null;
 let _busHighlight = null;
 let _busLeftTab = null;
 
-export async function mount({ root }) {
+export async function mount({ root, queries }) {
   setDocRoot(root);
+  setQueries(queries);
 
   await mountTemplate(root, { cssUrl: CSS });
 

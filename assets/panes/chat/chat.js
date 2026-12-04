@@ -1,11 +1,9 @@
-import app from "@core/queries.js";
 import { bus as coreBus } from "@core/events.js";
 
 import {
   mountTemplate,
   resolveEl,
   fetchTextCached,
-  bindingsToRows,
   escapeHtml,
   sparqlIri,
   safeInvoke
@@ -28,6 +26,7 @@ const Q_NEIGH   = "@data/queries/read_chatNeighborhood.sparql";
 // ---- module state ------------------------------------------------------
 
 let _root = null;
+let _queries = null;
 let _cleanup = null;
 
 let _onSubmit = null;
@@ -38,12 +37,6 @@ let _offChatAsk = null;
 
 function normCmd(s) {
   return String(s ?? "").trim();
-}
-
-// Make sure Oxigraph is ready
-async function ensureStore() {
-  if (!app.store) await app.init();
-  return app.store;
 }
 
 // The keywords of the question, 5 at most. A word of 2 characters stays if it holds
@@ -104,13 +97,11 @@ async function makeNeighborhoodQuery(ids) {
 }
 
 async function gatherContext(question) {
-  const store = await ensureStore();
-
   const kws = keywords(question);
   if (!kws.length) return { synopsis: "", triples: [] };
 
   const q1 = await makeContextQuery(kws);
-  const rows1 = bindingsToRows(store.query(q1));
+  const rows1 = (await _queries.runText(q1, { source: Q_CONTEXT })).rows ?? [];
 
   const ids = rows1
     .map(r => r.s)
@@ -120,7 +111,8 @@ async function gatherContext(question) {
   let triples = [];
   if (ids.length) {
     const q2 = await makeNeighborhoodQuery(ids);
-    triples = bindingsToRows(store.query(q2)).map(({ s, p, o }) => ({ s, p, o }));
+    const rows2 = (await _queries.runText(q2, { source: Q_NEIGH })).rows ?? [];
+    triples = rows2.map(({ s, p, o }) => ({ s, p, o }));
   }
 
   const topLines = rows1.slice(0, 12).map(r =>
@@ -237,8 +229,9 @@ function onBus(theBus, eventName, fn) {
 
 // ---- PaneManager lifecycle exports -------------------------------------
 
-export async function mount({ root, bus }) {
+export async function mount({ root, bus, queries }) {
   _root = root;
+  _queries = queries;
 
   await mountTemplate(root, {
     templateUrl: HTML,

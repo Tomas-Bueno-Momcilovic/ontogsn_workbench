@@ -1,5 +1,4 @@
 // assets/panes/model/model.queries.js
-import app from "@core/queries.js";
 import { fetchText } from "@core/utils.js";
 
 const BOX_ON_QUERY      = "@data/queries/update_box_on.sparql";
@@ -11,9 +10,7 @@ let overloadedQueryTextPromise = null;
 let carLoadWeightQueryTextPromise = null;
 let overloadStateQueryTextPromise = null;
 
-export async function setLoadActive(name, active) {
-  if (!app?.store) return; // safety guard
-
+export async function setLoadActive(queries, name, active) {
   let path = null;
   if (name === "Box") {
     path = active ? BOX_ON_QUERY : BOX_OFF_QUERY;
@@ -23,7 +20,7 @@ export async function setLoadActive(name, active) {
   if (!path) return;
 
   // The query facade emits store:changed after the update.
-  await app.runPath(path);
+  await queries.runPath(path);
 }
 
 export function ensureModelQueriesCached() {

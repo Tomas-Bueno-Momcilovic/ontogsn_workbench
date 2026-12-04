@@ -206,7 +206,7 @@ export function escapeHtml(s) {
 export function termToDisplay(cell) {
   if (cell == null) return "";
 
-  // app.selectBindings often returns { value, term }
+  // selectBindings() of the query facade returns { value, term }
   const t = cell?.term ?? cell;
 
   // If we don't have a real RDFJS-like term, fall back to .value or string

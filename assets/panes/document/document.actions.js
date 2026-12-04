@@ -1,6 +1,5 @@
 // assets/panes/document/document.actions.js
 
-import app from "@core/queries.js";
 import { bus } from "@core/events.js";
 import {
   escapeHtml,
@@ -10,6 +9,7 @@ import {
 
 import { renderMarkdown, decorateDocRanges } from "./document.render.js";
 import {
+  queries,
   currentDocPath,
   nextDocReq,
   isLatestDocReq,
@@ -98,8 +98,6 @@ function showDocEntityTooltip(targetEl, tag, rows) {
 }
 
 export async function handleDocEntityClick(tag, targetEl) {
-  await app.init();
-
   const qPath = "@data/queries/read_documentEntity.sparql";
   let queryText = await fetchText(qPath, {
     cache: "no-store",
@@ -107,7 +105,7 @@ export async function handleDocEntityClick(tag, targetEl) {
   });
 
   queryText = queryText.replaceAll("__TAG__", JSON.stringify(String(tag)));
-  const rows = await app.selectBindings(queryText);
+  const rows = await queries.selectBindings(queryText);
 
   showDocEntityTooltip(targetEl, tag, rows);
   bus.emit("ontogsndoc:entityClick", { tag, rows });
@@ -169,14 +167,12 @@ function isDocShown(rootEl, pathLiteral) {
 export async function runDocQueryInto(rootEl, queryPath, varHint) {
   const reqId = nextDocReq();
 
-  await app.init();
-
   const queryText = await fetchText(queryPath, {
     cache: "no-store",
     bust: true
   });
 
-  const rows = await app.selectBindings(queryText);
+  const rows = await queries.selectBindings(queryText);
   if (!isLatestDocReq(reqId)) return;
 
   if (!rows.length) throw new Error("Doc query returned no rows.");

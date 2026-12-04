@@ -1,4 +1,3 @@
-import app   from "@core/queries.js";
 import panes from "@core/panes.js";
 import { mountTemplate, resolveEl, fetchText, escapeHtml, termToDisplay } from "@core/utils.js";
 import { bus } from "@core/events.js";
@@ -56,18 +55,15 @@ function renderErrorInto(hostEl, err, label = "query") {
     `<p class="table-error">Error running ${escapeHtml(label)}: ${escapeHtml(err?.message || String(err))}</p>`;
 }
 
-async function ensureStore() {
-  if (!app?.store) await app.init();
-}
-
 // ---------------------------------------------------------------------------
 // Table controller
 // ---------------------------------------------------------------------------
 
 class TableApp {
-  constructor({ panes, bus } = {}) {
+  constructor({ panes, bus, queries } = {}) {
     this.panes = panes;
     this.bus = bus;
+    this.queries = queries;
 
     this.rootEl = null;
     this.contentEl = null;
@@ -137,14 +133,12 @@ class TableApp {
     this._current = { queryPath, label };
 
     try {
-      await ensureStore();
-
       const queryText = await fetchText(queryPath, {
         cache: "no-store",
         bust: true
       });
 
-      const bindingRows = await app.selectBindings(queryText);
+      const bindingRows = await this.queries.selectBindings(queryText);
       const displayRows = bindingsToDisplayRows(bindingRows);
 
       // if a newer run started, skip rendering this result
@@ -201,16 +195,16 @@ class TableApp {
 
 let _app = null;
 
-async function ensureApp(root, queryPath = null) {
+async function ensureApp(root, queries, queryPath = null) {
   if (_app) return _app;
-  _app = new TableApp({ panes, bus });
+  _app = new TableApp({ panes, bus, queries });
   await _app.init({ root, queryPath });
   return _app;
 }
 
 // A tab button can name a query in data-query. It arrives here as payload.query.
-export async function mount({ root, payload } = {}) {
-  await ensureApp(root, payload?.query);
+export async function mount({ root, queries, payload } = {}) {
+  await ensureApp(root, queries, payload?.query);
 
   // cleanup function for PaneManager
   return () => {

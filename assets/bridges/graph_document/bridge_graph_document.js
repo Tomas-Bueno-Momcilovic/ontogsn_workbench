@@ -61,10 +61,6 @@ function firstNonNull(obj, keys) {
 }
 
 async function loadQueryText(path) {
-  // Prefer query service cache/loader if you have it; else fall back to fetchText
-  if (queries?.qs?.fetchQueryText) {
-    return queries.qs.fetchQueryText(path, { cache: CFG.cache, bust: CFG.bust });
-  }
   return fetchText(path, { cache: CFG.cache, bust: CFG.bust });
 }
 
@@ -78,16 +74,8 @@ function substTemplate(tmpl, vars) {
 }
 
 async function runSelectQueryText(qText, source = "bridge:inline") {
-  // Prefer QueryService API if present
-  if (queries?.qs?.runText) {
-    const res = await queries.qs.runText(qText, { source });
-    return res?.rows ?? [];
-  }
-  // Fallback if your QueriesApp exposes selectBindings()
-  if (queries?.selectBindings) {
-    return queries.selectBindings(qText);
-  }
-  throw new Error("Bridge: no query runner found (expected queries.qs.runText or queries.selectBindings).");
+  const res = await queries.runText(qText, { source });
+  return res?.rows ?? [];
 }
 
 async function showDocTab() {

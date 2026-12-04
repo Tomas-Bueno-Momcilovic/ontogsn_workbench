@@ -1,13 +1,10 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import app from "@core/queries.js";
 //import panes from "@core/panes.js";
 import {
   ensureCss,
-  fetchTextCached,
   resolveEl,
   uid,
   addToSetMap,
-  bindingsToRows,
   shortenIri,
   labelWidthPx,
   inferGsnKind,
@@ -874,6 +871,7 @@ export function visualizeLayers(
 // ============================================================================
 
 let _root = null;
+let _queries = null;
 let _ctl = null;
 let _offStoreChanged = null;
 let _resizeObserver = null;
@@ -888,15 +886,8 @@ const Q_GRAPH = "@data/queries/visualize_graph.sparql";
 const Q_LAYERS = "@data/queries/visualize_layers.sparql";
 
 async function fetchQueryRows(queryPath) {
-  if (!app.store) await app.init();
-
-  const query = await fetchTextCached(queryPath, {
-    cache: "no-store",
-    bust: true,
-  });
-
-  const res = app.store.query(query);
-  return bindingsToRows(res);
+  const res = await _queries.runPath(queryPath);
+  return res.rows ?? [];
 }
 
 async function fetchGraphRows(queryPath = Q_GRAPH) {
@@ -1076,8 +1067,9 @@ function onStoreChanged() {
 
 // PaneManager calls this when the layered tab becomes active.
 // The tab button can name a query in data-query. It arrives here as payload.query.
-export async function mount({ root, payload } = {}) {
+export async function mount({ root, queries, payload } = {}) {
   _root = root || resolveEl("#layers-root", { required: true, name: "Layers pane root" });
+  _queries = queries;
 
   // attach store:changed listener only while mounted
   if (!_offStoreChanged) {

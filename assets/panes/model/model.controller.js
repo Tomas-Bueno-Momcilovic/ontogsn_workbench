@@ -1,5 +1,4 @@
 // assets/panes/model/model.controller.js
-import app from "@core/queries.js";
 import panes from "@core/panes.js";
 import { mountTemplate, resolveEl } from "@core/utils.js";
 import { bus } from "@core/events.js";
@@ -27,7 +26,7 @@ let syncFromStore = null;
 // Main render
 // ---------------------------------------------------------------------------
 
-export async function renderModelView({ mount = null } = {}) {
+export async function renderModelView({ mount = null, queries } = {}) {
   const host =
     mount ??
     panes.getRightPane?.("model") ??
@@ -36,9 +35,9 @@ export async function renderModelView({ mount = null } = {}) {
   const rootEl = resolveEl(host, { name: "renderModelView: mount", required: true });
   if (!rootEl) throw new Error(`Model view: mount host not found`);
 
-  if (app?.graphCtl && typeof app.graphCtl.destroy === "function") {
-    app.graphCtl.destroy();
-    app.graphCtl = null;
+  if (queries.graphCtl && typeof queries.graphCtl.destroy === "function") {
+    queries.graphCtl.destroy();
+    queries.graphCtl = null;
   }
 
   await mountTemplate(rootEl, { templateUrl: HTML, cssUrl: CSS });
@@ -58,7 +57,7 @@ export async function renderModelView({ mount = null } = {}) {
   currentSceneCtl = sceneCtl;
 
   // Register controller
-  app.graphCtl = sceneCtl;
+  queries.graphCtl = sceneCtl;
   const _destroy = sceneCtl.destroy?.bind(sceneCtl);
   sceneCtl.destroy = () => {
     offOverload?.();
@@ -73,16 +72,14 @@ export async function renderModelView({ mount = null } = {}) {
   const luggageToggle = rootEl.querySelector("#toggle-roof-luggage");
 
   // The store holds which loads are active.
-  function readActiveLoads() {
+  async function readActiveLoads() {
     const active = new Set();
-    if (!app?.store) return active;
     try {
-      const res = app.store.query(
+      const rows = await queries.selectBindings(
         `PREFIX ex: <${EX}> SELECT ?key WHERE { ?load ex:uiToggleKey ?key ; ex:isActive true . }`
       );
-      for (const b of res) {
-        const key = b.get("key");
-        if (key) active.add(key.value);
+      for (const row of rows) {
+        if (row.key) active.add(row.key.value);
       }
     } catch (err) {
       console.error("Failed to read the active loads:", err);
@@ -92,10 +89,9 @@ export async function renderModelView({ mount = null } = {}) {
 
   // The overload rule is on when its state query returns a row, as in the graph pane.
   async function overloadRuleIsOn() {
-    if (!app?.store) return false;
     try {
       const queryText = await getOverloadStateQueryTextPromise();
-      return Array.from(app.store.query(queryText)).length > 0;
+      return (await queries.selectBindings(queryText)).length > 0;
     } catch (err) {
       console.error("Failed to read the state of the overload rule:", err);
       return false;
@@ -109,23 +105,18 @@ export async function renderModelView({ mount = null } = {}) {
   }
 
   async function refreshLoadInfo() {
-    if (!app?.store) return;
-
     try {
       const queryText = await getCarLoadWeightQueryTextPromise();
-      const res = app.store.query(queryText);
+      const rows = await queries.selectBindings(queryText);
 
       let current = 0;
       let max = null;
 
-      for (const bindings of res) {
-        const cl = bindings.get("currentLoadWeight") || bindings.get("?currentLoadWeight");
-        const ml = bindings.get("maxLoadWeight") || bindings.get("?maxLoadWeight");
+      const cl = rows[0]?.currentLoadWeight?.term;
+      const ml = rows[0]?.maxLoadWeight?.term;
 
-        if (cl?.termType === "Literal") current = parseFloat(cl.value);
-        if (ml?.termType === "Literal") max = parseFloat(ml.value);
-        break;
-      }
+      if (cl?.termType === "Literal") current = parseFloat(cl.value);
+      if (ml?.termType === "Literal") max = parseFloat(ml.value);
 
       updateLoadInfo(current, max);
     } catch (err) {
@@ -137,7 +128,7 @@ export async function renderModelView({ mount = null } = {}) {
   if (sceneCtl && boxToggle && typeof sceneCtl.setBoxVisible === "function") {
     boxToggle.addEventListener("change", async () => {
       sceneCtl.setBoxVisible(boxToggle.checked);
-      await setLoadActive("Box", boxToggle.checked);
+      await setLoadActive(queries, "Box", boxToggle.checked);
       await refreshLoadInfo();
     });
   }
@@ -145,7 +136,7 @@ export async function renderModelView({ mount = null } = {}) {
   if (sceneCtl && luggageToggle && typeof sceneCtl.setLuggageVisible === "function") {
     luggageToggle.addEventListener("change", async () => {
       sceneCtl.setLuggageVisible(luggageToggle.checked);
-      await setLoadActive("Luggage", luggageToggle.checked);
+      await setLoadActive(queries, "Luggage", luggageToggle.checked);
       await refreshLoadInfo();
     });
   }
@@ -167,15 +158,13 @@ export async function renderModelView({ mount = null } = {}) {
       return;
     }
 
-    if (!app?.store) return;
-
     const queryText = await getOverloadedQueryTextPromise();
-    const res = app.store.query(queryText);
+    const rows = await queries.selectBindings(queryText);
 
     const iris = [];
-    for (const b of res) {
-      for (const [, term] of b) {
-        if (term?.termType === "NamedNode") iris.push(term.value);
+    for (const row of rows) {
+      for (const cell of Object.values(row)) {
+        if (cell.term?.termType === "NamedNode") iris.push(cell.value);
       }
     }
 
@@ -192,7 +181,7 @@ export async function renderModelView({ mount = null } = {}) {
   // The scene stays between visits. The store holds which loads are active and
   // if the overload rule is on, so the pane reads both in mount() and in resume().
   syncFromStore = async () => {
-    const activeLoads = readActiveLoads();
+    const activeLoads = await readActiveLoads();
     if (boxToggle) boxToggle.checked = activeLoads.has("roofBox");
     if (luggageToggle) luggageToggle.checked = activeLoads.has("roofLuggage");
     sceneCtl.setBoxVisible?.(!!boxToggle?.checked);
@@ -219,10 +208,10 @@ let _mountedRoot = null;
 
 // The scene is built one time, in mount(). resume() reads the state from the
 // store again, because an update can arrive while the pane is hidden.
-export async function mount({ root } = {}) {
+export async function mount({ root, queries } = {}) {
   _mountedRoot = root ?? resolveEl("#model-root", { required: true, name: "Model pane root" });
 
-  await renderModelView({ mount: _mountedRoot });
+  await renderModelView({ mount: _mountedRoot, queries });
   return () => unmount();
 }
 

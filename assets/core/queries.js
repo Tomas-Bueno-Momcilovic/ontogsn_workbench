@@ -1,19 +1,22 @@
 import { initStore } from "@rdf/store.js";
 import { createQueryService } from "@rdf/queryService.js";
+import { isUpdateQuery } from "@rdf/sparql.js";
 import { bus } from "@core/events.js";
 
+// The one way for a pane to reach the store. PaneManager gives this object to each
+// pane as the parameter `queries` of mount(), resume() and suspend().
 class QueriesApp {
   constructor() {
-    this.store = null;
-    this.qs = null;
+    this._store = null;
+    this._qs = null;
     this._initPromise = null;
   }
 
   async init() {
     if (this._initPromise) return this._initPromise;
     this._initPromise = (async () => {
-      this.store = await initStore();
-      this.qs = createQueryService(this.store, {
+      this._store = await initStore();
+      this._qs = createQueryService(this._store, {
         // One place tells the panes that the data changed.
         onUpdate: ({ source }) => bus.emit("store:changed", { source }),
       });
@@ -21,24 +24,47 @@ class QueriesApp {
     return this._initPromise;
   }
 
-  // Convenience: run a query file and get a QueryResult back (rows/update)
+  // Run a query file. A read query gives rows of display strings, and an update gives kind "update".
   async runPath(queryPath, fetchOpts = { cache: "no-store", bust: true }) {
     await this.init();
-    return this.qs.runPath(queryPath, fetchOpts);
+    return this._qs.runPath(queryPath, fetchOpts);
   }
 
-  // Convenience: run inline query text and get a QueryResult back (rows/update)
+  // Run query text. The result is the same as for runPath().
   async runText(queryText, { source = "inline" } = {}) {
     await this.init();
-    return this.qs.runText(queryText, { source });
+    return this._qs.runText(queryText, { source });
   }
 
-  // Keep this exactly (Table/Editor panes often want raw binding terms)
+  // Run the text of an update, or a list of such texts.
+  // The panes hear store:changed one time for each call, also for a list.
+  async update(updateText, { source = "inline" } = {}) {
+    await this.init();
+
+    const texts = Array.isArray(updateText) ? updateText : [updateText];
+    for (const text of texts) {
+      if (!isUpdateQuery(text)) throw new Error("update(): the text is not a SPARQL update");
+    }
+
+    let changed = false;
+    try {
+      for (const text of texts) {
+        this._store.update(text);
+        changed = true;
+      }
+    } finally {
+      if (changed) bus.emit("store:changed", { source });
+    }
+
+    return { kind: "update", source };
+  }
+
+  // Run a read query and keep the RDF terms. Each cell of a row is { value, term }.
   async selectBindings(queryText) {
     await this.init();
 
     const q = String(queryText || "").trim();
-    const res = this.store.query(q);
+    const res = this._store.query(q);
 
     const rows = [];
     for (const binding of res) {

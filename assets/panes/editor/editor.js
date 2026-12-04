@@ -1,4 +1,3 @@
-import app from "@core/queries.js";
 import { bus } from "@core/events.js";
 import { BASES } from "@rdf/config.js";
 import {
@@ -35,16 +34,12 @@ const ACTIONS = [
 
 // --- module state ------------------------------------------------------
 let editorRoot = null;
+let _queries = null;
 
 // cache templates so we don't re-fetch every time (persists while module is loaded)
 const _templateCache = new Map();
 
 // ---- helpers ----------------------------------------------------------
-async function ensureStore() {
-  if (!app.store) await app.init();
-  return app.store;
-}
-
 function getCurrentAction(actionSelect) {
   return ACTIONS.find(a => a.id === actionSelect.value) || ACTIONS[0];
 }
@@ -61,7 +56,7 @@ async function loadGsnTypes(typeSelect) {
     bust: true
   });
 
-  const rows = await app.selectBindings(q);
+  const rows = await _queries.selectBindings(q);
 
   typeSelect.innerHTML = "";
   for (const row of rows || []) {
@@ -126,9 +121,9 @@ let _onActionChange = null;
 let _onRun = null;
 let _busLeftTab = null;
 
-export async function mount({ root }) {
+export async function mount({ root, queries }) {
   editorRoot = root;
-  await ensureStore();
+  _queries = queries;
 
   await mountTemplate(root, {
     templateUrl: HTML,
@@ -192,7 +187,7 @@ export async function mount({ root }) {
       previewEl.textContent = finalQuery;
 
       // Run the update. The query facade emits store:changed, and the other panes refresh.
-      await app.runText(finalQuery, { source: action.templatePath });
+      await _queries.update(finalQuery, { source: action.templatePath });
     } catch (e) {
       console.error("[editor] run failed:", e);
       previewEl.textContent = `ERROR:\n${e?.message || String(e)}\n\n---\n\n${previewEl.textContent || ""}`;
