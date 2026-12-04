@@ -191,6 +191,9 @@
     },
     "rows": 1
   },
+  "read_ontologyVersion.sparql": {
+    "rows": 1
+  },
   "read_solutionWithCode.sparql": {
     "params": {
       "solutionIri": "https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#Sn11"

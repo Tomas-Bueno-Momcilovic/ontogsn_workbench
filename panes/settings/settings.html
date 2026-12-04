@@ -9,9 +9,11 @@
       </p>
 
       <p class="cfg-subtitle">
-        Note: your <code>index.html</code> currently clears <code>localStorage</code> on <code>load</code>,
-        so persistence may not survive future reloads unless you adjust that dev-only block.
+        The address parameter <code>?reset</code> deletes the stored changes.
       </p>
+
+      <!-- settings.js fills this line from data/queries/read_ontologyVersion.sparql. -->
+      <p class="cfg-subtitle" id="settings-ontology-version"></p>
     </div>
 
     <div class="cfg-actions">
@@ -34,8 +36,8 @@
     <div class="cfg-grid" id="settings-bases-grid"></div>
 
     <p class="cfg-hint">
-      Existing imports like <code>BASE_CASE</code> remain constants; prefer using
-      <code>DATASETS[].base</code> / <code>BASES</code> for runtime edits.
+      With stored changes, the store loads each dataset with the base in its row of
+      <code>DATASETS</code>, not with a value of <code>BASES</code>.
     </p>
   </details>
 

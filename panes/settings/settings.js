@@ -7,10 +7,13 @@ import {
   applyConfigOverrides
 } from "@rdf/config.js";
 
-import { resolveEl, escapeHtml, downloadText, mountTemplate } from "@core/utils.js";
+import { resolveEl, escapeHtml, downloadText, mountTemplate, fetchText } from "@core/utils.js";
 
 const HTML = new URL("./settings.html", import.meta.url);
 const CSS  = new URL("./settings.css",  import.meta.url);
+
+// The title and the owl:versionInfo of the OntoGSN ontology in the store.
+const VERSION_QUERY = "@data/queries/read_ontologyVersion.sparql";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -219,7 +222,26 @@ function _wireEvents(root, { signal } = {}) {
   }, { signal });
 }
 
-async function renderSettingsPane(root) {
+// Show which version of the OntoGSN ontology the store holds.
+async function _renderOntologyVersion(root, queries) {
+  const el = root.querySelector("#settings-ontology-version");
+  if (!el || !queries) return;
+
+  try {
+    const rows = await queries.selectBindings(await fetchText(VERSION_QUERY));
+    const version = rows[0]?.version?.value;
+    const title = rows[0]?.title?.value || "OntoGSN";
+
+    el.textContent = version
+      ? `The store holds ${title} ${version}.`
+      : "The store holds no version of the OntoGSN ontology.";
+  } catch (err) {
+    console.warn("[settings] version query failed:", err);
+    el.textContent = "";
+  }
+}
+
+async function renderSettingsPane(root, queries) {
   if (!root) return;
 
   await mountTemplate(root, {
@@ -228,6 +250,7 @@ async function renderSettingsPane(root) {
   });
 
   _renderDynamicBits(root);
+  await _renderOntologyVersion(root, queries);
 }
 
 // ---------------------------------------------------------------------------
@@ -236,32 +259,21 @@ async function renderSettingsPane(root) {
 
 let _rootEl = null;
 let _ac = null;
-let _suspended = false;
 
-export async function mount({ root } = {}) {
+export async function mount({ root, queries } = {}) {
   _rootEl = root ?? resolveEl("#settings-root", { required: true, name: "Settings pane root" });
 
   // fresh abort controller per mount (for clean listener cleanup)
   _ac?.abort?.();
   _ac = new AbortController();
 
-  await renderSettingsPane(_rootEl);
+  await renderSettingsPane(_rootEl, queries);
   _wireEvents(_rootEl, { signal: _ac.signal });
 
   return () => unmount();
 }
 
-export async function resume() {
-  _suspended = false;
-}
-
-export async function suspend() {
-  _suspended = true;
-}
-
 export async function unmount() {
-  _suspended = true;
-
   try { _ac?.abort?.(); } catch {}
   _ac = null;
 
@@ -272,4 +284,4 @@ export async function unmount() {
   _rootEl = null;
 }
 
-export default { mount, resume, suspend, unmount };
+export default { mount, unmount };

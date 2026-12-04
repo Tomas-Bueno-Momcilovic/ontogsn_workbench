@@ -15,5 +15,8 @@ UI editor for runtime RDF configuration (`rdf/config.js`). Lets you override BAS
 - `Apply now` — applies in-memory without reload
 - `Reset overrides` — clears stored overrides and reloads
 
+## Version line
+The pane shows which version of the OntoGSN ontology the store holds, for example "The store holds OntoGSN-Main 1.4.1." The query `read_ontologyVersion.sparql` reads `owl:versionInfo` and `dc:title` of the ontology IRI `https://w3id.org/OntoGSN/ontology`.
+
 ## Exports
-- Pane lifecycle: `mount`, `resume`, `suspend`, `unmount`
+- Pane lifecycle: `mount`, `unmount`
