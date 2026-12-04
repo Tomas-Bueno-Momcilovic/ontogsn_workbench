@@ -11,11 +11,14 @@ The Workbench loads a fixed copy of the OntoGSN ontology, which can be older tha
 3. Select the tab **Tree**.
 4. Next to **Rules**, select **Overloaded car**.
 5. Next to **Rules**, select **Challenge doubt**.
-6. At the bottom right of the graph, select **M:Car**.
+6. Next to **Rules**, select **Challenge defeat**.
+7. At the bottom right of the graph, select **M:Car**.
 
 The rule **Overloaded car** calculated that the roof load is above its limit. It added a challenge (the red node D1.2) to the goal G1.2, which claims that the roof load stays within its limit. The **Model** view now shows a warning and marks the parts of the car that carry the load.
 
 The rule **Challenge doubt** is a rule of OntoGSN. It found that a true goal challenges G1.2, and it put G1.2 in doubt. The graph marks G1.2 as **in doubt**.
+
+The rule **Challenge defeat** runs two rules of OntoGSN. One of them found that G1.2 is in doubt and that its challenge is a developed goal, and it defeated G1.2. The graph marks G1.2 as **defeated**.
 
 ## The screen
 

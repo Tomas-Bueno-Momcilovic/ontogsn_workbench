@@ -84,8 +84,9 @@
         </label>
 
         <label class="gsn-chip"
-            title="OntoGSN rule RL-GSN-challenge_defeat: an element that a valid solution challenges is defeated">
+            title="OntoGSN rules RL-GSN-challenge_defeat and RL-GSN-undeveloped_defeat: an element is defeated if a valid solution challenges it, or if it is in doubt and a developed goal challenges it">
             <input type="checkbox" data-queries="@data/queries/RL-GSN-challenge_defeat.rq;
+                    @data/queries/RL-GSN-undeveloped_defeat.rq;
                     @data/queries/visualize_defeated_nodes.sparql" data-class="defeated">
             Challenge defeat
         </label>

@@ -104,8 +104,8 @@
     "queries": {
       "copy": "data/queries/RL-GSN-*.rq, data/queries/WQ-GSN-*.rq",
       "source": "ontology/queries/",
-      "count": 16,
-      "state": "The same branch. On 2026-12-04, the 16 files were the same as the files in the OntoGSN working tree."
+      "count": 17,
+      "state": "The same branch. On 2026-12-04, the 17 files were the same as the files in the OntoGSN working tree."
     }
   }
 }

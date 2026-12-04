@@ -42,10 +42,10 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `visualize_graph_by_module.sparql` | A template query to **select** all visualizable triples (`?s ?p ?o`) that belong to a specific `gsn:Module`. |
 | `visualize_invalid_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:valid false` for highlighting. |
 | `visualize_layers.sparql` | **Selects** nodes and their corresponding "defence-in-depth" layers for rendering the layered or swimlane visualization. |
-| `visualize_undev_nodes.sparql` | **Selects** all nodes that are considered undeveloped, either by being explicitly marked or by being a Goal/Strategy with no further support. |
+| `visualize_undev_nodes.sparql` | **Selects** all nodes that are considered undeveloped, either by being explicitly marked or by being a Goal/Strategy with no further support. A node with `gsn:undeveloped false` is not in the result. |
 | `visualize_untrue_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:true false` for highlighting. |
 | `visualize_valid_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:valid true` for highlighting. |
-| `write_defeater_overloadedCar.sparql` | **Inserts** a goal that challenges the goal G1.2 (`gsn:challenges`), if the active load on the roof is above the limit. The new goal is true (`gsn:true true`), so the rule `RL-GSN-challenge_doubt.rq` puts G1.2 in doubt. The query does not assert `gsn:Defeater`, because OntoGSN infers that class for a goal that challenges. |
+| `write_defeater_overloadedCar.sparql` | **Inserts** a goal that challenges the goal G1.2 (`gsn:challenges`), if the active load on the roof is above the limit. The new goal is true (`gsn:true true`), so the rule `RL-GSN-challenge_doubt.rq` puts G1.2 in doubt. The new goal is developed (`gsn:undeveloped false`), so the rule `RL-GSN-undeveloped_defeat.rq` then defeats G1.2. The query does not assert `gsn:Defeater`, because OntoGSN infers that class for a goal that challenges. |
 
 ## Templates
 
@@ -64,6 +64,7 @@ A write query (`WQ`) holds its parameters in its first `VALUES` block, with one 
 | `RL-GSN-challenge_doubt.rq` | Rule. **Sets** `gsn:inDoubt true` on each element that a true goal challenges. |
 | `RL-GSN-contradictory_goal_truth.rq` | Rule. **Sets** `gsn:valid false` on each true element that has a false goal as its support. |
 | `RL-GSN-solution_propagation_false.rq` | Rule. **Sets** `gsn:true false` on each element that has a false `gsn:Solution` as its support. |
+| `RL-GSN-undeveloped_defeat.rq` | Rule. **Sets** `gsn:defeated true` on each element in doubt that a developed goal (`gsn:undeveloped false`) challenges. |
 | `WQ-GSN-create_goal_under_parent.rq` | **Inserts** a goal below an element. |
 | `WQ-GSN-create_strategy_between_goals.rq` | **Inserts** a strategy between an element and the elements that support it. |
 | `WQ-GSN-create_solution_with_artefact.rq` | **Inserts** a solution below a goal, and the artefact that the solution refers to. |

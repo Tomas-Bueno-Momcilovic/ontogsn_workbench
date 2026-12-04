@@ -6,6 +6,7 @@ WHERE {
     UNION
     {?s a ?type.
      FILTER(?type IN (gsn:Goal,gsn:Strategy)) 
+        FILTER NOT EXISTS { ?s gsn:undeveloped false . }
         FILTER NOT EXISTS {
             ?s gsn:supportedBy ?n.
             ?n a ?typeN.
