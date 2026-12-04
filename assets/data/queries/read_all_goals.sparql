@@ -13,7 +13,6 @@ SELECT DISTINCT ?goalId ?label ?moduleId WHERE {
 
   OPTIONAL {
     { ?goal gsn:inModule ?module }
-    UNION { ?module gsn:hasMember ?goal }
     UNION { ?goal schema:isPartOf ?module }
 
     BIND(REPLACE(STR(?module), "^.*[#/]", "") AS ?moduleId)
