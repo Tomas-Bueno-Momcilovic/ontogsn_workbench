@@ -32,7 +32,7 @@ function onRightTab(ev) {
   const d = ev?.detail || {};
   if (d.view !== "graph") return;
 
-  const q = d.query || PATHS?.q?.visualize || "data/queries/visualize_graph.sparql";
+  const q = d.query || PATHS.q.visualize;
 
   // A tab with a module opens the graph of that module. With no module, it opens the whole graph.
   ensureApp()

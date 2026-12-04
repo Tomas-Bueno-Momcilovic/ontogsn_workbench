@@ -3,7 +3,7 @@ import { bus } from "@core/events.js";
 import { BASES } from "@rdf/config.js";
 import {
   mountTemplate,
-  fetchRepoText,
+  fetchText,
   resolveEl,
   applyTemplate,
   safeInvoke,
@@ -22,7 +22,7 @@ const ACTIONS = [
   {
     id: "create-gsn-element",
     label: "Create GSN node",
-    templatePath: "data/queries/create_gsn_element.sparql",
+    templatePath: "@data/queries/create_gsn_element.sparql",
     fields: [
       { name: "ID",        label: "Identifier (e.g. G1.1)", placeholder: "G1.1" },
       { name: "IRI",       label: "Local name (e.g. car_G1_1)", placeholder: "car_G1_1", kind: "localName" },
@@ -56,9 +56,7 @@ function shortenGsnType(iri) {
 }
 
 async function loadGsnTypes(typeSelect) {
-  const q = await fetchRepoText("data/queries/read_allowed_gsnElements.sparql", {
-    from: import.meta.url,
-    upLevels: 2,
+  const q = await fetchText("@data/queries/read_allowed_gsnElements.sparql", {
     cache: "no-store",
     bust: true
   });
@@ -85,9 +83,7 @@ async function loadGsnTypes(typeSelect) {
 async function getTemplate(action) {
   if (_templateCache.has(action.id)) return _templateCache.get(action.id);
 
-  const txt = await fetchRepoText(action.templatePath, {
-    from: import.meta.url,
-    upLevels: 2,
+  const txt = await fetchText(action.templatePath, {
     cache: "no-store",
     bust: true
   });

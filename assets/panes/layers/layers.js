@@ -3,8 +3,7 @@ import app from "@core/queries.js";
 //import panes from "@core/panes.js";
 import {
   ensureCss,
-  repoHref,
-  fetchRepoTextCached,
+  fetchTextCached,
   resolveEl,
   uid,
   addToSetMap,
@@ -19,8 +18,8 @@ import {
 } from "@core/utils.js";
 import { bus } from "@core/events.js";
 
-ensureCss(repoHref("panes/graph/graph.css", { from: import.meta.url, upLevels: 2 }));
-ensureCss(repoHref("panes/layers/layers.css", { from: import.meta.url, upLevels: 2 }));
+ensureCss("@panes/graph/graph.css");
+ensureCss(new URL("./layers.css", import.meta.url));
 
 const NODE_H = 26;
 
@@ -885,15 +884,13 @@ let _stale = false;
 // Parameters of the last render, for a render after a store change.
 let _lastRender = {};
 
-const Q_GRAPH = "data/queries/visualize_graph.sparql";
-const Q_LAYERS = "data/queries/visualize_layers.sparql";
+const Q_GRAPH = "@data/queries/visualize_graph.sparql";
+const Q_LAYERS = "@data/queries/visualize_layers.sparql";
 
 async function fetchQueryRows(queryPath) {
   if (!app.store) await app.init();
 
-  const query = await fetchRepoTextCached(queryPath, {
-    from: import.meta.url,
-    upLevels: 2,
+  const query = await fetchTextCached(queryPath, {
     cache: "no-store",
     bust: true,
   });
@@ -917,7 +914,7 @@ async function renderIntoRoot({ queryPath = null, renderOpts = {} } = {}) {
   if (!_root) return;
 
   const seq = ++_renderSeq;
-  const qPath = queryPath || "data/queries/visualize_graph.sparql";
+  const qPath = queryPath || Q_GRAPH;
 
   _lastRender = { queryPath, renderOpts };
   _stale = false;

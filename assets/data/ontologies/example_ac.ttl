@@ -16,7 +16,7 @@ case:arXivPaper rdfs:label "arXiv preprint" .
 owl:Ontology rdfs:label "Ontology" .
 
 case:OntoGSNPlayground a xyz:WebApp;
-                        schema:contentUrl "data/welcome.md" .
+                        schema:contentUrl "welcome.md" .
 
 case:AC_ACT_FASTRobustLLM
     a gsn:AssuranceCase ;
@@ -33,7 +33,7 @@ case:AC_ACT_FASTRobustLLM
 case:AC_ACT_FASTRobustLLM ex:summarizedIn case:ACT_FAST_Document .
 
 case:ACT_FAST_Document a ex:Document ;
-                       schema:contentUrl "data/report.md" .
+                       schema:contentUrl "report.md" .
 
 case:ARG_Robustness
     a gsn:Argument ;

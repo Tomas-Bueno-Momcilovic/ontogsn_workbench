@@ -2,15 +2,14 @@ import queries from "@core/queries.js";
 import panes from "@core/panes.js";
 import { bus, emitCompat } from "@core/events.js";
 import { PATHS } from "@rdf/config.js";
-import { fetchRepoText, mountTemplate } from "@core/utils.js";
+import { fetchText, mountTemplate } from "@core/utils.js";
 
 const BRIDGE_CSS = new URL("./bridgeGraphDocument.css", import.meta.url);
 
 const CFG = {
-  // You can add these to rdf/config.js PATHS.q.*, or keep these defaults.
-  qNodeToDoc: PATHS?.q?.bridge_nodeToDoc || "/assets/data/queries/bridge_node_to_doc.sparql",
-  qDocToGraph: PATHS?.q?.bridge_docToGraph || "/assets/data/queries/read_docToGraph.sparql",
-  qDocLinkIndex: PATHS?.q?.read_docLinkIndex || "/assets/data/queries/read_docLinkIndex.sparql",
+  qNodeToDoc: PATHS.q.bridge_nodeToDoc,
+  qDocToGraph: PATHS.q.bridge_docToGraph,
+  qDocLinkIndex: PATHS.q.read_docLinkIndex,
 
   // UX
   autoShowDoc: true,
@@ -62,11 +61,11 @@ function firstNonNull(obj, keys) {
 }
 
 async function loadQueryText(path) {
-  // Prefer query service cache/loader if you have it; else fall back to fetchRepoText
+  // Prefer query service cache/loader if you have it; else fall back to fetchText
   if (queries?.qs?.fetchQueryText) {
     return queries.qs.fetchQueryText(path, { cache: CFG.cache, bust: CFG.bust });
   }
-  return fetchRepoText(path, { from: import.meta.url, upLevels: 2, cache: CFG.cache, bust: CFG.bust });
+  return fetchText(path, { cache: CFG.cache, bust: CFG.bust });
 }
 
 function substTemplate(tmpl, vars) {

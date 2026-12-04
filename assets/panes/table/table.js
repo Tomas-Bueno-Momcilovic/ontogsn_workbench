@@ -1,12 +1,12 @@
 import app   from "@core/queries.js";
 import panes from "@core/panes.js";
-import { mountTemplate, resolveEl, fetchRepoText, escapeHtml, termToDisplay } from "@core/utils.js";
+import { mountTemplate, resolveEl, fetchText, escapeHtml, termToDisplay } from "@core/utils.js";
 import { bus } from "@core/events.js";
 
 const HTML = new URL("./table.html", import.meta.url);
 const CSS  = new URL("./table.css", import.meta.url);
 
-const DEFAULT_TABLE_QUERY = "data/queries/read_graph.sparql";
+const DEFAULT_TABLE_QUERY = "@data/queries/read_graph.sparql";
 
 // ---------------------------------------------------------------------------
 // Rendering helpers
@@ -142,9 +142,7 @@ class TableApp {
     try {
       await ensureStore();
 
-      const queryText = await fetchRepoText(queryPath, {
-        from: import.meta.url,
-        upLevels: 2,
+      const queryText = await fetchText(queryPath, {
         cache: "no-store",
         bust: true
       });

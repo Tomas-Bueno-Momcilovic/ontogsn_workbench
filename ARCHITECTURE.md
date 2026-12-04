@@ -41,6 +41,7 @@ The layout module (`assets/core/layout.js`) uses the same life cycle. When one s
 | Topic | Convention | Example |
 |---|---|---|
 | Registration | `panes.registerPane(slot, rootId, () => import(...), { cache })`. The import is lazy. | `assets/core/boot.js` |
+| Paths | Code and HTML name a file through an alias of the import map: `@data/queries/read_graph.sparql`. `resolvePath` in `assets/core/utils.js` gives the URL, and `fetchText` calls it. A path in the store has no alias and is relative to the data folder: `report.md`. | `assets/core/rdf/config.js`, `assets/panes/graph/graph.html` |
 | Tabs | A `button.tab` inside a `[data-tab-group]` element names the pane in `data-pane`. It passes parameters in `data-view`, `data-query`, `data-doc-query`, `data-doc-var` and `data-label`. A tab that shows only an icon has the class `tab-icon` and gives its name in `data-label`. | `index.html` |
 | Layout | The layout module sets two values on `#shell`, and the style sheet does the rest. The variable `--split` is the share of the left slot, from 0 to 1. The attribute `data-max` names the slot at full size. A button with `data-layout-max` switches the full size. The browser stores the share as `ontogsn.layout.split`. | `assets/core/layout.js`, `assets/core/app.css` |
 | Size | A view takes the size of its root element. It has no fixed height in pixels. It fits again from a `ResizeObserver` on that element, not from the `resize` event of the window. | `assets/panes/graph/graph.app.js` |
@@ -93,7 +94,7 @@ These parts are older than the conventions. Do not copy them into new code.
 
 | Part | Where | Use this instead |
 |---|---|---|
-| The folder `assets/` holds all code and data. It was a temporary choice. | Repository root | The import map aliases. Do not write `assets/` into a new module. |
+| The folder `assets/` holds all code and data. It was a temporary choice. | Repository root | The import map aliases. Only `index.html` names `assets/`. |
 | The aliases `run` and `runInline`. | `assets/core/queries.js` | `runPath` and `runText`. |
 | A direct call on the store. | Four panes | The query facade. A direct update emits no `store:changed`. |
 | The right controller (`setRightController`, `clearRightPane`). Only the model pane uses it. | `assets/core/panes.js` | A view controller that the pane keeps and destroys itself. |

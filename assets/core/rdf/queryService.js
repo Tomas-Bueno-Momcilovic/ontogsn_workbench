@@ -1,4 +1,4 @@
-import { fetchRepoText } from "@core/utils.js";
+import { fetchText } from "@core/utils.js";
 import { isUpdateQuery, bindingsToRows } from "@rdf/sparql.js";
 
 /**
@@ -24,7 +24,7 @@ export function createQueryService(store, {
   const now = () => (globalThis.performance?.now?.() ?? Date.now());
 
   async function fetchQueryText(path, fetchOpts = {}) {
-    return fetchRepoText(path, { ...defaultFetch, ...fetchOpts });
+    return fetchText(path, { ...defaultFetch, ...fetchOpts });
   }
 
   async function runText(queryText, { source = "inline" } = {}) {

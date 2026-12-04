@@ -1,12 +1,12 @@
 import init, { Store } from "https://cdn.jsdelivr.net/npm/oxigraph@0.5.2/web.js";
 import { MIME_TTL, DATASETS } from "@rdf/config.js";
-import { fetchRepoText } from "@core/utils.js";
+import { fetchText } from "@core/utils.js";
 
 let _store = null;
 let _initPromise = null;
 
 async function fetchTTL(pathOrUrl, { cache = "no-store", bust = true } = {}) {
-  const txt = await fetchRepoText(pathOrUrl, { cache, bust });
+  const txt = await fetchText(pathOrUrl, { cache, bust });
 
   const first = txt.split(/\r?\n/).find(l => l.trim().length) || "";
   if (first.startsWith("<!")) {

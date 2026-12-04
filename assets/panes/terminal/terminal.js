@@ -7,12 +7,12 @@ const HTML = new URL("./terminal.html", import.meta.url);
 const CSS  = new URL("./terminal.css",  import.meta.url);
 
 // Query paths (these files will be added below)
-const Q_ALL_GOALS     = "data/queries/read_all_goals.sparql";
-const Q_ALL_SOLUTIONS = "data/queries/read_all_solutions.sparql";
+const Q_ALL_GOALS     = "@data/queries/read_all_goals.sparql";
+const Q_ALL_SOLUTIONS = "@data/queries/read_all_solutions.sparql";
 
 // Optional built-ins (already exist in your repo)
-const Q_ALL_NODES     = "data/queries/read_all_nodes.sparql";
-const Q_LIST_MODULES  = "data/queries/list_modules.sparql";
+const Q_ALL_NODES     = "@data/queries/read_all_nodes.sparql";
+const Q_LIST_MODULES  = "@data/queries/list_modules.sparql";
 
 const HISTORY_KEY  = "ontogsn_terminal_history_v1";
 const MAX_HISTORY  = 200;
@@ -435,7 +435,7 @@ class TerminalApp {
 
       if (n.startsWith("open doc ")) {
         const path = cmd.slice("open doc ".length).trim();
-        if (!path) throw new Error("Missing doc path. Example: open doc /assets/docs/readme.md");
+        if (!path) throw new Error("Missing doc path. Example: open doc report.md");
 
         // Activate Document tab and open the doc
         this.panes.activateLeftTab?.("tab-doc");

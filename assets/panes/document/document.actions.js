@@ -5,8 +5,7 @@ import { bus, emitCompat } from "@core/events.js";
 import {
   escapeHtml,
   fetchText,
-  fetchRepoText,
-  repoHref
+  resolvePath
 } from "@core/utils.js";
 
 import { renderMarkdown, decorateDocRanges } from "./document.render.js";
@@ -101,10 +100,8 @@ function showDocEntityTooltip(targetEl, tag, rows) {
 export async function handleDocEntityClick(tag, targetEl) {
   await app.init();
 
-  const qPath = "data/queries/read_documentEntity.sparql";
-  let queryText = await fetchRepoText(qPath, {
-    from: import.meta.url,
-    upLevels: 2,
+  const qPath = "@data/queries/read_documentEntity.sparql";
+  let queryText = await fetchText(qPath, {
     cache: "no-store",
     bust: true
   });
@@ -123,8 +120,8 @@ function resolveDocUrl(relOrAbs) {
 
   if (s.startsWith("//")) return `${location.protocol}${s}`;
 
-  const url = repoHref(s, { from: import.meta.url, upLevels: 2 });
-  const u = new URL(url, location.href);
+  // A document path from the store is relative to the data folder.
+  const u = new URL(resolvePath(s));
 
   if (!["http:", "https:"].includes(u.protocol)) {
     throw new Error(`Blocked document URL protocol: ${u.protocol}`);
@@ -174,9 +171,7 @@ export async function runDocQueryInto(rootEl, queryPath, varHint) {
 
   await app.init();
 
-  const queryText = await fetchRepoText(queryPath, {
-    from: import.meta.url,
-    upLevels: 2,
+  const queryText = await fetchText(queryPath, {
     cache: "no-store",
     bust: true
   });
