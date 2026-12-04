@@ -5,7 +5,7 @@ This directory contains all the SPARQL queries used by the frontend application 
 | Query | Purpose |
 | :--- | :--- |
 | `create_gsn_element.sparql` | A template query to **insert** a new GSN element (Goal, Strategy, etc.) into the triplestore with a given IRI, ID, label, and statement. |
-| `delete_defeater_overloadedCar.sparql` | **Deletes** the specific `gsn:Defeater` that indicates the car roof is overloaded. This is the inverse of `write_defeater_overloadedCar.sparql`. |
+| `delete_defeater_overloadedCar.sparql` | **Deletes** the challenge that `write_defeater_overloadedCar.sparql` inserts. |
 | `list_modules.sparql` | **Selects** all `gsn:Module` instances and their labels, used to populate the module selection bar at the bottom of the UI. |
 | `propagate_context.sparql` | **Selects** all nodes that are supported by (or are descendants of) a top-level element that is in the context of a specific IRI. Used for highlighting the graph. |
 | `propagate_defeater.sparql` | **Selects** all nodes in the hierarchy that are affected by a specific `gsn:Defeater`, traversing up the `supportedBy` chain from the challenged goal. |
@@ -32,4 +32,4 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `visualize_layers.sparql` | **Selects** nodes and their corresponding "defence-in-depth" layers for rendering the layered or swimlane visualization. |
 | `visualize_undev_nodes.sparql` | **Selects** all nodes that are considered undeveloped, either by being explicitly marked or by being a Goal/Strategy with no further support. |
 | `visualize_valid_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:valid true` for highlighting. |
-| `write_defeater_overloadedCar.sparql` | **Inserts** a `gsn:Defeater` element to indicate that the car's roof load capacity is being challenged because the load is too heavy. |
+| `write_defeater_overloadedCar.sparql` | **Inserts** a goal that challenges the goal G1.2 (`gsn:challenges`), if the active load on the roof is above the limit. The query does not assert `gsn:Defeater`, because OntoGSN infers that class for a goal that challenges. |
