@@ -495,6 +495,28 @@ html[data-theme="dark"] .gsn-host {
   stroke-dasharray: 5 3;
 }
 
+/* The two marks of a challenge use the colors of the defeater. */
+.gsn-node.doubt rect,
+.gsn-node.doubt circle,
+.gsn-node.doubt ellipse,
+.gsn-node.doubt polygon {
+  stroke: var(--def);
+  stroke-width: 2.5px;
+  stroke-dasharray: 2 2;
+  fill: var(--def-prop-fill);
+  fill-opacity: 1;
+}
+
+.gsn-node.defeated rect,
+.gsn-node.defeated circle,
+.gsn-node.defeated ellipse,
+.gsn-node.defeated polygon {
+  stroke: var(--def);
+  stroke-width: 2.5px;
+  fill: var(--def-fill);
+  fill-opacity: 1;
+}
+
 .gsn-node-tag {
   font-size: 11px;
   font-weight: 600;
