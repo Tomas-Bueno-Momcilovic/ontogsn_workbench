@@ -60,7 +60,7 @@
       <div class="slot-strip">
         <div id="leftButtons" class="tabs" data-tab-group="left-main" role="tablist" aria-label="Views of the left pane">
           <button id="tab-welcome" class="tab active" type="button" role="tab" data-pane="doc-root"
-            data-doc-query="data/queries/read_welcomeDoc.sparql" data-doc-var="doc">
+            data-doc-query="@data/queries/read_welcomeDoc.sparql" data-doc-var="doc">
             Welcome
           </button>
 
@@ -77,7 +77,7 @@
           </button>
 
           <button id="tab-doc" class="tab" type="button" role="tab" data-pane="doc-root"
-            data-doc-query="data/queries/read_document.sparql" data-doc-var="doc">
+            data-doc-query="@data/queries/read_document.sparql" data-doc-var="doc">
             Document
           </button>
 
@@ -139,7 +139,7 @@
       <div class="slot-strip">
         <div id="rightButtons" class="tabs" data-tab-group="right-main" role="tablist" aria-label="Views of the right pane">
           <button id="btn-tree-view" class="tab active" type="button" role="tab" data-view="graph"
-            data-pane="graph-root" data-query="./assets/data/queries/visualize_graph.sparql" data-no-table="1"
+            data-pane="graph-root" data-query="@data/queries/visualize_graph.sparql" data-no-table="1"
             data-module="https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#M1">
             Tree
           </button>
@@ -150,7 +150,7 @@
           </button>
 
           <button id="btn-model-view" class="tab" type="button" role="tab" data-view="model" data-pane="model-root"
-            data-query="./assets/data/queries/read_carLoadWeight.sparql" data-no-table="1">
+            data-query="@data/queries/read_carLoadWeight.sparql" data-no-table="1">
             Model
           </button>
 

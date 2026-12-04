@@ -2,18 +2,33 @@
 const _textCache = new Map();   // key: url.href -> string
 const _cssLinked = new Set();   // key: url.href -> true
 
-function _asUrl(u) {
-  // Normalize to absolute URL so comparisons are stable across pages/base paths.
-  return (u instanceof URL) ? u : new URL(String(u), document.baseURI);
+// --- Paths ----------------------------------------------------------------
+
+// The import map in index.html is the one place that knows where the folders are.
+// Code and HTML name a file through an alias of that map: "@data/queries/read_graph.sparql".
+// A path with no alias is a path from the store, and it is relative to the data folder.
+// The result is an absolute URL.
+export function resolvePath(path) {
+  if (path instanceof URL) return path.href;
+
+  const s = String(path ?? "").trim();
+  if (!s) throw new Error("resolvePath: the path is empty");
+
+  // Already an absolute URL (http:, https:, data:, blob:, etc.)
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s)) return s;
+
+  if (s.startsWith("@")) return import.meta.resolve(s);
+
+  return import.meta.resolve("@data/" + s.replace(/^(\.?\/)+/, ""));
 }
 
 /**
- * Fetch text with optional caching.
+ * Fetch text with optional caching. The path goes through resolvePath().
  * - cache: "force-cache" (default) is good for GH Pages / production.
  * - for dev, use cache:"no-store" or bust:true
  */
-export async function fetchText(url, { cache = "force-cache", bust = false } = {}) {
-  const u = _asUrl(url);
+export async function fetchText(path, { cache = "force-cache", bust = false } = {}) {
+  const u = new URL(resolvePath(path));
   const key = u.href;
 
   const memoize = (!bust && cache !== "no-store");
@@ -58,35 +73,16 @@ export function sparqlIri(iri) {
   return `<${s}>`;
 }
 
-const _repoTextCache = new Map(); // key: resolved URL -> text
+const _onceTextCache = new Map(); // key: resolved URL -> text
 
-// Fetch a repository file one time for each page load, then answer from memory.
+// Fetch a file one time for each page load, then answer from memory.
 // The fetch parameters apply to that first request only.
-export async function fetchRepoTextCached(path, { from = import.meta.url, upLevels = 2, ...opts } = {}) {
-  const key = repoHref(path, { from, upLevels });
-  if (_repoTextCache.has(key)) return _repoTextCache.get(key);
+export async function fetchTextCached(path, opts = {}) {
+  const key = resolvePath(path);
+  if (_onceTextCache.has(key)) return _onceTextCache.get(key);
   const txt = await fetchText(key, opts);
-  _repoTextCache.set(key, txt);
+  _onceTextCache.set(key, txt);
   return txt;
-}
-
-
-// Join "/assets/..." against the repo root (not the site origin root).
-export function repoHref(path, { from = import.meta.url, upLevels = 2 } = {}) {
-  const base = repoBasePath(from, upLevels); // no trailing slash
-  const s = String(path ?? "");
-
-  // Already an absolute URL (http:, https:, data:, blob:, etc.)
-  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s)) return s;
-
-  if (s.startsWith("#") || s.startsWith("?")) return `${base}/${s}`;
-
-  // Treat leading "/" as repo-relative (so it becomes `${base}/assets/...`, not `origin/assets/...`)
-  return `${base}${s.startsWith("/") ? "" : "/"}${s}`;
-}
-
-export async function fetchRepoText(path, { from = import.meta.url, upLevels = 2, ...opts } = {}) {
-  return fetchText(repoHref(path, { from, upLevels }), opts);
 }
 
 /**
@@ -103,8 +99,7 @@ export async function loadTemplate(url, opts) {
  * Ensure a stylesheet is linked only once.
  */
 export function ensureCss(href) {
-  const u = _asUrl(href);
-  const key = u.href;
+  const key = resolvePath(href);
 
   if (_cssLinked.has(key)) return;
 
@@ -185,18 +180,6 @@ export function splitTokens(raw, re = /[;,]/) {
     .split(re)
     .map(s => s.trim())
     .filter(Boolean);
-}
-
-export function repoBaseUrl(from = import.meta.url, upLevels = 2) {
-  let u = new URL(from);
-  for (let i = 0; i < upLevels; i++) u = new URL("../", u);
-  return u;
-}
-
-export function repoBasePath(from = import.meta.url, upLevels = 2) {
-  const u = repoBaseUrl(from, upLevels);
-  const s = u.protocol.startsWith("http") ? u.href : u.pathname;
-  return s.replace(/\/$/, "");
 }
 
 export function downloadText(filename, text, { mime = "text/plain" } = {}) {

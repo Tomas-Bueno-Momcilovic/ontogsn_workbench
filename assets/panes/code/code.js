@@ -5,9 +5,8 @@ import {
   mountTemplate,
   resolveEl,
   escapeHtml,
-  fetchRepoText,
-  repoHref,
   fetchText,
+  resolvePath,
   highlightCode
 } from "@core/utils.js";
 
@@ -18,8 +17,7 @@ const CSS  = new URL("./code.css",  import.meta.url);
 const TARGET_SOLUTION_IRI =
   "https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#Sn11";
 
-const CODE_BASE_URL = "data/";
-const CODE_SOLUTION_QUERY = "data/queries/read_solutionWithCode.sparql";
+const CODE_SOLUTION_QUERY = "@data/queries/read_solutionWithCode.sparql";
 
 // --- module state ----------------------------------------------------------
 let _root = null;
@@ -64,9 +62,7 @@ function setErrorHtml(solutionIri, err) {
 }
 
 async function fetchCodeMeta(solutionIri) {
-  const raw = await fetchRepoText(CODE_SOLUTION_QUERY, {
-    from: import.meta.url,
-    upLevels: 2,
+  const raw = await fetchText(CODE_SOLUTION_QUERY, {
     cache: "no-store",
     bust: true
   });
@@ -92,10 +88,8 @@ async function fetchCodeMeta(solutionIri) {
     throw new Error(`Invalid py:filePath for ${solutionIri}: "${filePathLiteral}"`);
   }
 
-  const codeUrl = repoHref(CODE_BASE_URL + relativePath, {
-    from: import.meta.url,
-    upLevels: 2
-  });
+  // py:filePath is a path from the store, relative to the data folder.
+  const codeUrl = resolvePath(relativePath);
 
   return {
     codeLanguage: String(langLiteral).toLowerCase(),

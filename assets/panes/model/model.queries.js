@@ -2,10 +2,10 @@
 import app from "@core/queries.js";
 import { fetchText } from "@core/utils.js";
 
-const BOX_ON_QUERY      = new URL("../../data/queries/update_box_on.sparql", import.meta.url);
-const BOX_OFF_QUERY     = new URL("../../data/queries/update_box_off.sparql", import.meta.url);
-const LUGGAGE_ON_QUERY  = new URL("../../data/queries/update_luggage_on.sparql", import.meta.url);
-const LUGGAGE_OFF_QUERY = new URL("../../data/queries/update_luggage_off.sparql", import.meta.url);
+const BOX_ON_QUERY      = "@data/queries/update_box_on.sparql";
+const BOX_OFF_QUERY     = "@data/queries/update_box_off.sparql";
+const LUGGAGE_ON_QUERY  = "@data/queries/update_luggage_on.sparql";
+const LUGGAGE_OFF_QUERY = "@data/queries/update_luggage_off.sparql";
 
 let overloadedQueryTextPromise = null;
 let carLoadWeightQueryTextPromise = null;
@@ -29,20 +29,20 @@ export async function setLoadActive(name, active) {
 export function ensureModelQueriesCached() {
   if (!overloadedQueryTextPromise) {
     overloadedQueryTextPromise = fetchText(
-      new URL("../../data/queries/propagate_overloadedCar.sparql", import.meta.url),
+      "@data/queries/propagate_overloadedCar.sparql",
       { cache: "force-cache" }
     );
   }
   if (!carLoadWeightQueryTextPromise) {
     carLoadWeightQueryTextPromise = fetchText(
-      new URL("../../data/queries/read_carLoadWeight.sparql", import.meta.url),
+      "@data/queries/read_carLoadWeight.sparql",
       { cache: "force-cache" }
     );
   }
   // The state query of the overload rule, the same file that graph.html names.
   if (!overloadStateQueryTextPromise) {
     overloadStateQueryTextPromise = fetchText(
-      new URL("../../data/queries/read_defeater_overloadedCar.sparql", import.meta.url),
+      "@data/queries/read_defeater_overloadedCar.sparql",
       { cache: "force-cache" }
     );
   }

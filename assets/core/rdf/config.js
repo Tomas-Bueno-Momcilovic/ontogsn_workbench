@@ -17,33 +17,35 @@ export const BASES = {
 // Paths to data files
 export const PATHS = {
   // Ontologies
-  onto    : "./assets/data/ontologies/ontogsn.ttl",
-  did     : "./assets/data/ontologies/defence_in_depth.ttl",
-  example : "./assets/data/ontologies/example_ac.ttl",
-  car_ac  : "./assets/data/ontologies/car_assurance.ttl",
-  car     : "./assets/data/ontologies/car.ttl",
-  doclinks: "./assets/data/ontologies/docLinks.ttl",
-  code    : "./assets/data/ontologies/example_python_code.ttl",
-  check   : "./assets/data/ontologies/example_checklist.ttl",
+  onto    : "@data/ontologies/ontogsn.ttl",
+  did     : "@data/ontologies/defence_in_depth.ttl",
+  example : "@data/ontologies/example_ac.ttl",
+  car_ac  : "@data/ontologies/car_assurance.ttl",
+  car     : "@data/ontologies/car.ttl",
+  doclinks: "@data/ontologies/docLinks.ttl",
+  code    : "@data/ontologies/example_python_code.ttl",
+  check   : "@data/ontologies/example_checklist.ttl",
 
   // Base queries
   q: {
-    nodes          : "./assets/data/queries/read_all_nodes.sparql",
-    rels           : "./assets/data/queries/read_all_relations.sparql",
-    visualize      : "./assets/data/queries/visualize_graph.sparql",
-    propCtx        : "./assets/data/queries/propagate_context.sparql",
-    propDef        : "./assets/data/queries/propagate_defeater.sparql",
-    listModules    : "./assets/data/queries/list_modules.sparql",
-    visualizeByMod : "./assets/data/queries/visualize_graph_by_module.sparql",
+    nodes          : "@data/queries/read_all_nodes.sparql",
+    rels           : "@data/queries/read_all_relations.sparql",
+    visualize      : "@data/queries/visualize_graph.sparql",
+    propCtx        : "@data/queries/propagate_context.sparql",
+    propDef        : "@data/queries/propagate_defeater.sparql",
+    listModules    : "@data/queries/list_modules.sparql",
+    visualizeByMod : "@data/queries/visualize_graph_by_module.sparql",
 
-    bridge_nodeToDoc : "./assets/data/queries/read_graphToDoc.sparql",
-    bridge_docToGraph: "./assets/data/queries/read_docToGraph.sparql",
-    read_docLinkIndex: "./assets/data/queries/read_docLinkIndex.sparql",
+    bridge_nodeToDoc : "@data/queries/read_graphToDoc.sparql",
+    bridge_docToGraph: "@data/queries/read_docToGraph.sparql",
+    read_docLinkIndex: "@data/queries/read_docLinkIndex.sparql",
   },
 };
 
 // --- Runtime overrides (UI writes JSON here) -------------------------------
-export const RUNTIME_CONFIG_KEY = "ontogsn_config_overrides_v1";
+// Version 2: a path names its folder through an alias of the import map ("@data/...").
+// The overrides of version 1 hold paths of the older form, so the page does not read them.
+export const RUNTIME_CONFIG_KEY = "ontogsn_config_overrides_v2";
 
 function _isPlainObject(x) {
   return !!x && typeof x === "object" && (x.constructor === Object || Object.getPrototypeOf(x) === null);

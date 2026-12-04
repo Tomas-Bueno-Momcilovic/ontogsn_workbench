@@ -4,7 +4,7 @@ import { bus as coreBus } from "@core/events.js";
 import {
   mountTemplate,
   resolveEl,
-  fetchRepoTextCached,
+  fetchTextCached,
   bindingsToRows,
   escapeHtml,
   sparqlIri,
@@ -22,9 +22,8 @@ import {
 const HTML = new URL("./chat.html", import.meta.url);
 const CSS  = new URL("./chat.css",  import.meta.url);
 
-// repo paths (resolved via fetchRepoTextCached + from/upLevels)
-const Q_CONTEXT = "./data/queries/read_chatContext.sparql";
-const Q_NEIGH   = "./data/queries/read_chatNeighborhood.sparql";
+const Q_CONTEXT = "@data/queries/read_chatContext.sparql";
+const Q_NEIGH   = "@data/queries/read_chatNeighborhood.sparql";
 
 // ---- module state ------------------------------------------------------
 
@@ -67,9 +66,7 @@ function escapeRegexLiteral(s) {
 }
 
 async function loadQueryText(path) {
-  return fetchRepoTextCached(path, {
-    from: import.meta.url,
-    upLevels: 2,
+  return fetchTextCached(path, {
     cache: "no-store",
     bust: true
   });

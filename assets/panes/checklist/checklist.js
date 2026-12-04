@@ -4,8 +4,8 @@ import { bus as coreBus } from "@core/events.js";
 import {
   mountTemplate,
   resolveEl,
-  fetchRepoText,
-  fetchRepoTextCached,
+  fetchText,
+  fetchTextCached,
   shortenIri,
   safeInvoke,
   splitTokens,
@@ -19,9 +19,9 @@ import {
 const HTML = new URL("./checklist.html", import.meta.url);
 const CSS  = new URL("./checklist.css",  import.meta.url);
 
-const GOALS_QUERY_PATH   = "data/queries/read_goalsForChecklist.sparql";
-const PARENTS_QUERY_PATH = "data/queries/read_goalParentsForChecklist.sparql";
-const UPDATE_DONE_PATH   = "data/queries/update_doneForChecklist.sparql";
+const GOALS_QUERY_PATH   = "@data/queries/read_goalsForChecklist.sparql";
+const PARENTS_QUERY_PATH = "@data/queries/read_goalParentsForChecklist.sparql";
+const UPDATE_DONE_PATH   = "@data/queries/update_doneForChecklist.sparql";
 
 // --- UI persistence --------------------------------------------------------
 const COLLAPSE_KEY = "ontogsn_checklist_collapsed_v1";
@@ -88,9 +88,7 @@ function normalizeItem(row) {
 }
 
 async function getUpdateDoneTemplate() {
-  return fetchRepoTextCached(UPDATE_DONE_PATH, {
-    from: import.meta.url,
-    upLevels: 2,
+  return fetchTextCached(UPDATE_DONE_PATH, {
     cache: "no-store",
     bust: true
   });
@@ -135,9 +133,7 @@ function emitSelect(goalIri) {
 // --- queries ---------------------------------------------------------------
 async function queryGoals() {
   await app.init();
-  const queryText = await fetchRepoText(GOALS_QUERY_PATH, {
-    from: import.meta.url,
-    upLevels: 2,
+  const queryText = await fetchText(GOALS_QUERY_PATH, {
     cache: "no-store",
     bust: true
   });
@@ -147,9 +143,7 @@ async function queryGoals() {
 
 async function queryGoalParents() {
   await app.init();
-  const queryText = await fetchRepoText(PARENTS_QUERY_PATH, {
-    from: import.meta.url,
-    upLevels: 2,
+  const queryText = await fetchText(PARENTS_QUERY_PATH, {
     cache: "no-store",
     bust: true
   });

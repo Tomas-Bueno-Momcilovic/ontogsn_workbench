@@ -1,5 +1,6 @@
 // assets/panes/model/model.carConfig.js
 import { fetchText, resolveEl } from "@core/utils.js";
+import { PATHS } from "@rdf/config.js";
 import { SCHEMA, EX, RDF } from "./model.constants.js";
 
 // RDF / Turtle handling via N3 (global from index.html)
@@ -255,9 +256,7 @@ export async function ensureCarConfig({ root = document } = {}) {
   if (_carConfig) return _carConfig;
 
   try {
-    _carConfig = await loadCarConfigFromTTL(
-      new URL("../../data/ontologies/car.ttl", import.meta.url)
-    );
+    _carConfig = await loadCarConfigFromTTL(PATHS.car);
     console.log("Loaded car config from TTL:", _carConfig);
   } catch (err) {
     console.error("Failed to load car config from TTL:", err);
