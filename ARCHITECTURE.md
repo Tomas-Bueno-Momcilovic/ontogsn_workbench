@@ -1,0 +1,86 @@
+# Architecture
+
+This file describes the approach, the style and the structure of the Workbench. Read it before you add a pane or change the core.
+
+The Workbench is a static web application. The browser loads ES modules directly through an import map, and no build step exists. A small core loads each pane as a plugin. Queries, data and most wiring live in files, so the code holds little knowledge about GSN (Goal Structuring Notation).
+
+## Layers
+
+| Layer | Where | Role |
+|---|---|---|
+| Shell | `index.html` | Import map, tab buttons, pane root elements. |
+| Core | `assets/core/` | Boot, PaneManager, event bus, query facade, helpers, theme, OpenRouter client. |
+| RDF | `assets/core/rdf/` | Paths and datasets, Oxigraph store, query service, SPARQL helpers. |
+| Panes | `assets/panes/<name>/` | One plugin per folder. The left slot holds tools and text. The right slot holds visual views. |
+| Bridges | `assets/bridges/<a>_<b>/` | Logic that links two panes, so that a pane does not import another pane. |
+| Data | `assets/data/` | Ontologies, queries, documents, pictures. |
+| Vendor | `assets/vendor/` | Third-party libraries as files. |
+| Showcase | `showcase/` | A page with recordings of seven panes. |
+
+A module imports the code of another layer through an alias of the import map: `@core/`, `@rdf/`, `@panes/`, `@bridges/`, `@vendor/`. No module imports through a relative path that leaves its own folder.
+
+## Pane life cycle
+
+PaneManager (`assets/core/panes.js`) calls the functions that a pane module exports. Only `mount` is necessary.
+
+| Function | When PaneManager calls it | What the pane does |
+|---|---|---|
+| `mount` | The first time that the tab of the pane opens. | It loads its template, attaches its listeners and draws one time. It can return a cleanup function. |
+| `resume` | Each later time that the tab opens. | It draws again if the data changed. If not, it fits its view to the element. |
+| `suspend` | When the user leaves the pane. | It stops work that needs a visible pane. |
+| `unmount` | After `suspend`, if the pane has `cache: false` and `mount` returned no cleanup function. | It removes its listeners and its view. |
+
+Each function receives one object with `root`, `bus`, `panes`, `slot`, `paneId` and `payload`. The payload holds the parameters of the tab button.
+
+A pane stays in the page after the user leaves it, and PaneManager hides its root element. A pane with `cache: false` is removed instead. The graph pane is the one pane with `cache: false`.
+
+## Conventions
+
+| Topic | Convention | Example |
+|---|---|---|
+| Registration | `panes.registerPane(slot, rootId, () => import(...), { cache })`. The import is lazy. | `assets/core/boot.js` |
+| Tabs | A button in `index.html` names the pane in `data-pane`. It passes parameters in `data-view`, `data-query`, `data-doc-query`, `data-doc-var` and `data-label`. | `index.html` |
+| Pane files | `name.js`, `name.html`, `name.css`, `README.md` and one picture. | `assets/panes/editor/` |
+| Larger panes | One file per role, with a dot suffix: `.app`, `.model`, `.view`, `.renderer`, `.config`, `.state`, `.actions`. | `assets/panes/graph/` |
+| Template | `new URL("./x.html", import.meta.url)`, then `mountTemplate(root, { templateUrl, cssUrl })`. | `assets/panes/model/model.controller.js` |
+| Communication | Panes talk through the event bus. Event names have the form `namespace:event`. | `left:tab`, `doc:loaded` |
+| Queries | One SPARQL file per query. The file name starts with a verb: `read_`, `visualize_`, `rule_`, `propagate_`, `write_`, `delete_`, `update_`, `list_`, `create_`. | `assets/data/queries/` |
+| Query parameters | A query template names a parameter as `{{NAME}}`. Some templates use `__NAME__`. The pane escapes each value with `sparqlIri` or `turtleEscapeLiteral` before it fills the template. | `assets/panes/editor/editor.js` |
+| Running a query | A pane runs a query through the query facade: `runPath` for a file, `runText` for text, `selectBindings` for raw terms. | `assets/core/queries.js` |
+| Data change | The facade emits `store:changed` after each update. A pane that shows store data listens. It draws again if it is visible, or on its next `resume`. | `assets/panes/table/table.js` |
+| Wiring in HTML | Attributes name the query and its effect: `data-query`, `data-queries`, `data-class`, `data-delete-query`, `data-state-query`, `data-event`. | `assets/panes/graph/graph.html` |
+| State | The store is the source of truth. A pane reads its state from the store when it mounts. | The overload rule in the graph pane and in the model pane |
+| Cleanup | `_unsubs` arrays, an `AbortController` for DOM listeners, sequence counters against late results. | `assets/core/panes.js` |
+| View controller | A view returns an object with `fit` and `destroy`, plus its own methods. | `assets/panes/graph/graph.renderer.js` |
+| Theme | Colors are CSS variables, and `html[data-theme="dark"]` sets the dark values. A pane uses the variables, not a fixed color. | `assets/core/app.css` |
+| Code format | 2 spaces, double quotes, semicolons, `// --- section ---` dividers, `_name` for private module state. | All files |
+| Commit message | `<Area>: <what changed>` in plain English. | "Graph pane: take the state of the overload rule from the store" |
+
+## Rules
+
+| Rule | Reason |
+|---|---|
+| No build step and no framework. | The Workbench runs from any static server, and the Playground is a file copy. |
+| A pane does not import another pane. Shared logic goes to core or to a bridge. | A pane can be left out, as the Playground does with four panes. |
+| Domain knowledge goes into a query file or a data attribute, not into JavaScript. | A change in OntoGSN then needs a query edit only. |
+| A query does not depend on a comment. | The Playground sync removes SPARQL comments. |
+| No file or folder name starts with `_`, `.` or `#`. | Jekyll does not publish such names in the Playground. |
+| The commit that adds a library records its source, its version and its license. | The Workbench has the Apache 2.0 license and holds the library files. |
+
+## The Playground copy
+
+The OntoGSN repository holds a filtered copy of the Workbench in `docs/playground/`. The script `development/dev_tools/playground_sync.py` in that repository makes the copy. It replaces the ontology with the ontology of the OntoGSN release, and it leaves out the audio, video, image and terminal panes.
+
+The Playground has its own versions of `index.html` and `assets/core/boot.js`. A change to one of these two files here needs a manual merge there.
+
+## Legacy
+
+These parts are older than the conventions. Do not copy them into new code.
+
+| Part | Where | Use this instead |
+|---|---|---|
+| The folder `assets/` holds all code and data. It was a temporary choice. | Repository root | The import map aliases. Do not write `assets/` into a new module. |
+| The aliases `run` and `runInline`. | `assets/core/queries.js` | `runPath` and `runText`. |
+| A direct call on the store. | Four panes | The query facade. A direct update emits no `store:changed`. |
+| The right controller (`setRightController`, `clearRightPane`). Only the model pane uses it. | `assets/core/panes.js` | A view controller that the pane keeps and destroys itself. |
+| `emitCompat`, which also sends each event to `window`. | `assets/core/events.js` | `bus.emit`. |
