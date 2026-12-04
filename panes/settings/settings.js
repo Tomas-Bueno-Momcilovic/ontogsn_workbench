@@ -7,7 +7,8 @@ import {
   applyConfigOverrides
 } from "@rdf/config.js";
 
-import { resolveEl, escapeHtml, downloadText, mountTemplate, fetchText } from "@core/utils.js";
+import { fetchText } from "@core/fetch.js";
+import { resolveEl, escapeHtml, downloadText, mountTemplate } from "@core/dom.js";
 
 const HTML = new URL("./settings.html", import.meta.url);
 const CSS  = new URL("./settings.css",  import.meta.url);

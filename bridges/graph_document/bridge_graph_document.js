@@ -3,7 +3,8 @@ import panes from "@core/panes.js";
 import { bus } from "@core/events.js";
 import { PATHS } from "@rdf/config.js";
 import { fillTemplate, asLiteral } from "@rdf/sparql.js";
-import { fetchText, mountTemplate } from "@core/utils.js";
+import { fetchText } from "@core/fetch.js";
+import { mountTemplate } from "@core/dom.js";
 
 const BRIDGE_CSS = new URL("./bridgeGraphDocument.css", import.meta.url);
 

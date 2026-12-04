@@ -1,10 +1,7 @@
 import { bus } from "@core/events.js";
 import { fillTemplate, asLiteral } from "@rdf/sparql.js";
-import {
-  escapeHtml,
-  fetchText,
-  resolvePath
-} from "@core/utils.js";
+import { fetchText, resolvePath } from "@core/fetch.js";
+import { escapeHtml } from "@core/dom.js";
 
 import { renderMarkdown, decorateDocRanges } from "./document.render.js";
 import {

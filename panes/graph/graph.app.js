@@ -1,4 +1,6 @@
-import { resolveEl, splitTokens, exposeForDebug, fetchText } from "@core/utils.js";
+import { fetchText } from "@core/fetch.js";
+import { resolveEl } from "@core/dom.js";
+import { splitTokens, exposeForDebug } from "@core/utils.js";
 import { isUpdateQuery, fillTemplate, asIri } from "@rdf/sparql.js";
 
 import { DEFAULT_GRAPH_RENDER_OPTS } from "./graph.config.js";

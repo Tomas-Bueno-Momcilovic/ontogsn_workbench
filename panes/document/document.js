@@ -1,8 +1,6 @@
 import { bus } from "@core/events.js";
-import {
-  mountTemplate,
-  safeInvoke
-} from "@core/utils.js";
+import { mountTemplate } from "@core/dom.js";
+import { safeInvoke } from "@core/utils.js";
 
 import {
   docRoot,

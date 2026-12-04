@@ -26,8 +26,19 @@ export function isUpdateQuery(queryText) {
   return UPDATE_KEYWORDS.has(getFirstKeyword(queryText));
 }
 
-function termToDisplay(t) {
-  if (!t) return "";
+// --- Terms and binding values for display ---------------------------------
+
+// The text of a term. The parameter is a term of the store, or a cell { value, term }
+// that selectBindings() of the query facade returns.
+export function termToDisplay(cell) {
+  if (cell == null) return "";
+
+  const t = cell?.term ?? cell;
+
+  if (!t || typeof t !== "object" || !("termType" in t)) {
+    return String(cell?.value ?? cell);
+  }
+
   switch (t.termType) {
     case "NamedNode": return t.value;
     case "BlankNode": return "_:" + t.value;
@@ -39,7 +50,7 @@ function termToDisplay(t) {
       return t.value;
     }
     default:
-      return t.value ?? String(t);
+      return t.value ?? String(cell?.value ?? cell);
   }
 }
 
@@ -53,15 +64,46 @@ export function bindingsToRows(iter) {
   return rows;
 }
 
+// The fragment of an IRI, or its last path segment.
 export function shortenIri(iriOrLabel) {
   try {
-    const u = new URL(iriOrLabel);
+    const u = new URL(String(iriOrLabel));
     if (u.hash && u.hash.length > 1) return u.hash.slice(1);
     const parts = u.pathname.split("/").filter(Boolean);
-    return parts[parts.length - 1] || iriOrLabel;
+    return parts[parts.length - 1] || String(iriOrLabel);
   } catch {
-    return String(iriOrLabel).replace(/^.*[#/]/, "");
+    return String(iriOrLabel ?? "").replace(/^.*[#/]/, "");
   }
+}
+
+// The text of a literal that termToDisplay() wrote as "Text"@en or "Text"^^datatype.
+export function cleanRdfLiteral(x) {
+  const s = String(x ?? "").trim();
+  const m = s.match(/^"([\s\S]*)"(?:@[\w-]+|\^\^.+)?$/);
+  return m ? m[1] : s;
+}
+
+// The value of one variable in a row of selectBindings().
+export function pickBindingValue(row, name, fallback = "") {
+  const cell = row?.[name];
+  return cell?.value ?? fallback;
+}
+
+// true or false for the text of a boolean literal, and null for another text.
+export function asBool(v) {
+  if (v == null) return null;
+  const s = String(v).trim().toLowerCase();
+  if (s === "true") return true;
+  if (s === "false") return false;
+  return null;
+}
+
+// "true" or "false" for the text of a boolean literal, and the text itself otherwise.
+export function asBoolText(v) {
+  if (v == null) return "";
+  const s = String(v).trim().toLowerCase();
+  if (s === "true" || s === "false") return s;
+  return String(v);
 }
 
 // --- Terms in query text ---------------------------------------------------

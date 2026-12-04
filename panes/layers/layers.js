@@ -1,17 +1,8 @@
 import * as d3 from "d3";
-import {
-  ensureCss,
-  resolveEl,
-  uid,
-  addToSetMap,
-  shortenIri,
-  labelWidthPx,
-  inferGsnKind,
-  cleanRdfLiteral,
-  escapeHtml,
-  loadLocalBool,
-  saveLocalBool
-} from "@core/utils.js";
+import { ensureCss } from "@core/fetch.js";
+import { resolveEl, escapeHtml } from "@core/dom.js";
+import { uid, addToSetMap } from "@core/utils.js";
+import { shortenIri, cleanRdfLiteral } from "@rdf/sparql.js";
 import { bus } from "@core/events.js";
 
 ensureCss("@panes/graph/graph.css");
@@ -20,6 +11,60 @@ ensureCss(new URL("./layers.css", import.meta.url));
 const NODE_H = 26;
 
 const K_SHOW_UNASSIGNED = "ontogsn.layers.show_unassigned";
+
+function loadLocalBool(key, { defaultValue = true } = {}) {
+  const v = localStorage.getItem(String(key));
+  if (v == null) return !!defaultValue;
+  return v !== "0" && v !== "false";
+}
+
+function saveLocalBool(key, value) {
+  localStorage.setItem(String(key), value ? "1" : "0");
+}
+
+// The width of a node for its label. The graph pane has the same rule in graph.model.js.
+function labelWidthPx(text, {
+  minW = 44,
+  maxW = 180,
+  charW = 7.2,
+  pad = 12
+} = {}) {
+  const t = String(text ?? "");
+  return Math.min(maxW, Math.max(minW, charW * t.length + pad));
+}
+
+// The GSN kind of an element, from its type or from the first letters of its label.
+// The graph pane has the same rule in graph.model.js.
+function gsnKindFromTypeIri(typeIri) {
+  if (!typeIri) return null;
+  const t = String(typeIri);
+
+  if (t.endsWith("#Goal")          || t.endsWith("/Goal"))          return "goal";
+  if (t.endsWith("#Strategy")      || t.endsWith("/Strategy"))      return "strategy";
+  if (t.endsWith("#Solution")      || t.endsWith("/Solution"))      return "solution";
+  if (t.endsWith("#Context")       || t.endsWith("/Context"))       return "context";
+  if (t.endsWith("#Assumption")    || t.endsWith("/Assumption"))    return "assumption";
+  if (t.endsWith("#Justification") || t.endsWith("/Justification")) return "justification";
+
+  return null;
+}
+
+function inferGsnKind(id, labelText, typeIri) {
+  const fromType = gsnKindFromTypeIri(typeIri);
+  if (fromType) return fromType;
+
+  const txt = String(labelText || id || "");
+  const p2  = txt.slice(0, 2).toUpperCase();
+  const p1  = txt.charAt(0).toUpperCase();
+
+  if (p2 === "SN") return "solution";
+  if (p1 === "S")  return "strategy";
+  if (p1 === "C")  return "context";
+  if (p1 === "A")  return "assumption";
+  if (p1 === "J")  return "justification";
+
+  return "goal";
+}
 
 // ============================================================================
 // The renderer. It returns a controller, and a second call for the same root is safe.

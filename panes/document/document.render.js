@@ -1,6 +1,6 @@
 import { marked } from "@vendor/marked.esm.js";
 import DOMPurify from "@vendor/purify.es.js";
-import { escapeHtml } from "@core/utils.js";
+import { escapeHtml } from "@core/dom.js";
 
 marked.setOptions({ gfm: true, breaks: false });
 const baseRenderer = new marked.Renderer();

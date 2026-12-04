@@ -1,4 +1,4 @@
-import { fetchText } from "@core/utils.js";
+import { fetchText } from "@core/fetch.js";
 import { isUpdateQuery, bindingsToRows } from "@rdf/sparql.js";
 
 /**

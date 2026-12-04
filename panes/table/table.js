@@ -1,5 +1,7 @@
 import panes from "@core/panes.js";
-import { mountTemplate, resolveEl, fetchText, escapeHtml, termToDisplay } from "@core/utils.js";
+import { fetchText } from "@core/fetch.js";
+import { mountTemplate, resolveEl, escapeHtml } from "@core/dom.js";
+import { termToDisplay } from "@rdf/sparql.js";
 import { bus } from "@core/events.js";
 
 const HTML = new URL("./table.html", import.meta.url);

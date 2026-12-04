@@ -1,4 +1,4 @@
-import { mountTemplate, resolveEl } from "@core/utils.js";
+import { mountTemplate, resolveEl } from "@core/dom.js";
 import { wireImageDescribeAI } from "./ai.js";
 
 const HTML = new URL("./image.html", import.meta.url);

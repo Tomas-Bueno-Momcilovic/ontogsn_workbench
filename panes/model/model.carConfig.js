@@ -1,4 +1,5 @@
-import { fetchText, resolveEl } from "@core/utils.js";
+import { fetchText } from "@core/fetch.js";
+import { resolveEl } from "@core/dom.js";
 import { EX } from "./model.constants.js";
 
 // One row for each part of the car, with its shape, its pose and its style.

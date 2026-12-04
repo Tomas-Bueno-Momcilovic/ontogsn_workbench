@@ -1,18 +1,17 @@
 import { bus as coreBus } from "@core/events.js";
-import { fillTemplate, asIri, asLiteral } from "@rdf/sparql.js";
-
 import {
-  mountTemplate,
-  resolveEl,
-  fetchText,
-  fetchTextCached,
+  fillTemplate,
+  asIri,
+  asLiteral,
   shortenIri,
-  safeInvoke,
-  splitTokens,
   asBool,
   asBoolText,
   pickBindingValue
-} from "@core/utils.js";
+} from "@rdf/sparql.js";
+
+import { fetchText, fetchTextCached } from "@core/fetch.js";
+import { mountTemplate, resolveEl } from "@core/dom.js";
+import { safeInvoke, splitTokens } from "@core/utils.js";
 
 const HTML = new URL("./checklist.html", import.meta.url);
 const CSS  = new URL("./checklist.css",  import.meta.url);

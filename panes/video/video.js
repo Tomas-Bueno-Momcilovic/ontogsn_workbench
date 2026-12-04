@@ -1,5 +1,5 @@
 import { bus as coreBus } from "@core/events.js";
-import { mountTemplate, resolveEl, fmtBytes, fmtTimeMs } from "@core/utils.js";
+import { mountTemplate, resolveEl } from "@core/dom.js";
 import { OPENROUTER_DEFAULT_MODEL } from "@core/openrouter.js";
 import { createFrameViewer } from "./frameViewer.js";
 import { createVideoAI, ensureOpenRouterVideoModels } from "./ai.js";
@@ -7,6 +7,20 @@ import { createVideoAI, ensureOpenRouterVideoModels } from "./ai.js";
 let _ai = null;
 let _aiBusy = false;
 let _aiOutput = "";
+
+// The size of a file as text, for example "1.2 MiB".
+function fmtBytes(bytes) {
+  const b = Math.max(0, Number(bytes || 0));
+  if (!Number.isFinite(b) || b === 0) return "0 B";
+
+  const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+  let v = b;
+  let i = 0;
+  while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+
+  if (i === 0) return `${Math.round(v)} ${units[i]}`;
+  return `${v >= 10 ? v.toFixed(1) : v.toFixed(2)} ${units[i]}`;
+}
 
 const HTML = new URL("./video.html", import.meta.url);
 const CSS = new URL("./video.css", import.meta.url);

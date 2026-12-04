@@ -10,7 +10,7 @@ The Workbench is a static web application. The browser loads ES modules directly
 |---|---|---|
 | Shell | `index.html` | Import map, application bar, and two slots with a divider between them. Each slot holds an empty tab strip and an empty pane host. |
 | Configuration | `core/app.config.js` | The name of the instance, and one entry for each tab. PaneManager builds the tab buttons and the pane root elements from it. |
-| Core | `core/` | Boot, PaneManager, layout, event bus, query facade, helpers, theme, OpenRouter client. |
+| Core | `core/` | Boot, PaneManager, layout, event bus, query facade, theme, OpenRouter client. The helpers are in one file for each role: `fetch.js` loads files, `dom.js` works on the page, and `utils.js` holds the general rest. A helper that only one pane uses is in that pane. |
 | RDF | `core/rdf/` | Paths and datasets, Oxigraph store, query service, SPARQL helpers. |
 | Panes | `panes/<name>/` | One plugin per folder. The left slot holds tools and text. The right slot holds visual views. |
 | Bridges | `bridges/<a>_<b>/` | Logic that links two panes, so that a pane does not import another pane. |
@@ -44,8 +44,8 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Topic | Convention | Example |
 |---|---|---|
 | Registration | A new pane needs its folder and one entry in `PANES`: `id`, `slot`, `label`, `pane`, `module`, and optional `cache`, `active`, `icon`, `rootClass` and `params`. `panes.build(PANES)` makes the button and the root and registers the pane. The import of the module is lazy. | `core/app.config.js` |
-| Paths | Code and HTML name a file through an alias of the import map: `@data/queries/read_graph.sparql`. `resolvePath` in `core/utils.js` gives the URL, and `fetchText` calls it. A path in the store has no alias and is relative to the data folder: `documents/report.md`. | `core/rdf/config.js`, `panes/graph/graph.html` |
-| Fetch | A call of `fetchText`, `mountTemplate` or `queries.runPath` passes no cache parameters. The flag `APP.dev` sets the one default: with `true`, each request goes to the network. With `false`, the HTTP cache of the browser answers. | `core/app.config.js`, `core/utils.js` |
+| Paths | Code and HTML name a file through an alias of the import map: `@data/queries/read_graph.sparql`. `resolvePath` in `core/fetch.js` gives the URL, and `fetchText` calls it. A path in the store has no alias and is relative to the data folder: `documents/report.md`. | `core/rdf/config.js`, `panes/graph/graph.html` |
+| Fetch | A call of `fetchText`, `mountTemplate` or `queries.runPath` passes no cache parameters. The flag `APP.dev` sets the one default: with `true`, each request goes to the network. With `false`, the HTTP cache of the browser answers. | `core/app.config.js`, `core/fetch.js` |
 | Tabs | PaneManager builds a `button.tab` with the element id `tab-<id>` inside the `[data-tab-group]` element of its slot. The button names the pane in `data-pane`. It passes the `params` of its entry in `data-view`, `data-query`, `data-module`, `data-doc-query` and `data-doc-var`. A tab that shows only an icon has the class `tab-icon` and gives its name in `data-label`. | `index.html` |
 | Opening a tab | `panes.activate(id)` opens the tab with this id of `PANES`. The promise resolves after the pane is mounted, so the pane hears the event that the caller emits next. A pane finds its own tab events with `detail.paneId === root.id`. | `bridges/graph_document/bridge_graph_document.js` |
 | Layout | The layout module sets two values on `#shell`, and the style sheet does the rest. The variable `--split` is the share of the left slot, from 0 to 1. The attribute `data-max` names the slot at full size. A button with `data-layout-max` switches the full size. The browser stores the share as `ontogsn.layout.split`. | `core/layout.js`, `core/app.css` |

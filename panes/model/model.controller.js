@@ -1,5 +1,5 @@
 import panes from "@core/panes.js";
-import { mountTemplate, resolveEl } from "@core/utils.js";
+import { mountTemplate, resolveEl } from "@core/dom.js";
 import { bus } from "@core/events.js";
 
 import { ensureCarConfig } from "./model.carConfig.js";

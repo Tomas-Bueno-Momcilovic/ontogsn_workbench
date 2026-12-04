@@ -1,4 +1,5 @@
-import { mountTemplate, resolveEl, uid } from "@core/utils.js";
+import { mountTemplate, resolveEl } from "@core/dom.js";
+import { uid } from "@core/utils.js";
 
 import { HTML, CSS } from "./graph.config.js";
 import { buildGraphScene, labelWidth } from "./graph.model.js";

@@ -1,4 +1,4 @@
-import { fetchText } from "@core/utils.js";
+import { fetchText } from "@core/fetch.js";
 
 const BOX_ON_QUERY      = "@data/queries/update_box_on.sparql";
 const BOX_OFF_QUERY     = "@data/queries/update_box_off.sparql";

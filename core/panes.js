@@ -1,5 +1,6 @@
 import { bus } from "@core/events.js";
-import { firstEl, resolveEl, safeInvoke } from "@core/utils.js";
+import { firstEl, resolveEl } from "@core/dom.js";
+import { safeInvoke } from "@core/utils.js";
 
 class PaneManager {
   constructor() {

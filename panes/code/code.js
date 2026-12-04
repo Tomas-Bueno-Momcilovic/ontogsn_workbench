@@ -1,14 +1,8 @@
 import { bus as coreBus } from "@core/events.js";
 import { fillTemplate, asIri } from "@rdf/sparql.js";
 
-import {
-  mountTemplate,
-  resolveEl,
-  escapeHtml,
-  fetchText,
-  resolvePath,
-  ensureScript
-} from "@core/utils.js";
+import { fetchText, resolvePath, ensureScript } from "@core/fetch.js";
+import { mountTemplate, resolveEl, escapeHtml } from "@core/dom.js";
 
 const HTML = new URL("./code.html", import.meta.url);
 const CSS  = new URL("./code.css",  import.meta.url);

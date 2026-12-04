@@ -1,6 +1,6 @@
 import init, { Store } from "oxigraph";
 import { MIME_TTL, DATASETS } from "@rdf/config.js";
-import { fetchText } from "@core/utils.js";
+import { fetchText } from "@core/fetch.js";
 
 let _initPromise = null;
 

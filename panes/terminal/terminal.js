@@ -1,6 +1,7 @@
 import panes from "@core/panes.js";
 import { bus } from "@core/events.js";
-import { mountTemplate, resolveEl, safeInvoke } from "@core/utils.js";
+import { mountTemplate, resolveEl } from "@core/dom.js";
+import { safeInvoke } from "@core/utils.js";
 
 const HTML = new URL("./terminal.html", import.meta.url);
 const CSS  = new URL("./terminal.css",  import.meta.url);

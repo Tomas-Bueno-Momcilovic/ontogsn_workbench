@@ -1,4 +1,5 @@
-import { mountTemplate, fetchText, resolveEl } from "@core/utils.js";
+import { fetchText } from "@core/fetch.js";
+import { mountTemplate, resolveEl } from "@core/dom.js";
 import { turtleEscapeLiteral } from "@rdf/sparql.js";
 
 // module-relative URLs (works on localhost + GH Pages)

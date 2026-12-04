@@ -1,4 +1,4 @@
-import { resolveEl } from "@core/utils.js";
+import { resolveEl } from "@core/dom.js";
 import { openRouterChatCompletions, requireOpenRouterApiKey } from "@core/openrouter.js";
 
 const DEFAULT_MODEL = "anthropic/claude-opus-4.6";

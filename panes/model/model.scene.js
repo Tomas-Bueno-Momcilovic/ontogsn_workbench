@@ -1,6 +1,6 @@
 import * as THREE from "@vendor/three.module.js";
 import { OrbitControls } from "@vendor/OrbitControls.js";
-import { resolveEl } from "@core/utils.js";
+import { resolveEl } from "@core/dom.js";
 
 function indexParts(config) {
   const byLabel = new Map();

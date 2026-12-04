@@ -1,13 +1,9 @@
 import { bus as coreBus } from "@core/events.js";
 import { fillTemplate, asIris, asLiteral } from "@rdf/sparql.js";
 
-import {
-  mountTemplate,
-  resolveEl,
-  fetchTextCached,
-  escapeHtml,
-  safeInvoke
-} from "@core/utils.js";
+import { fetchTextCached } from "@core/fetch.js";
+import { mountTemplate, resolveEl, escapeHtml } from "@core/dom.js";
+import { safeInvoke } from "@core/utils.js";
 
 import {
   loadOpenRouterPrefs,

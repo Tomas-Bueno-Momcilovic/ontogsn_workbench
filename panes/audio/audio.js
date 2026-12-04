@@ -1,4 +1,4 @@
-import { mountTemplate } from "@core/utils.js";
+import { mountTemplate } from "@core/dom.js";
 
 import {
   ensureOpenRouterAudioModels,
