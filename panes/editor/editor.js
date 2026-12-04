@@ -1,12 +1,7 @@
-import { bus } from "@core/events.js";
-import { BASES } from "@rdf/config.js";
 import {
   mountTemplate,
   fetchText,
   resolveEl,
-  applyTemplate,
-  safeInvoke,
-  sparqlIri,
   turtleEscapeLiteral
 } from "@core/utils.js";
 
@@ -14,115 +9,160 @@ import {
 const HTML = new URL("./editor.html", import.meta.url);
 const CSS  = new URL("./editor.css",  import.meta.url);
 
-// ---- Config: which write actions are offered in the editor ----
-// A field goes into the template as the text of a string literal.
-// A field with kind "localName" goes in as a full IRI, in the namespace of BASES.car.
-const ACTIONS = [
-  {
-    id: "create-gsn-element",
-    label: "Create GSN node",
-    templatePath: "@data/queries/create_gsn_element.sparql",
-    fields: [
-      { name: "ID",        label: "Identifier (e.g. G1.1)", placeholder: "G1.1" },
-      { name: "IRI",       label: "Local name (e.g. car_G1_1)", placeholder: "car_G1_1", kind: "localName" },
-      { name: "LABEL",     label: "Label", placeholder: "Goal label..." },
-      { name: "STATEMENT", label: "Statement", placeholder: "Description..." }
-    ]
-  },
-  // Add more actions as needed...
-];
-
 // --- module state ------------------------------------------------------
-let editorRoot = null;
 let _queries = null;
+let _cleanup = null;
 
-// cache templates so we don't re-fetch every time (persists while module is loaded)
-const _templateCache = new Map();
+// The query texts and their parameters, by path (persists while the module is loaded).
+const _actionCache = new Map();
 
-// ---- helpers ----------------------------------------------------------
-function getCurrentAction(actionSelect) {
-  return ACTIONS.find(a => a.id === actionSelect.value) || ACTIONS[0];
-}
+// --- parameters of a query ---------------------------------------------
+// A write query of OntoGSN holds its parameters in its first VALUES block, with one
+// row of example values:
+//
+//   VALUES (?parentId ?newId ?newStatement) { ("St1" "G1.4" "Sensor occlusion ...") }
+//   VALUES ?elementId { "G1.2" }
+//
+// A value is a string literal, a literal with a datatype, or a name such as gsn:Goal.
+// The editor makes one field for each variable, and writes the row again from the fields.
+const VALUES_HEAD = /\bVALUES\s*(?:\(([^)]*)\)|(\?\w+))\s*\{/;
+const VALUE_TERM  = /"(?:[^"\\]|\\.)*"(?:\^\^[^\s()}]+|@[A-Za-z-]+)?|<[^>\s]*>|[A-Za-z][\w-]*:[\w.-]*\w/y;
+const LITERAL     = /^"((?:[^"\\]|\\.)*)"(\^\^.+|@.+)?$/;
+const NAME        = /^(?:[A-Za-z][\w-]*:[A-Za-z_](?:[\w.-]*\w)?|<[^<>"{}|^`\\\s]+>)$/;
 
-function shortenGsnType(iri) {
-  const base = "https://w3id.org/OntoGSN/ontology#";
-  if (String(iri).startsWith(base)) return "gsn:" + iri.slice(base.length);
-  return iri;
-}
+function readParameters(text) {
+  const head = VALUES_HEAD.exec(text);
+  if (!head) return { fields: [], rowStart: 0, rowEnd: 0, tuple: false };
 
-async function loadGsnTypes(typeSelect) {
-  const q = await fetchText("@data/queries/read_allowed_gsnElements.sparql", {
-    cache: "no-store",
-    bust: true
+  const names = (head[1] ?? head[2]).match(/\?\w+/g).map((v) => v.slice(1));
+  const rowStart = head.index + head[0].length;
+
+  const terms = [];
+  let pos = rowStart;
+
+  while (pos < text.length && text[pos] !== "}") {
+    if (/[\s()]/.test(text[pos])) {
+      pos += 1;
+      continue;
+    }
+
+    VALUE_TERM.lastIndex = pos;
+    const term = VALUE_TERM.exec(text);
+    if (!term) throw new Error("The editor cannot read the VALUES block of the query.");
+
+    terms.push(term[0]);
+    pos = VALUE_TERM.lastIndex;
+  }
+
+  if (terms.length !== names.length) {
+    throw new Error("The VALUES block of the query must have one row of example values.");
+  }
+
+  const fields = names.map((name, i) => {
+    const literal = LITERAL.exec(terms[i]);
+    return literal
+      ? { name, label: labelOf(name), kind: "literal", example: literal[1], suffix: literal[2] ?? "" }
+      : { name, label: labelOf(name), kind: "name", example: terms[i], suffix: "" };
   });
 
-  const rows = await _queries.selectBindings(q);
-
-  typeSelect.innerHTML = "";
-  for (const row of rows || []) {
-    const iri = row.type?.value;
-    if (!iri) continue;
-
-    const short = shortenGsnType(iri);
-    const opt = document.createElement("option");
-    opt.value = short;
-    opt.textContent = short;
-    typeSelect.appendChild(opt);
-  }
-
-  if (!typeSelect.children.length) {
-    console.warn("[editor] No subclasses of gsn:GSNElement found (read_allowed_gsnElements.sparql)");
-  }
+  return { fields, rowStart, rowEnd: pos, tuple: head[1] != null };
 }
 
-async function getTemplate(action) {
-  if (_templateCache.has(action.id)) return _templateCache.get(action.id);
+// "parentId" gives "Parent identifier", and "newStatement" gives "New statement".
+function labelOf(name) {
+  const words = name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .toLowerCase()
+    .split(" ")
+    .map((w) => (w === "id" ? "identifier" : w));
 
-  const txt = await fetchText(action.templatePath, {
-    cache: "no-store",
-    bust: true
-  });
-
-  _templateCache.set(action.id, txt);
-  return txt;
+  const text = words.join(" ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-// Make the input of one field safe for its place in the query template.
-function templateValue(field, raw) {
-  if (field.kind === "localName") {
-    if (!raw) throw new Error(`${field.label}: enter a value.`);
-    return sparqlIri(BASES.car + raw);
+// A value that the user must correct. It is not a defect, so the console does not show it.
+class InputError extends Error {}
+
+// Make the input of one field safe for its place in the VALUES block.
+function termOf(field, raw) {
+  if (!raw) throw new InputError(`${field.label}: enter a value.`);
+
+  if (field.kind === "name") {
+    if (!NAME.test(raw)) {
+      throw new InputError(`${field.label}: enter a name with a prefix of the query, for example ${field.example}.`);
+    }
+    return raw;
   }
-  return turtleEscapeLiteral(raw);
+
+  return `"${turtleEscapeLiteral(raw)}"${field.suffix}`;
+}
+
+function fillQuery(action, values) {
+  const terms = action.fields.map((f) => termOf(f, values[f.name] ?? ""));
+  const row = action.tuple ? `(${terms.join(" ")})` : terms.join(" ");
+
+  return `${action.text.slice(0, action.rowStart)} ${row} ${action.text.slice(action.rowEnd)}`;
+}
+
+async function loadAction(path) {
+  if (_actionCache.has(path)) return _actionCache.get(path);
+
+  const text = await fetchText(path, { cache: "no-store", bust: true });
+  const action = { path, text, ...readParameters(text) };
+
+  _actionCache.set(path, action);
+  return action;
 }
 
 function renderFields(fieldsContainer, action) {
   fieldsContainer.innerHTML = "";
+
   for (const f of action.fields) {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.name = f.name;
+
+    // A name such as gsn:Goal is a good first value. A literal is an example only,
+    // because it names an element of another assurance case.
+    if (f.kind === "name") input.value = f.example;
+    else input.placeholder = `For example: ${f.example}`;
+
+    const label = document.createElement("label");
+    label.append(f.label, document.createElement("br"), input);
+
     const wrapper = document.createElement("div");
     wrapper.className = "editor-field";
-    wrapper.innerHTML = `
-      <label>
-        ${f.label}<br/>
-        <input name="${f.name}"
-              type="text"
-              placeholder="${f.placeholder ?? ""}">
-      </label>
-    `;
+    wrapper.appendChild(label);
+
     fieldsContainer.appendChild(wrapper);
   }
 }
 
+// The triples of the store, one text for each. An update gives no result, so the editor
+// compares the store before and after the update to tell the user what changed.
+async function readTriples() {
+  const rows = await _queries.selectBindings("SELECT ?s ?p ?o WHERE { ?s ?p ?o }");
+  const text = (cell) => cell?.term?.toString?.() ?? cell?.value ?? "";
+
+  return new Set((rows ?? []).map((r) => `${text(r.s)} ${text(r.p)} ${text(r.o)}`));
+}
+
+function statusText(before, after) {
+  let added = 0;
+  let removed = 0;
+  for (const t of after) if (!before.has(t)) added += 1;
+  for (const t of before) if (!after.has(t)) removed += 1;
+
+  if (!added && !removed) {
+    return "The update ran, and the store did not change. Make sure that each identifier is in the store.";
+  }
+
+  const count = (n) => `${n} ${n === 1 ? "triple" : "triples"}`;
+  return `The update added ${count(added)} and removed ${count(removed)}.`;
+}
+
 // --- PaneManager lifecycle exports -------------------------------------
-let _cleanup = null;
-
-// handlers we may want to detach
-let _onActionChange = null;
-let _onRun = null;
-let _busLeftTab = null;
-
 export async function mount({ root, queries }) {
-  editorRoot = root;
   _queries = queries;
 
   await mountTemplate(root, {
@@ -134,89 +174,80 @@ export async function mount({ root, queries }) {
   });
 
   const actionSelect    = resolveEl("#editor-action",  { root, required: false, name: "Editor: #editor-action" });
-  const typeSelect      = resolveEl("#editor-type",    { root, required: false, name: "Editor: #editor-type" });
   const fieldsContainer = resolveEl("#editor-fields",  { root, required: false, name: "Editor: #editor-fields" });
   const runBtn          = resolveEl("#editor-run",     { root, required: false, name: "Editor: #editor-run" });
+  const statusEl        = resolveEl("#editor-status",  { root, required: false, name: "Editor: #editor-status" });
   const previewEl       = resolveEl("#editor-preview", { root, required: false, name: "Editor: #editor-preview" });
 
-  if (!actionSelect || !typeSelect || !fieldsContainer || !runBtn || !previewEl) {
+  if (!actionSelect || !fieldsContainer || !runBtn || !statusEl || !previewEl) {
     console.warn("[editor] Missing expected DOM elements in template");
     return () => {};
   }
 
-  // Populate action dropdown
-  actionSelect.innerHTML = "";
-  for (const action of ACTIONS) {
-    const opt = document.createElement("option");
-    opt.value = action.id;
-    opt.textContent = action.label;
-    actionSelect.appendChild(opt);
-  }
+  const currentPath = () => actionSelect.selectedOptions[0]?.dataset?.query ?? "";
 
-  // Initial fields + types
-  renderFields(fieldsContainer, getCurrentAction(actionSelect));
-  await loadGsnTypes(typeSelect);
-
-  _onActionChange = () => {
-    renderFields(fieldsContainer, getCurrentAction(actionSelect));
-    previewEl.textContent = "";
+  const showError = (e) => {
+    if (!(e instanceof InputError)) console.error("[editor]", e);
+    statusEl.textContent = `Error: ${e?.message || String(e)}`;
+    statusEl.classList.add("editor-status-error");
   };
-  actionSelect.addEventListener("change", _onActionChange);
 
-  _onRun = async () => {
-    const action = getCurrentAction(actionSelect);
+  const showAction = async () => {
+    statusEl.textContent = "";
+    statusEl.classList.remove("editor-status-error");
+    previewEl.textContent = "";
+    fieldsContainer.innerHTML = "";
 
-    const selectedType = (typeSelect.value ?? "").trim();
-    if (!selectedType) {
-      alert("Please choose a GSN element type.");
-      return;
+    try {
+      const path = currentPath();
+      const action = await loadAction(path);
+
+      // The user can select another action while the query file loads.
+      if (path !== currentPath()) return;
+
+      renderFields(fieldsContainer, action);
+    } catch (e) {
+      showError(e);
     }
+  };
+
+  const onRun = async () => {
+    statusEl.textContent = "";
+    statusEl.classList.remove("editor-status-error");
 
     try {
       runBtn.disabled = true;
 
-      const values = { TYPE: selectedType };
+      const action = await loadAction(currentPath());
+
+      const values = {};
       for (const f of action.fields) {
         const input = fieldsContainer.querySelector(`input[name="${f.name}"]`);
-        values[f.name] = templateValue(f, (input?.value ?? "").trim());
+        values[f.name] = (input?.value ?? "").trim();
       }
 
-      const tmpl = await getTemplate(action);
-      const finalQuery = applyTemplate(tmpl, values);
-
+      const finalQuery = fillQuery(action, values);
       previewEl.textContent = finalQuery;
 
       // Run the update. The query facade emits store:changed, and the other panes refresh.
-      await _queries.update(finalQuery, { source: action.templatePath });
+      const before = await readTriples();
+      await _queries.update(finalQuery, { source: action.path });
+      statusEl.textContent = statusText(before, await readTriples());
     } catch (e) {
-      console.error("[editor] run failed:", e);
-      previewEl.textContent = `ERROR:\n${e?.message || String(e)}\n\n---\n\n${previewEl.textContent || ""}`;
+      showError(e);
     } finally {
       runBtn.disabled = false;
     }
   };
-  runBtn.addEventListener("click", _onRun);
 
-  // Optional refresh when tab becomes active
-  _busLeftTab = (ev) => {
-    if (ev?.detail?.paneId !== root.id) return;
+  actionSelect.addEventListener("change", showAction);
+  runBtn.addEventListener("click", onRun);
 
-    // If types are empty for some reason, reload them
-    if (!typeSelect.children.length) {
-      loadGsnTypes(typeSelect).catch(console.warn);
-    }
-  };
-  bus.on("left:tab", _busLeftTab);
+  await showAction();
 
   _cleanup = () => {
-    try { actionSelect?.removeEventListener("change", _onActionChange); } catch {}
-    try { runBtn?.removeEventListener("click", _onRun); } catch {}
-
-    safeInvoke(bus, "off", "left:tab", _busLeftTab);
-
-    _onActionChange = null;
-    _onRun = null;
-    _busLeftTab = null;
+    actionSelect.removeEventListener("change", showAction);
+    runBtn.removeEventListener("click", onRun);
   };
 
   return _cleanup;
@@ -233,5 +264,5 @@ export async function suspend() {
 export async function unmount() {
   try { _cleanup?.(); } catch {}
   _cleanup = null;
-  editorRoot = null;
+  _queries = null;
 }

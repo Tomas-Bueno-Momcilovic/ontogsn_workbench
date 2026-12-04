@@ -10,9 +10,12 @@ with the same base IRIs, into an in-memory Oxigraph store. It then runs each fil
 data/queries/. A read query gives a number of rows. An update gives the number of
 triples that it adds and the number that it removes. Each query starts from the same store.
 
-The record is tests/query_counts.json. An entry can hold two more keys:
+The record is tests/query_counts.json. An entry can hold three more keys:
 
     params   the text that replaces each parameter of a query template
+    values   the row that replaces the example row in the first VALUES block of a query.
+             A query of OntoGSN holds its parameters there, and the example row names
+             elements of the OntoGSN example case.
     after    query files that run before the query, for a query that reads a changed store
 
 A changed count is not always a defect. A change of the data or of a query changes a count.
@@ -43,6 +46,9 @@ UPDATE_KEYWORDS = {"INSERT", "DELETE", "WITH", "LOAD", "CREATE", "DROP", "CLEAR"
 
 # The three parameter styles of the query templates.
 PARAMETER = re.compile(r"\{\{(\w+)\}\}|__([A-Z][A-Z_]*)__|\$\{(\w+)\}")
+
+# The first VALUES block of a query, with its row or rows.
+VALUES_BLOCK = re.compile(r"(\bVALUES\s*(?:\([^)]*\)|\?\w+)\s*\{)[^}]*(\})")
 
 
 def read_text(path):
@@ -105,15 +111,20 @@ def fill(text, params, name):
     return PARAMETER.sub(replace, text)
 
 
-def query_text(name, params=None):
-    return fill(read_text(os.path.join(QUERIES, name)), params or {}, name)
+def query_text(name, params=None, values=None):
+    text = read_text(os.path.join(QUERIES, name))
+    if values:
+        if not VALUES_BLOCK.search(text):
+            raise ValueError("%s has no VALUES block, and the record gives values for it" % name)
+        text = VALUES_BLOCK.sub(lambda m: "%s %s %s" % (m.group(1), values, m.group(2)), text, count=1)
+    return fill(text, params or {}, name)
 
 
 def run(store, name, entry):
     """Counts of one query: {"rows": n} for a read, {"added": n, "removed": n} for an update."""
     for earlier in entry.get("after", []):
         store.update(query_text(earlier))
-    text = query_text(name, entry.get("params"))
+    text = query_text(name, entry.get("params"), entry.get("values"))
     if first_keyword(text) in UPDATE_KEYWORDS:
         before = set(store)
         store.update(text)
