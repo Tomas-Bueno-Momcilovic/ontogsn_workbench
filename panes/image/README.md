@@ -11,9 +11,8 @@ Local-first image capture/viewer pane with optional AI description via OpenRoute
 
 ## AI (OpenRouter)
 - Entry point: `ai.js` (`wireImageDescribeAI(...)`)
-- Reads API key from `./api.txt` (same folder as `ai.js`)
-  - First non-empty, non-# line is used
-  - If missing/empty, the UI reports an error via status
+- Reads the API key that the Chat tab stored in `sessionStorage` (this browser tab only)
+  - If no key is there, the status line says so
 - Default model: `anthropic/claude-opus-4.6`
 - Default prompt: concise image description + text transcription (for UI/screenshots too)
 
@@ -22,7 +21,6 @@ Local-first image capture/viewer pane with optional AI description via OpenRoute
 - Styles: `image.css`
 - Pane logic + lifecycle: `image.js`
 - OpenRouter wiring: `ai.js`
-- API key (local, ignored by git): `api.txt`
 
 ## Events
 - Emits (via pane bus + `window`):

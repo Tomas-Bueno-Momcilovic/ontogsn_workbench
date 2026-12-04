@@ -13,8 +13,7 @@ Webcam + recording pane with a minimal HUD, frame-strip viewer, and an optional 
 - AI description pipeline: samples frames from the recorded blob → calls OpenRouter chat.completions → prints text into HUD + console
 
 ## Data & config
-- OpenRouter key file: `api.txt` (required for AI)  
-  Location: `./panes/video/api.txt` (plain text API key)
+- OpenRouter key: the key that the Chat tab stored in `sessionStorage` (required for AI)
 - AI frame sampling defaults (no UI): `DEFAULT_MAX_FRAMES`, `DEFAULT_FRAME_MAX_W`, `DEFAULT_JPEG_QUALITY` in `ai.js`
 - Recording format options are auto-detected via `MediaRecorder.isTypeSupported()` (see `detectSupportedMimes()`)
 

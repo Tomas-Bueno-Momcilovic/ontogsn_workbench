@@ -253,6 +253,10 @@ export async function mount({ root, bus, queries }) {
   _onSubmit = (ev) => handleSubmit(ev);
   formEl?.addEventListener("submit", _onSubmit);
 
+  // The audio, video and image panes read the key from the same storage.
+  const onKeyChange = () => saveOpenRouterPrefs({ apiKey: normCmd(keyEl.value) });
+  keyEl?.addEventListener("change", onKeyChange);
+
   const theBus = bus || coreBus;
 
   // focus input when tab becomes active
@@ -277,6 +281,7 @@ export async function mount({ root, bus, queries }) {
   _cleanup = () => {
     try { formEl?.removeEventListener("submit", _onSubmit); } catch {}
     _onSubmit = null;
+    try { keyEl?.removeEventListener("change", onKeyChange); } catch {}
 
     try { _offLeftTab?.(); } catch {}
     try { _offChatAsk?.(); } catch {}

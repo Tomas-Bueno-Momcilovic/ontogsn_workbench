@@ -63,6 +63,14 @@ export function saveOpenRouterPrefs(opts = {}) {
   } catch {}
 }
 
+// The API key of this browser tab. The chat pane has the field for it, and each
+// pane that calls OpenRouter reads the key here.
+export function requireOpenRouterApiKey() {
+  const { apiKey } = loadOpenRouterPrefs();
+  if (!apiKey) throw new Error("No OpenRouter API key. Enter the key in the Chat tab.");
+  return apiKey;
+}
+
 // ---- request helpers -----------------------------------------------------
 
 export function buildOpenRouterHeaders(apiKey, opts = {}) {

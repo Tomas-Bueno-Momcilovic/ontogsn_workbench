@@ -4,9 +4,9 @@ import {
   openRouterChatCompletions,
   OPENROUTER_DEFAULT_MODEL,
   buildOpenRouterHeaders,
+  requireOpenRouterApiKey,
 } from "@core/openrouter.js";
 
-const API_TXT_URL = new URL("./api.txt", import.meta.url);
 const OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models";
 
 // Store the video pane model separately so it doesn't inherit a non-video model
@@ -28,35 +28,6 @@ const FALLBACK_VIDEO_MODELS = [
 const DEFAULT_MAX_FRAMES = 8;
 const DEFAULT_FRAME_MAX_W = 640;
 const DEFAULT_JPEG_QUALITY = 0.72;
-
-let _keyInfoPromise = null;
-
-async function loadApiKeyInfo({ signal } = {}) {
-  if (_keyInfoPromise) return _keyInfoPromise;
-
-  _keyInfoPromise = (async () => {
-    const res = await fetch(API_TXT_URL, { cache: "no-store", signal });
-    if (!res.ok) return { ok: false, key: "" };
-    const key = ((await res.text()) || "").trim();
-    return { ok: true, key };
-  })();
-
-  return _keyInfoPromise;
-}
-
-async function loadApiKeyOptional(signal) {
-  const info = await loadApiKeyInfo({ signal });
-  return info.ok ? info.key : "";
-}
-
-async function loadApiKeyRequired(signal) {
-  const info = await loadApiKeyInfo({ signal });
-  if (!info.ok) {
-    throw new Error("Missing api.txt (OpenRouter key). Add ./panes/video/api.txt");
-  }
-  if (!info.key) throw new Error("api.txt is empty.");
-  return info.key;
-}
 
 async function fetchOpenRouterModels(apiKey, signal) {
   const headers = apiKey
@@ -196,7 +167,7 @@ export async function ensureOpenRouterVideoModels(selectEl, { signal } = {}) {
 
   // 3) fetch /models and replace options with ONLY video-capable models
   try {
-    const apiKey = await loadApiKeyOptional(signal); // ok if ""
+    const apiKey = loadOpenRouterPrefs().apiKey; // ok if ""
     const all = await fetchOpenRouterModels(apiKey, signal);
     const videoModels = filterVideoInputModels(all);
 
@@ -398,20 +369,6 @@ function buildMessagesForFrames({ prompt, frames, meta }) {
   ];
 }
 
-let _apiKeyCache = null;
-async function loadApiKey(signal) {
-  if (_apiKeyCache) return _apiKeyCache;
-
-  const res = await fetch(API_TXT_URL, { cache: "no-store", signal });
-  if (!res.ok) {
-    throw new Error("Missing api.txt (OpenRouter key). Add ./panes/video/api.txt");
-  }
-  const key = (await res.text()).trim();
-  if (!key) throw new Error("api.txt is empty.");
-  _apiKeyCache = key;
-  return key;
-}
-
 export function createVideoAI(opts = {}) {
   const { root, signal, getRecordedBlob, setStatus, setOutput = () => { }, setBusy: setBusyHook = () => { } } = opts;
 
@@ -498,7 +455,7 @@ export function createVideoAI(opts = {}) {
     }
 
     try {
-      const apiKey = await loadApiKeyRequired(reqAbort.signal);
+      const apiKey = requireOpenRouterApiKey();
       const model = getModel();
 
       setAiStatus("Encoding video…");

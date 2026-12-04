@@ -1,5 +1,5 @@
 import { resolveEl } from "@core/utils.js";
-import { openRouterChatCompletions } from "@core/openrouter.js";
+import { openRouterChatCompletions, requireOpenRouterApiKey } from "@core/openrouter.js";
 
 const DEFAULT_MODEL = "anthropic/claude-opus-4.6";
 
@@ -83,26 +83,6 @@ async function blobToJpegDataURL(
 }
 
 
-async function loadApiKeyFromTxt() {
-  const url = new URL("./api.txt", import.meta.url);
-  const res = await fetch(url, { cache: "no-store" });
-  if (!res.ok) {
-    throw new Error(
-      `Missing api.txt (expected at ${url.pathname}). Create it with your OpenRouter key.`
-    );
-  }
-  const raw = await res.text();
-
-  const line =
-    raw
-      .split(/\r?\n/g)
-      .map((s) => s.trim())
-      .find((s) => s && !s.startsWith("#")) || "";
-
-  if (!line) throw new Error("api.txt is empty.");
-  return line;
-}
-
 export function wireImageDescribeAI(opts = {}) {
   const {
     root,
@@ -121,19 +101,12 @@ export function wireImageDescribeAI(opts = {}) {
   };
 
   let _busy = false;
-  let _apiKey = null;
 
   function _setBusy(v) {
     _busy = !!v;
     try {
       setBusy(_busy);
     } catch { }
-  }
-
-  async function _ensureApiKey() {
-    if (_apiKey) return _apiKey;
-    _apiKey = await loadApiKeyFromTxt();
-    return _apiKey;
   }
 
   async function _describe() {
@@ -148,7 +121,7 @@ export function wireImageDescribeAI(opts = {}) {
     setStatus("Describing image...");
 
     try {
-      const apiKey = await _ensureApiKey();
+      const apiKey = requireOpenRouterApiKey();
       const dataUrl = await blobToJpegDataURL(blob, {
         maxW: 1600,
         maxH: 1600,

@@ -1,6 +1,10 @@
-import { OPENROUTER_CHAT_ENDPOINT, buildOpenRouterHeaders } from "@core/openrouter.js";
+import {
+  OPENROUTER_CHAT_ENDPOINT,
+  buildOpenRouterHeaders,
+  loadOpenRouterPrefs,
+  requireOpenRouterApiKey
+} from "@core/openrouter.js";
 
-const API_TXT_URL = new URL("./api.txt", import.meta.url);
 const OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models";
 
 // Value prefix used inside your <select>
@@ -12,28 +16,12 @@ const FALLBACK_AUDIO_MODELS = [
   { id: "openai/gpt-audio-mini" },
 ];
 
-let _keyPromise = null;
-
 export function isOpenRouterAudioModel(value) {
   return typeof value === "string" && value.startsWith(OR_PREFIX);
 }
 
 export function openRouterModelId(value) {
   return (value || "").replace(/^openrouter:/, "");
-}
-
-async function loadApiKeyFromFile() {
-  // Cache promise so we don’t refetch on every call
-  if (_keyPromise) return _keyPromise;
-
-  _keyPromise = (async () => {
-    const res = await fetch(API_TXT_URL, { cache: "no-store" });
-    if (!res.ok) return "";
-    const txt = (await res.text()) || "";
-    return txt.trim();
-  })();
-
-  return _keyPromise;
 }
 
 async function openRouterChatRaw({ apiKey, body, signal }) {
@@ -168,7 +156,7 @@ export async function ensureOpenRouterAudioModels(selectEl) {
   replaceOptions(og, FALLBACK_AUDIO_MODELS);
 
   try {
-    const apiKey = await loadApiKeyFromFile();
+    const apiKey = loadOpenRouterPrefs().apiKey;
     // If no key, we still try — but docs show auth; fallback is fine if it fails.
     const all = await fetchOpenRouterModels(apiKey);
     const audio = filterAudioInputModels(all);
@@ -190,8 +178,7 @@ export async function openRouterAudioTranscribeBlob({
 }) {
   if (!blob) throw new Error("Missing audio blob.");
 
-  const apiKey = await loadApiKeyFromFile();
-  if (!apiKey) throw new Error("Missing OpenRouter API key (audio/api.txt).");
+  const apiKey = requireOpenRouterApiKey();
 
   const format = guessAudioFormatFromBlob(blob);
   const base64Audio = await blobToBase64(blob);
