@@ -188,13 +188,17 @@ let _root = null;
 let _fileInput = null;
 let _convertBtn = null;
 let _downloadBtn = null;
+let _loadBtn = null;
 let _logEl = null;
+
+let _queries = null;
 
 let _baseIri = null; // set by payload.baseIri. If not set, the file name decides.
 let _lastConvertedTtl = null;
 
 let _onConvert = null;
 let _onDownload = null;
+let _onLoad = null;
 
 let _cleanup = null;
 
@@ -204,12 +208,19 @@ function log(msg) {
 
 function updateDownloadEnabled() {
   if (_downloadBtn) _downloadBtn.disabled = !_lastConvertedTtl;
+  if (_loadBtn) _loadBtn.disabled = !_lastConvertedTtl;
+}
+
+async function countTriples() {
+  const rows = await _queries.selectBindings("SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }");
+  return Number(rows[0]?.n?.value ?? 0);
 }
 
 // --- PaneManager lifecycle exports ----------------------------------------
 
-export async function mount({ root, payload }) {
+export async function mount({ root, queries, payload }) {
   _root = root;
+  _queries = queries;
 
   // optional: allow caller to override baseIri
   _baseIri = payload?.baseIri ? String(payload.baseIri) : null;
@@ -223,9 +234,10 @@ export async function mount({ root, payload }) {
   _fileInput    = root.querySelector("#kettle-axml-input");
   _convertBtn   = root.querySelector("#kettle-convert-btn");
   _downloadBtn  = root.querySelector("#kettle-download-btn");
+  _loadBtn      = root.querySelector("#kettle-load-btn");
   _logEl        = root.querySelector("#kettle-log");
 
-  if (_downloadBtn) _downloadBtn.disabled = true;
+  updateDownloadEnabled();
   log("Ready.");
 
   _onConvert = async (ev) => {
@@ -239,6 +251,7 @@ export async function mount({ root, payload }) {
 
     _convertBtn && (_convertBtn.disabled = true);
     _downloadBtn && (_downloadBtn.disabled = true);
+    _loadBtn && (_loadBtn.disabled = true);
     log("Converting…");
 
     try {
@@ -264,22 +277,51 @@ export async function mount({ root, payload }) {
     downloadText(ttlName, _lastConvertedTtl, { mime: "text/turtle;charset=utf-8" });
   };
 
+  // Add the result to the store. The query facade emits store:changed, and the graph,
+  // the table and the other panes that show store data read the store again.
+  _onLoad = async (ev) => {
+    ev?.preventDefault?.();
+    if (!_lastConvertedTtl || !_queries) return;
+
+    _loadBtn && (_loadBtn.disabled = true);
+
+    try {
+      const before = await countTriples();
+      await _queries.load(_lastConvertedTtl, { source: "converter" });
+      const added = (await countTriples()) - before;
+
+      log(added > 0
+        ? `The store has ${added.toLocaleString()} new triples. The Tree tab shows the elements with the view "All".`
+        : "The store already holds the result. No triple is new.");
+    } catch (err) {
+      console.error("[converter] Load failed:", err);
+      log("The store did not load the result: " + (err?.message || String(err)));
+    } finally {
+      updateDownloadEnabled();
+    }
+  };
+
   _convertBtn?.addEventListener("click", _onConvert);
   _downloadBtn?.addEventListener("click", _onDownload);
+  _loadBtn?.addEventListener("click", _onLoad);
 
   _cleanup = () => {
     try { _convertBtn?.removeEventListener("click", _onConvert); } catch {}
     try { _downloadBtn?.removeEventListener("click", _onDownload); } catch {}
+    try { _loadBtn?.removeEventListener("click", _onLoad); } catch {}
 
     _root = null;
+    _queries = null;
 
     _fileInput = null;
     _convertBtn = null;
     _downloadBtn = null;
+    _loadBtn = null;
     _logEl = null;
 
     _onConvert = null;
     _onDownload = null;
+    _onLoad = null;
   };
 
   return _cleanup;

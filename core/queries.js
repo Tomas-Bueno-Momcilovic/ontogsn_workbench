@@ -1,6 +1,7 @@
 import { initStore } from "@rdf/store.js";
 import { createQueryService } from "@rdf/queryService.js";
 import { isUpdateQuery } from "@rdf/sparql.js";
+import { MIME_TTL } from "@rdf/config.js";
 import { bus } from "@core/events.js";
 
 // The one way for a pane to reach the store. PaneManager gives this object to each
@@ -55,6 +56,16 @@ class QueriesApp {
     } finally {
       if (changed) bus.emit("store:changed", { source });
     }
+
+    return { kind: "update", source };
+  }
+
+  // Load Turtle text into the store. The panes hear store:changed one time.
+  async load(turtleText, { base = null, source = "inline" } = {}) {
+    await this.init();
+
+    this._store.load(String(turtleText ?? ""), { format: MIME_TTL, base_iri: base || undefined });
+    bus.emit("store:changed", { source });
 
     return { kind: "update", source };
   }
