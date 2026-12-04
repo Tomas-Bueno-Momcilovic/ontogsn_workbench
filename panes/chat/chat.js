@@ -160,7 +160,7 @@ async function handleSubmit(ev) {
   if (!apiKeyEl || !modelEl || !inputEl) return;
 
   const apiKey = normCmd(apiKeyEl.value);
-  const model  = normCmd(modelEl.value) || "openai/gpt-4o-mini";
+  const model  = normCmd(modelEl.value) || OPENROUTER_DEFAULT_MODEL;
   const q      = normCmd(inputEl.value);
 
   if (!apiKey) {
@@ -247,7 +247,10 @@ export async function mount({ root, bus, queries }) {
 
   const prefs = loadOpenRouterPrefs();
   if (keyEl)   keyEl.value   = prefs.apiKey || "";
-  if (modelEl) modelEl.value = prefs.model || modelEl.value || OPENROUTER_DEFAULT_MODEL;
+  if (modelEl) {
+    modelEl.placeholder = OPENROUTER_DEFAULT_MODEL;
+    modelEl.value = prefs.model || OPENROUTER_DEFAULT_MODEL;
+  }
 
 
   const formEl = resolveEl("#chat-form", { root, required: false });

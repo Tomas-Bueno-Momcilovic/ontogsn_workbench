@@ -1,5 +1,6 @@
 import { bus as coreBus } from "@core/events.js";
 import { mountTemplate, resolveEl, fmtBytes, fmtTimeMs } from "@core/utils.js";
+import { OPENROUTER_DEFAULT_MODEL } from "@core/openrouter.js";
 import { createFrameViewer } from "./frameViewer.js";
 import { createVideoAI, ensureOpenRouterVideoModels } from "./ai.js";
 
@@ -253,7 +254,7 @@ function syncOptionLabels() {
 
     if (_els.aiModelLabel && _els.aiModel) {
         const v = String(_els.aiModel.value || "").trim();
-        _els.aiModelLabel.textContent = v || "openai/gpt-4o-mini";
+        _els.aiModelLabel.textContent = v || OPENROUTER_DEFAULT_MODEL;
     }
 }
 
