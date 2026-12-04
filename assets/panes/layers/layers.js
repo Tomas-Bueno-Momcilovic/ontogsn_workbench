@@ -13,6 +13,7 @@ import {
   labelWidthPx,
   inferGsnKind,
   cleanRdfLiteral,
+  escapeHtml,
   loadLocalBool,
   saveLocalBool
 } from "@core/utils.js";
@@ -882,8 +883,13 @@ export function visualizeLayers(
 
 let _root = null;
 let _ctl = null;
-let _offRightTab = null;
-let _suspended = false;
+let _offStoreChanged = null;
+
+// The store changed while the pane was hidden. resume() draws the view again.
+let _stale = false;
+
+// Parameters of the last render, for a render after a store change.
+let _lastRender = {};
 
 const Q_GRAPH = "data/queries/visualize_graph.sparql";
 const Q_LAYERS = "data/queries/visualize_layers.sparql";
@@ -918,6 +924,9 @@ async function renderIntoRoot({ queryPath = null, renderOpts = {} } = {}) {
 
   const seq = ++_renderSeq;
   const qPath = queryPath || "data/queries/visualize_graph.sparql";
+
+  _lastRender = { queryPath, renderOpts };
+  _stale = false;
 
   try {
     const graphRows = await fetchGraphRows(qPath);
@@ -1052,7 +1061,7 @@ async function renderIntoRoot({ queryPath = null, renderOpts = {} } = {}) {
       _root.innerHTML = `
         <div class="layers-error">
           <b>Layers failed to render</b><br/>
-          <pre>${String(err?.message || err)}</pre>
+          <pre>${escapeHtml(err?.message || err)}</pre>
         </div>
       `;
     }
@@ -1060,45 +1069,45 @@ async function renderIntoRoot({ queryPath = null, renderOpts = {} } = {}) {
 }
 
 
-function onRightTab(ev) {
-  const d = ev?.detail || {};
-  if (d.view !== "layers") return;
-  if (_suspended) return;
+// An update query changed the store.
+function onStoreChanged() {
+  if (!_root) return;
 
-  // Allow the tab to override query path or rendering options
-  const queryPath = d.query || null;
-  const renderOpts = d.renderOpts || {};
-  _suspended = false;
+  // A hidden pane cannot measure its text. Draw again in resume().
+  if (_root.hidden) {
+    _stale = true;
+    return;
+  }
 
-  renderIntoRoot({ queryPath, renderOpts }).catch((err) =>
+  renderIntoRoot(_lastRender).catch((err) =>
     console.warn("[layers] render failed:", err)
   );
 }
 
-// PaneManager calls this when the layered tab becomes active
-export async function mount({ root } = {}) {
+// PaneManager calls this when the layered tab becomes active.
+// The tab button can name a query in data-query. It arrives here as payload.query.
+export async function mount({ root, payload } = {}) {
   _root = root || resolveEl("#layers-root", { required: true, name: "Layers pane root" });
 
-  // attach right:tab listener only while mounted
-  if (!_offRightTab) {
-    _offRightTab = bus.on("right:tab", onRightTab);
+  // attach store:changed listener only while mounted
+  if (!_offStoreChanged) {
+    _offStoreChanged = bus.on("store:changed", onStoreChanged);
   }
 
   // initial render
-  await renderIntoRoot();
+  await renderIntoRoot({ queryPath: payload?.query || null });
 
   // return cleanup callback (PaneManager pattern)
   return () => unmount();
 }
 
 export async function resume({ root, payload } = {}) {
-  _suspended = false;
-
   if (root) _root = root;
-  // If we were destroyed (e.g. by setRightController teardown), re-render.
+
+  // Draw again if the store changed in the meantime, or if the view is gone.
   const hasSvg = !!_root?.querySelector?.("svg.gsn-svg");
 
-  if (!_ctl || !hasSvg) {
+  if (_stale || !_ctl || !hasSvg) {
     const queryPath = payload?.query || null;
     const renderOpts = payload?.renderOpts || {};
     await renderIntoRoot({ queryPath, renderOpts });
@@ -1111,17 +1120,16 @@ export async function resume({ root, payload } = {}) {
 
 
 export async function suspend() {
-  // if you want: keep state but stop reacting to tab events
-  _suspended = true;
+  // nothing to stop
 }
 
 export async function unmount() {
   _renderSeq++;
   // remove listener
   try {
-    _offRightTab?.();
+    _offStoreChanged?.();
   } catch { }
-  _offRightTab = null;
+  _offStoreChanged = null;
 
   // destroy controller
   try {
