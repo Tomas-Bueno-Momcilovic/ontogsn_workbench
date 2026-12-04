@@ -134,6 +134,9 @@
   "read_carLoadWeight.sparql": {
     "rows": 1
   },
+  "read_carParts.sparql": {
+    "rows": 28
+  },
   "read_chatContext.sparql": {
     "params": {
       "RX": "regex(str(?label), \"robust\", \"i\") || regex(str(?id), \"robust\", \"i\") || regex(str(?statement), \"robust\", \"i\")"

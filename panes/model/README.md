@@ -12,7 +12,7 @@ Interactive 3D “car demo” pane (Three.js) used to showcase ontology-driven U
 - Reads live load weights (current / max) from the RDF store
 
 ## Data & queries
-- TTL source: `data/ontologies/car.ttl`
+- Car parts, with shape, pose and style: `read_carParts.sparql`. The store holds `data/ontologies/car.ttl`, and the pane does not read the file.
 - Updates: `update_box_on/off.sparql`, `update_luggage_on/off.sparql`
 - Rules: `propagate_overloadedCar.sparql`
 - Metrics: `read_carLoadWeight.sparql`

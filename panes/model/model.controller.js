@@ -48,7 +48,7 @@ export async function renderModelView({ mount = null, queries } = {}) {
 
   // The pane keeps the scene controller, and unmount() destroys it. The scene fits
   // itself to its element with a ResizeObserver.
-  const cfg = await ensureCarConfig({ root: rootEl });
+  const cfg = await ensureCarConfig({ root: rootEl, queries });
   const sceneCtl = createCarScene(cfg, { root: rootEl });
   currentSceneCtl = sceneCtl;
 
