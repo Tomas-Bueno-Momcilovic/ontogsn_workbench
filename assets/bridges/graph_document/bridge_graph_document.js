@@ -11,6 +11,10 @@ const CFG = {
   qDocToGraph: PATHS.q.bridge_docToGraph,
   qDocLinkIndex: PATHS.q.read_docLinkIndex,
 
+  // The tabs that the bridge opens, by their id in PANES of core/app.config.js
+  docTab: "document",
+  graphTab: "tree",
+
   // UX
   autoShowDoc: true,
   autoShowGraph: true,
@@ -80,7 +84,7 @@ async function runSelectQueryText(qText, source = "bridge:inline") {
 
 async function showDocTab() {
   if (!CFG.autoShowDoc) return null;
-  return panes?.activateLeftTab?.("tab-document");
+  return panes.activate(CFG.docTab);
 }
 
 function normalizeDocPathish(x) {
@@ -140,7 +144,7 @@ async function emitDocHighlightAfterOpen(path, highlightPayload) {
 // Resolves after the graph pane is mounted, so that the pane hears the next event.
 async function showGraphTab() {
   if (!CFG.autoShowGraph) return null;
-  return panes?.activateRightTab?.("tab-tree");
+  return panes.activate(CFG.graphTab);
 }
 
 function pushMap(map, k, v) {
@@ -351,13 +355,8 @@ export async function initBridgeGraphDocument() {
   bus.on("gsn:nodeDblClick", onGraphNodeDblClick);
   bus.on("doc:hitDblClick", onDocHitDblClick);
   bus.on("right:tab", (ev) => {
-    const d = ev?.detail || {};
-    const isGraph =
-      d.view === "graph" ||
-      d.paneId === "graph-root" ||
-      d.tabId === "tab-graph";
-
-    if (!isGraph) return;
+    // Each tab that opens the graph pane names the view "graph" in its parameters.
+    if (ev?.detail?.view !== "graph") return;
 
     applyDocLinkMarkersToGraph();
   });

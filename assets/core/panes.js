@@ -27,6 +27,7 @@ class PaneManager {
     this.ctx = {};
     this._paneDefs = { left: new Map(), right: new Map() };
     this._paneState = { left: new Map(), right: new Map() };
+    this._tabSlot = new Map();   // tab id of PANES -> slot
     this._activePaneId = { left: null, right: null };
     this._activateSeq = { left: 0, right: 0 };
     this._slotSuspend = { left: null, right: null };
@@ -54,6 +55,7 @@ class PaneManager {
         if (entry.slot !== slot) continue;
 
         strip.appendChild(this._buildTab(entry));
+        this._tabSlot.set(entry.id, slot);
 
         // Two tabs can open the same pane. The first entry makes the root.
         if (this._paneDefs[slot].has(entry.pane)) continue;
@@ -67,6 +69,7 @@ class PaneManager {
   _buildTab(entry) {
     const btn = document.createElement("button");
     btn.id = `tab-${entry.id}`;
+    btn.dataset.tab = entry.id;
     btn.className = "tab";
     btn.type = "button";
     btn.setAttribute("role", "tab");
@@ -348,7 +351,7 @@ class PaneManager {
 
     const emitPayload = (btn, paneId) => ({
       slot,
-      tabId: btn.id || null,
+      tabId: btn.dataset.tab || btn.id || null,
       view: btn.dataset.view || null,
       paneId: paneId || null,
       label: (btn.dataset.label || btn.textContent || "").trim() || paneId || null,
@@ -421,11 +424,6 @@ class PaneManager {
     this._activateLeftTab = activate;
   }
 
-  activateLeftTab(tabId) {
-    if (!this._leftTabsInit) this.initLeftTabs();
-    return this._activateLeftTab?.(tabId);
-  }
-
   // --- Right pane ---------------------------------------------------------
   initRightTabs() {
     if (this._rightTabsInit) return;
@@ -441,9 +439,15 @@ class PaneManager {
     this._activateRightTab = activate;
   }
 
-  activateRightTab(tabId) {
-    if (!this._rightTabsInit) this.initRightTabs();
-    return this._activateRightTab?.(tabId);
+  // Opens the tab with this id of PANES. The promise resolves after the pane is
+  // mounted, so that the pane hears an event that the caller emits next.
+  // It resolves to null if no such tab exists, as in an instance with fewer panes.
+  activate(id) {
+    const slot = this._tabSlot.get(id);
+    const activate = (slot === "left") ? this._activateLeftTab : this._activateRightTab;
+    if (!slot || !activate) return Promise.resolve(null);
+
+    return activate(`tab-${id}`);
   }
 
   // --- Slot that is not on the page ---------------------------------------

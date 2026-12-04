@@ -166,9 +166,6 @@ class TableApp {
       const queryPath = el.getAttribute("data-table-query");
       if (!queryPath) return;
 
-      // Keep original behavior: switch the left tab to Table
-      try { this.panes.activateLeftTab?.("tab-table"); } catch {}
-
       this.run(queryPath, { label: queryPath });
     }, { signal });
   }

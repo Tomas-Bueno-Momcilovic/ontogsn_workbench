@@ -259,13 +259,7 @@ export async function mount({ root, bus, queries }) {
 
   // focus input when tab becomes active
   _offLeftTab = onBus(theBus, "left:tab", (ev) => {
-    const d = ev?.detail || {};
-    const isChat =
-      d.view === "chat" ||
-      d.paneId === "chat-root" ||
-      d.tabId === "tab-chat";
-
-    if (!isChat) return;
+    if (ev?.detail?.paneId !== root.id) return;
 
     setTimeout(() => focusInput(root), 0);
   });
