@@ -257,19 +257,11 @@ class TerminalApp {
   // ---------- SPARQL runners ----------------------------------------------
 
   async _runAppPath(path) {
-    if (typeof this.app.runPath === "function") {
-      return this.app.runPath(path, { cache: "no-store", bust: true });
-    }
-    // fallback
-    return this.app.run(String(path), null, { noTable: true });
+    return this.app.runPath(path, { cache: "no-store", bust: true });
   }
 
   async _runAppText(text) {
-    if (typeof this.app.runText === "function") {
-      return this.app.runText(text, { source: "terminal:inline" });
-    }
-    // fallback
-    return this.app.run(String(text), null, { noTable: true });
+    return this.app.runText(text, { source: "terminal:inline" });
   }
 
   async runQueryPath(path, { pretty = null } = {}) {

@@ -1,7 +1,6 @@
 // assets/panes/graph/graph.app.js
 
 import { resolveEl, splitTokens, exposeForDebug } from "@core/utils.js";
-import { emitCompat } from "@core/events.js";
 import { isUpdateQuery } from "@rdf/sparql.js";
 
 import { DEFAULT_GRAPH_RENDER_OPTS } from "./graph.config.js";
@@ -587,7 +586,7 @@ class GraphApp {
           }
 
           if (eventName) {
-            emitCompat(this.bus, eventName, { active });
+            this.bus.emit(eventName, { active });
           }
         })();
       } else {
@@ -604,7 +603,7 @@ class GraphApp {
           }
 
           if (eventName) {
-            emitCompat(this.bus, eventName, { active: false });
+            this.bus.emit(eventName, { active: false });
           }
         })();
       }

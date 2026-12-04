@@ -1,6 +1,6 @@
 // assets/panes/document/document.js
 
-import { bus, emitCompat } from "@core/events.js";
+import { bus } from "@core/events.js";
 import {
   mountTemplate,
   safeInvoke
@@ -83,7 +83,7 @@ export async function mount({ root }) {
     ev.preventDefault();
     ev.stopPropagation();
 
-    emitCompat(bus, "doc:hitDblClick", {
+    bus.emit("doc:hitDblClick", {
       key: hit.getAttribute("data-doc-hit-key") || null,
       tag: hit.getAttribute("data-doc-tag") || hit.closest(".doc-entity")?.getAttribute("data-doc-tag") || null,
       text: (hit.textContent || "").trim(),

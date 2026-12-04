@@ -22,8 +22,8 @@ export async function setLoadActive(name, active) {
   }
   if (!path) return;
 
-  // Reuse QueryApp.run so it handles UPDATE vs SELECT automatically
-  await app.run(String(path), null, { noTable: true });
+  // The query facade emits store:changed after the update.
+  await app.runPath(path);
 }
 
 export function ensureModelQueriesCached() {

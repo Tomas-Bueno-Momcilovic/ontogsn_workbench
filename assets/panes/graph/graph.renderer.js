@@ -1,7 +1,6 @@
 // assets/panes/graph/graph.renderer.js
 
 import { mountTemplate, resolveEl, uid } from "@core/utils.js";
-import { emitCompat } from "@core/events.js";
 
 import { HTML, CSS } from "./graph.config.js";
 import { buildGraphScene, labelWidth } from "./graph.model.js";
@@ -79,13 +78,13 @@ export async function visualizeSPO(rows, {
   function emitNodeDbl(ev, payload) {
     ev.preventDefault();
     ev.stopPropagation();
-    emitCompat(eventBus, "gsn:nodeDblClick", payload);
+    eventBus?.emit("gsn:nodeDblClick", payload);
   }
 
   nodeG.on("click", (ev, d) => {
     if (ev.detail > 1) return;
 
-    emitCompat(eventBus, "gsn:nodeClick", {
+    eventBus?.emit("gsn:nodeClick", {
       id: d.id,
       label: d.label,
       kind: d.kind,
@@ -103,7 +102,7 @@ export async function visualizeSPO(rows, {
   });
 
   ctxG.on("click", (ev, d) => {
-    emitCompat(eventBus, "gsn:contextClick", {
+    eventBus?.emit("gsn:contextClick", {
       id: d.id,
       label: d.label,
     });
@@ -119,7 +118,7 @@ export async function visualizeSPO(rows, {
   });
 
   defG.on("click", (ev, d) => {
-    emitCompat(eventBus, "gsn:defeaterClick", {
+    eventBus?.emit("gsn:defeaterClick", {
       id: d.id,
       label: d.label,
     });

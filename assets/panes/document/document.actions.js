@@ -1,7 +1,7 @@
 // assets/panes/document/document.actions.js
 
 import app from "@core/queries.js";
-import { bus, emitCompat } from "@core/events.js";
+import { bus } from "@core/events.js";
 import {
   escapeHtml,
   fetchText,
@@ -110,7 +110,7 @@ export async function handleDocEntityClick(tag, targetEl) {
   const rows = await app.selectBindings(queryText);
 
   showDocEntityTooltip(targetEl, tag, rows);
-  emitCompat(bus, "ontogsndoc:entityClick", { tag, rows });
+  bus.emit("ontogsndoc:entityClick", { tag, rows });
 }
 
 function resolveDocUrl(relOrAbs) {
@@ -199,7 +199,7 @@ export async function runDocQueryInto(rootEl, queryPath, varHint) {
     setCurrentDocPath(val);
   }
 
-  emitCompat(bus, "doc:loaded", {
+  bus.emit("doc:loaded", {
     path: val,
     queryPath,
     varHint,
@@ -220,7 +220,7 @@ export async function openDocPathInto(rootEl, pathLiteral) {
     setCurrentDocPath(pathLiteral);
   }
 
-  emitCompat(bus, "doc:loaded", {
+  bus.emit("doc:loaded", {
     path: pathLiteral,
     mode: "path"
   });
