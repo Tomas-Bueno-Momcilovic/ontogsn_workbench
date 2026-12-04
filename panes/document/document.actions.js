@@ -24,6 +24,55 @@ export function closeDocTooltip() {
   }
 }
 
+// The properties of one entity, from the rows that have the entity as their subject.
+function describeEntity(entityIri, rows) {
+  const d = { iri: entityIri, labels: [], comments: [], types: [], identifiers: [], statements: [] };
+
+  for (const r of rows) {
+    if (r.s?.value !== entityIri) continue;
+
+    const pIri = r.p?.value;
+    const val = r.o?.value;
+    if (!pIri || !val) continue;
+
+    if (/[#/](label|name)$/i.test(pIri)) d.labels.push(val);
+    else if (/[#/](comment|description)$/i.test(pIri)) d.comments.push(val);
+    else if (/[#/]type$/i.test(pIri)) d.types.push(val);
+    else if (/[#/]identifier$/i.test(pIri)) d.identifiers.push(val);
+    else if (/[#/]statement$/i.test(pIri)) d.statements.push(val);
+  }
+
+  return d;
+}
+
+// A GSN element has schema:identifier and gsn:statement. Another entity has a label,
+// a name, a comment or a description.
+function entityHtml(tag, d) {
+  const uniq = (arr) => [...new Set(arr)];
+
+  const identifier = uniq(d.identifiers)[0];
+  const statement = uniq(d.statements)[0];
+  const comment = uniq(d.comments)[0];
+  const typeStr = uniq(d.types).slice(0, 3).join(", ");
+  const mainLabel = uniq(d.labels)[0] || identifier || tag;
+
+  let html = `
+    <div class="doc-entity-tooltip-header">${escapeHtml(mainLabel)}</div>
+    <div class="doc-entity-tooltip-body">
+  `;
+
+  if (statement) html += `<p class="doc-entity-tooltip-comment">${escapeHtml(statement)}</p>`;
+  if (comment) html += `<p class="doc-entity-tooltip-comment">${escapeHtml(comment)}</p>`;
+  if (identifier && identifier !== mainLabel) {
+    html += `<p class="doc-entity-tooltip-types"><strong>Identifier:</strong> ${escapeHtml(identifier)}</p>`;
+  }
+  if (typeStr) html += `<p class="doc-entity-tooltip-types"><strong>Type:</strong> ${escapeHtml(typeStr)}</p>`;
+  if (d.iri) html += `<p class="doc-entity-tooltip-iri">${escapeHtml(d.iri)}</p>`;
+
+  html += `</div>`;
+  return html;
+}
+
 function buildTooltipHtml(tag, rows) {
   const safeTag = escapeHtml(tag);
 
@@ -36,45 +85,13 @@ function buildTooltipHtml(tag, rows) {
     `;
   }
 
-  const firstRow = rows[0];
-  const entityIri = firstRow.entity?.value || "";
+  // The query gives an exact match of the tag, or a loose match if no exact match exists.
+  // Two elements can have the same identifier, and each one then has its own block.
+  const entityIris = [...new Set(rows.map((r) => r.entity?.value).filter(Boolean))];
 
-  const labels = [];
-  const comments = [];
-  const types = [];
-
-  for (const r of rows) {
-    const pIri = r.p?.value;
-    const o = r.o;
-    if (!pIri || !o) continue;
-
-    const val = o.value;
-    if (!val) continue;
-
-    if (/label$/i.test(pIri)) labels.push(val);
-    else if (/comment$/i.test(pIri) || /description$/i.test(pIri)) comments.push(val);
-    else if (/type$/i.test(pIri)) types.push(val);
-  }
-
-  const uniq = (arr) => [...new Set(arr)];
-  const label = uniq(labels)[0];
-  const comment = uniq(comments)[0];
-  const typeStr = uniq(types).slice(0, 3).join(", ");
-
-  const mainLabel = label || tag;
-  const displayIri = entityIri ? escapeHtml(entityIri) : "";
-
-  let html = `
-    <div class="doc-entity-tooltip-header">${escapeHtml(mainLabel)}</div>
-    <div class="doc-entity-tooltip-body">
-  `;
-
-  if (comment) html += `<p class="doc-entity-tooltip-comment">${escapeHtml(comment)}</p>`;
-  if (typeStr) html += `<p class="doc-entity-tooltip-types"><strong>Type:</strong> ${escapeHtml(typeStr)}</p>`;
-  if (displayIri) html += `<p class="doc-entity-tooltip-iri">${displayIri}</p>`;
-
-  html += `</div>`;
-  return html;
+  return entityIris
+    .map((iri) => entityHtml(tag, describeEntity(iri, rows)))
+    .join("");
 }
 
 function showDocEntityTooltip(targetEl, tag, rows) {

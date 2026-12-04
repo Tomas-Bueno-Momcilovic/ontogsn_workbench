@@ -4,24 +4,41 @@ PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?entity ?s ?p ?o
 WHERE {
   {
-    VALUES ?tag { __TAG__ }
     ?entity schema:identifier ?id .
-    FILTER(LCASE(STR(?id)) = LCASE(STR(?tag)) || CONTAINS(LCASE(STR(?id)), LCASE(STR(?tag))))
+    FILTER(LCASE(STR(?id)) = LCASE(__TAG__))
   }
   UNION
   {
-    VALUES ?tag { __TAG__ }
     ?entity a ?class .
     FILTER(
-      STRENDS(STR(?entity), CONCAT("#", STR(?tag))) ||
-      STRENDS(STR(?entity), CONCAT("/", STR(?tag)))
+      STRENDS(STR(?entity), CONCAT("#", __TAG__)) ||
+      STRENDS(STR(?entity), CONCAT("/", __TAG__))
     )
   }
   UNION
   {
-    VALUES ?tag { __TAG__ }
     ?entity schema:name ?name .
-    FILTER(LCASE(STR(?name)) = LCASE(STR(?tag)))
+    FILTER(LCASE(STR(?name)) = LCASE(__TAG__))
+  }
+  UNION
+  {
+    ?entity schema:identifier ?id .
+    FILTER(CONTAINS(LCASE(STR(?id)), LCASE(__TAG__)))
+    FILTER NOT EXISTS {
+      ?exact schema:identifier ?exactId .
+      FILTER(LCASE(STR(?exactId)) = LCASE(__TAG__))
+    }
+    FILTER NOT EXISTS {
+      ?exact a ?exactClass .
+      FILTER(
+        STRENDS(STR(?exact), CONCAT("#", __TAG__)) ||
+        STRENDS(STR(?exact), CONCAT("/", __TAG__))
+      )
+    }
+    FILTER NOT EXISTS {
+      ?exact schema:name ?exactName .
+      FILTER(LCASE(STR(?exactName)) = LCASE(__TAG__))
+    }
   }
 
   {
@@ -34,4 +51,5 @@ WHERE {
     BIND(?entity AS ?o)
   }
 }
-LIMIT 20
+ORDER BY ?entity
+LIMIT 40
