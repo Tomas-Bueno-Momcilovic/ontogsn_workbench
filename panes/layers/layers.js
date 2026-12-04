@@ -1,5 +1,4 @@
 import * as d3 from "d3";
-//import panes from "@core/panes.js";
 import {
   ensureCss,
   resolveEl,
@@ -23,7 +22,7 @@ const NODE_H = 26;
 const K_SHOW_UNASSIGNED = "ontogsn.layers.show_unassigned";
 
 // ============================================================================
-// Pure renderer (controller-style) — safe to call repeatedly
+// The renderer. It returns a controller, and a second call for the same root is safe.
 // ============================================================================
 
 export function visualizeLayers(
@@ -95,8 +94,8 @@ export function visualizeLayers(
 
     const ROOT = `__lane_root__${laneIdx}`;
 
-    // pick ONE parent per node (tree needs single parent)
-    // but only if parent is also in this lane AND is "higher" in global supportedBy depth
+    // A tree needs one parent for each node. The parent must be in this lane, and it
+    // must be on a higher level of the global supportedBy depth.
     const rows = [{ id: ROOT, parentId: null }];
 
     for (const id of ids) {
@@ -109,7 +108,7 @@ export function visualizeLayers(
         const inside = [...ps].filter(p =>
           p && p !== id &&
           laneSet.has(p) &&
-          ((depth.get(p) ?? -1) < dChild)   // prevents cycles / weirdness
+          ((depth.get(p) ?? -1) < dChild)   // a parent on a higher level only, so that no cycle forms
         );
 
         if (inside.length) {
@@ -131,7 +130,7 @@ export function visualizeLayers(
 
       const root = strat(rows);
 
-      // unit layout → we scale it later to lane width
+      // A unit layout. The lane width scales it later.
       d3.tree().nodeSize([1, 1])(root);
 
       const xMap = new Map();
@@ -297,7 +296,7 @@ export function visualizeLayers(
 
   for (const lane of laneItems) for (const e of lane) recordPrimary(e);
 
-  // ✅ Multi-lane placement: assignLayers(id) => [laneIdx...]
+  // Placement in more than one lane: assignLayers(id) gives the lane indexes.
   if (assignLayers) {
     const N = laneCount ?? (Array.isArray(laneLabels) ? laneLabels.length : layers.length);
     laneItems = Array.from({ length: Math.max(1, N) }, (_, li) => []);
@@ -339,7 +338,7 @@ export function visualizeLayers(
     }
   }
 
-  // ✅ Single-lane placement (existing behavior)
+  // Placement in one lane: assignLayer(id) gives the lane index.
   else if (assignLayer) {
     const N = laneCount ?? (Array.isArray(laneLabels) ? laneLabels.length : layers.length);
     laneItems = Array.from({ length: Math.max(1, N) }, (_, li) => []);
@@ -503,7 +502,7 @@ export function visualizeLayers(
   const LINK_PAD = 3; // tiny gap between arrowhead and node outline
 
   function nodeHalfW(n) {
-    // circles use r = max(w,h)/2 in your renderer
+    // A solution is a circle with the radius max(w, h) / 2.
     if (n.kind === "solution") return Math.max(n.w, n.h) / 2;
     return n.w / 2;
   }
@@ -520,7 +519,7 @@ export function visualizeLayers(
   function edgePath(src, tgt) {
     const sameLane = (src.lane === tgt.lane);
 
-    // ✅ Within a lane: draw like a tree (top -> bottom)
+    // In one lane: a tree link, from top to bottom.
     if (sameLane) {
       return linkV({
         source: { x: src.x, y: src.y + nodeHalfH(src) + LINK_PAD },
@@ -528,7 +527,7 @@ export function visualizeLayers(
       });
     }
 
-    // ✅ Across lanes: draw left->right (or right->left) cleanly
+    // Between two lanes: a link from left to right, or from right to left.
     const right = tgt.x >= src.x;
     const sx = src.x + (right ? nodeHalfW(src) : -nodeHalfW(src)) + (right ? LINK_PAD : -LINK_PAD);
     const tx = tgt.x - (right ? nodeHalfW(tgt) : -nodeHalfW(tgt)) - (right ? LINK_PAD : -LINK_PAD);
@@ -614,7 +613,7 @@ export function visualizeLayers(
   }
 
   // ---------------------------------------------------------------------
-  // Links (supportedBy) — MUST be built AFTER nodes are spread
+  // Links (supportedBy). They use the positions of the nodes after the spread.
   // ---------------------------------------------------------------------
 
   // Primary node instance per base id (used for routing)
@@ -717,7 +716,7 @@ export function visualizeLayers(
 
   svg.call(zoom);
 
-  // match graph.js: disable dblclick zoom
+  // A double click does not zoom, as in the graph pane.
   svg.on("dblclick.zoom", null);
 
   function fit(pad = 40) {
@@ -939,7 +938,7 @@ async function renderIntoRoot({ queryPath = null, renderOpts = {} } = {}) {
       addToSetMap(nodeToLayers, s, l);
 
       if (!layerInfo.has(l)) {
-        // Try optional label/position vars (from improved query)
+        // The query can give a label and a position for the layer.
         const lbl = norm(val(r.lbl)) || shortenIri(l);
 
         let pos = val(r.pos);
@@ -1026,7 +1025,7 @@ async function renderIntoRoot({ queryPath = null, renderOpts = {} } = {}) {
         const v = !!cb.checked;
         saveLocalBool(K_SHOW_UNASSIGNED, v);
 
-        // rerender with the new setting
+        // Draw again with the new value.
         renderIntoRoot({
           queryPath: qPath,
           renderOpts: { ...renderOpts, showUnassigned: v },
@@ -1037,7 +1036,7 @@ async function renderIntoRoot({ queryPath = null, renderOpts = {} } = {}) {
   } catch (err) {
     console.warn("[layers] render failed:", err);
 
-    // Don’t leave the user with a blank pane
+    // Show the error in the pane, so that the pane is not blank.
     if (_root && _root.isConnected) {
       _root.innerHTML = `
         <div class="layers-error">
@@ -1132,7 +1131,7 @@ export async function unmount() {
   _root = null;
 }
 
-// optional default export
+// The default export has the functions of the named exports.
 export default {
   mount,
   resume,
