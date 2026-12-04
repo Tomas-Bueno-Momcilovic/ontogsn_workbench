@@ -204,7 +204,6 @@ export function visualizeLayers(
     "supported by",
     "gsn:supportedBy",
     "https://w3id.org/OntoGSN/ontology#supportedBy",
-    "http://w3id.org/gsn#supportedBy",
   ]);
 
   const nodeType = new Map();

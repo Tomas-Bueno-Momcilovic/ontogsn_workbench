@@ -23,20 +23,17 @@ export const DEFAULT_GRAPH_RENDER_OPTS = {
     "supported by",
     "gsn:supportedBy",
     "https://w3id.org/OntoGSN/ontology#supportedBy",
-    "http://w3id.org/gsn#supportedBy",
   ],
 
   contextOf: [
     "in context of",
     "gsn:inContextOf",
     "https://w3id.org/OntoGSN/ontology#inContextOf",
-    "http://w3id.org/gsn#inContextOf",
   ],
 
   challenges: [
     "challenges",
     "gsn:challenges",
     "https://w3id.org/OntoGSN/ontology#challenges",
-    "http://w3id.org/gsn#challenges",
   ],
 };
