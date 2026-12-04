@@ -1,4 +1,4 @@
-import init, { Store } from "https://cdn.jsdelivr.net/npm/oxigraph@0.5.2/web.js";
+import init, { Store } from "oxigraph";
 import { MIME_TTL, DATASETS } from "@rdf/config.js";
 import { fetchText } from "@core/utils.js";
 

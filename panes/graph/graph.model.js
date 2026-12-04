@@ -1,4 +1,4 @@
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+import * as d3 from "d3";
 import { addToSetMap } from "@core/utils.js";
 import { NODE_H, LAYOUT } from "./graph.config.js";
 
