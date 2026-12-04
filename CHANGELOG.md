@@ -4,6 +4,53 @@ All notable changes to this project will be documented in this file.
 
 Note: our current approach only weakly adheres to the Semantic Versioning (SemVer) best practices. We will likely improve the versioning in the future.
 
+## [Unreleased]
+
+These entries cover the changes from 2025-12-17 to 2026-12-05. The example data and the queries fit OntoGSN-Main 1.4.1.
+
+### Added
+- Shell: an application bar, one tab strip for each slot, a divider between the two slots, and a full-size mode for one slot.
+- `core/app.config.js`: the name of the instance and one entry for each tab. PaneManager builds the tabs and the pane roots from it.
+- Panes: checklist, terminal, settings, audio, video and image. The audio, video and image panes send their input to models of OpenRouter.
+- A bridge between the graph and the document. A double-click on an element opens its passage, and a double-click on a passage marks its element.
+- A dark theme.
+- Graph pane: the OntoGSN rules as check boxes, and the marks "in doubt" and "defeated". The car challenge now puts G1.2 in doubt and defeats it.
+- Graph pane: a challenge to a context, to another challenge or to a relationship. An element with no relation shows in a row below the graph.
+- Editor pane: one action for each write query of OntoGSN.
+- Converter pane: a button that loads the result into the store.
+- Settings pane: the OntoGSN version of the store.
+- Document pane: the tooltip of a tag shows the identifier and the statement of the element.
+- `tests/query_check.py`: a test that compares the row counts of each query with a record.
+- `ARCHITECTURE.md` with the approach, the conventions and the rules.
+- `vendor/VENDOR.json` with the version, the license and the checksum of each vendor file, and `NOTICE`.
+- `.editorconfig` with the code format.
+- `showcase/`: a page with seven recordings of the Workbench.
+- `launch_server.ps1`: a script that starts a local web server on Windows.
+
+### Changed
+- The license is Apache 2.0. It was MIT.
+- The example data and the queries use OntoGSN-Main 1.4.1. The ontology and 17 rules and write queries are copies from OntoGSN. The document links use the OntoGSN Augmentation.
+- The folders are `core/`, `panes/`, `bridges/`, `data/` and `vendor/`. The code was in `assets/`.
+- Core has one module for each task: boot, PaneManager, event bus, query facade, RDF store, and the helpers by role.
+- `core/events.js` lists each event with its payload, its emitter and its listeners.
+- A pane loads when its tab opens. It takes the query facade from the parameters of `mount`.
+- A pane draws again after a change of the store (`store:changed`).
+- A query template names a parameter as `{{NAME}}`, and one function escapes each value by its kind.
+- The model pane reads the car parts, the roof loads and the overload rule from the store.
+- The OpenRouter API key stays in the session storage of the browser tab.
+- D3 and Oxigraph come from a CDN, with exact versions in the import map. N3 is not a dependency now.
+- The welcome text is in plain English and describes the current menus.
+
+### Fixed
+- The tag lookup of the document pane, the chat context query and the module view.
+- Five defects in the chat, the query service, the graph rules, the model pane and the store.
+- The example data gives no result with the SHACL shapes 1.4.0 of OntoGSN.
+- The repository holds no API key.
+
+### Removed
+- Unused helpers, exports, events and debug output.
+- The code that read an API key from a file `api.txt` in the web root.
+
 ## [0.2.0] - 2025-12-16
 
 ### Added
