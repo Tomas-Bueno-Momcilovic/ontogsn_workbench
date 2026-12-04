@@ -40,6 +40,66 @@ class PaneManager {
     this._paneDefs[slot]?.set(paneId, { loader, cache });
   }
 
+  // --- Tabs and roots from the configuration ------------------------------
+  // Builds one tab button for each entry of PANES in core/app.config.js and one root
+  // element for each pane, and registers each pane. index.html holds the two empty
+  // tab strips and the two pane hosts.
+  build(entries = []) {
+    for (const slot of ["left", "right"]) {
+      const strip = document.querySelector(`[data-tab-group="${slot}-main"]`);
+      const host = (slot === "left") ? this.getLeftPane() : this.getRightPane();
+      if (!strip || !host) continue;
+
+      for (const entry of entries) {
+        if (entry.slot !== slot) continue;
+
+        strip.appendChild(this._buildTab(entry));
+
+        // Two tabs can open the same pane. The first entry makes the root.
+        if (this._paneDefs[slot].has(entry.pane)) continue;
+
+        host.appendChild(this._buildRoot(entry));
+        this.registerPane(slot, entry.pane, () => import(entry.module), { cache: entry.cache !== false });
+      }
+    }
+  }
+
+  _buildTab(entry) {
+    const btn = document.createElement("button");
+    btn.id = `tab-${entry.id}`;
+    btn.className = "tab";
+    btn.type = "button";
+    btn.setAttribute("role", "tab");
+    btn.classList.toggle("active", !!entry.active);
+
+    // The parameters go into data attributes, as for a tab button in HTML.
+    btn.dataset.pane = entry.pane;
+    for (const [key, value] of Object.entries(entry.params ?? {})) {
+      btn.dataset[key] = value;
+    }
+
+    if (entry.icon) {
+      btn.classList.add("tab-icon");
+      btn.dataset.label = entry.label;
+      btn.title = entry.label;
+      btn.setAttribute("aria-label", entry.label);
+      btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${entry.icon}</svg>`;
+    } else {
+      btn.textContent = entry.label;
+    }
+
+    return btn;
+  }
+
+  _buildRoot(entry) {
+    const root = document.createElement("div");
+    root.id = entry.pane;
+    root.className = `${entry.slot}-view`;
+    if (entry.rootClass) root.classList.add(entry.rootClass);
+    root.hidden = !entry.active;
+    return root;
+  }
+
   async _deactivatePane(slot, paneId) {
     if (!paneId) return;
 

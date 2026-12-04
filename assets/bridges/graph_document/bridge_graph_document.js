@@ -80,7 +80,7 @@ async function runSelectQueryText(qText, source = "bridge:inline") {
 
 async function showDocTab() {
   if (!CFG.autoShowDoc) return null;
-  return panes?.activateLeftTab?.("tab-doc");
+  return panes?.activateLeftTab?.("tab-document");
 }
 
 function normalizeDocPathish(x) {
@@ -140,7 +140,7 @@ async function emitDocHighlightAfterOpen(path, highlightPayload) {
 // Resolves after the graph pane is mounted, so that the pane hears the next event.
 async function showGraphTab() {
   if (!CFG.autoShowGraph) return null;
-  return panes?.activateRightTab?.("btn-tree-view");
+  return panes?.activateRightTab?.("tab-tree");
 }
 
 function pushMap(map, k, v) {

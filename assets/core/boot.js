@@ -1,5 +1,23 @@
 import panes from "@core/panes.js";
 import { initLayout } from "@core/layout.js";
+import { APP, PANES } from "@core/app.config.js";
+
+// The name of this instance in the page title and in the application bar, and an optional link.
+function applyAppConfig({ name, link } = {}) {
+  if (name) {
+    document.title = `OntoGSN ${name}`;
+    const part = document.querySelector(".app-bar .app-name-part");
+    if (part) part.textContent = name;
+  }
+
+  if (link?.href) {
+    const a = document.createElement("a");
+    a.className = "app-link";
+    a.href = link.href;
+    a.textContent = link.label || link.href;
+    document.querySelector(".app-bar h1")?.after(a);
+  }
+}
 
 // Without the store, no pane works and the page stays empty. Show the reason on the page.
 function showBootError(err) {
@@ -15,7 +33,9 @@ function showBootError(err) {
 }
 
 async function boot() {
-  // The layout needs no store. The divider and the full size also work when the store fails.
+  // The shell needs no store. The tabs, the divider and the full size also show when the store fails.
+  applyAppConfig(APP);
+  panes.build(PANES);
   initLayout();
 
   try {
@@ -25,23 +45,6 @@ async function boot() {
     await queries.init();
 
     panes.setContext({ queries });
-
-    panes.registerPane("left", "checklist-root",  () => import("@panes/checklist/checklist.js"));
-    panes.registerPane("left", "settings-root",   () => import("@panes/settings/settings.js"));
-    panes.registerPane("left", "editor-root",     () => import("@panes/editor/editor.js"));
-    panes.registerPane("left", "results",         () => import("@panes/table/table.js"));
-    panes.registerPane("left", "doc-root",        () => import("@panes/document/document.js"));
-    panes.registerPane("left", "converter-root",  () => import("@panes/converter/converter.js"));
-    panes.registerPane("left", "code-root",       () => import("@panes/code/code.js"));
-    panes.registerPane("left", "terminal-root",   () => import("@panes/terminal/terminal.js"));
-    panes.registerPane("left", "chat-root",       () => import("@panes/chat/chat.js"));
-
-    panes.registerPane("right", "audio-root",     () => import("@panes/audio/audio.js"));
-    panes.registerPane("right", "video-root",     () => import("@panes/video/video.js"));
-    panes.registerPane("right", "image-root",     () => import("@panes/image/image.js"));
-    panes.registerPane("right", "graph-root",     () => import("@panes/graph/graph.js"), { cache: false });
-    panes.registerPane("right", "layers-root",    () => import("@panes/layers/layers.js"));
-    panes.registerPane("right", "model-root",     () => import("@panes/model/model.js"));
 
     const { initBridgeGraphDocument } = await import("@bridges/graph_document/bridge_graph_document.js");
     await initBridgeGraphDocument();
