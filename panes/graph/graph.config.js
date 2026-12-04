@@ -3,6 +3,10 @@ export const CSS = new URL("./graph.css", import.meta.url);
 
 export const NODE_H = 26;
 
+// The lowest height in pixels for the graph above the legend and the module buttons.
+// With less, the fit uses the full height of the canvas, and the legend starts closed.
+export const MIN_GRAPH_H = 160;
+
 export const LAYOUT = {
   dx: 200,
   dy: 80,

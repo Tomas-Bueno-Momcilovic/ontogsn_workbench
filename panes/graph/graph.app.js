@@ -3,7 +3,7 @@ import { resolveEl } from "@core/dom.js";
 import { splitTokens, exposeForDebug } from "@core/utils.js";
 import { isUpdateQuery, fillTemplate, asIri } from "@rdf/sparql.js";
 
-import { DEFAULT_GRAPH_RENDER_OPTS } from "./graph.config.js";
+import { DEFAULT_GRAPH_RENDER_OPTS, MIN_GRAPH_H } from "./graph.config.js";
 import { visualizeSPO } from "./graph.renderer.js";
 
 export function createGraphApp({
@@ -228,12 +228,13 @@ class GraphApp {
     this._drawnIds = new Set();
     for (const r of rows) {
       this._drawnIds.add(String(r.s));
-      this._drawnIds.add(String(r.o));
+      if (r.o) this._drawnIds.add(String(r.o));
     }
 
     host.querySelectorAll('input[type="checkbox"]').forEach((el, i) => {
       if (i < checked.length) el.checked = checked[i];
     });
+    this._closeKeyIfLow();
     this._syncKeyToggle();
 
     this.graphCtl?.fit?.();
@@ -426,6 +427,32 @@ class GraphApp {
     root.classList.toggle("hide-ctx", !showCtx);
     root.classList.toggle("hide-def", !showDef);
 
+    this.graphCtl?.fit?.();
+  }
+
+  // At the start, a low pane has no room for the graph and the open legend, so the legend
+  // starts closed. The check runs one time, at the first render with a size. The user can
+  // open the legend again, and later renders keep it open.
+  _closeKeyIfLow(frames = 0) {
+    if (this._keyChecked) return;
+
+    const svg = this.rootEl?.querySelector(".gsn-svg");
+    const foot = this.rootEl?.querySelector(".gsn-canvas-foot");
+    const h = svg?.clientHeight ?? 0;
+    if (!h || !foot) return;
+
+    // The style sheet of the pane can still be on its way, and the heights are then not
+    // final. Without the style sheet, the foot has no absolute position.
+    if (getComputedStyle(foot).position !== "absolute") {
+      if (frames < 120) requestAnimationFrame(() => this._closeKeyIfLow(frames + 1));
+      return;
+    }
+
+    this._keyChecked = true;
+    if (h - foot.offsetHeight > MIN_GRAPH_H) return;
+
+    this.rootEl.classList.add("gsn-key-collapsed");
+    this._syncKeyToggle();
     this.graphCtl?.fit?.();
   }
 

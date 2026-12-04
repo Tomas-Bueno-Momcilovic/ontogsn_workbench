@@ -1,4 +1,5 @@
 import * as d3 from "d3";
+import { MIN_GRAPH_H } from "./graph.config.js";
 
 export function requireChild(rootEl, selector, message = selector) {
   const el = rootEl.querySelector(selector);
@@ -357,7 +358,7 @@ export function attachZoom(svg, viewport, svgNode, { bottomInset = () => 0 } = {
 
     // Leave the inset free, unless the rest is too low for a graph.
     const inset = bottomInset();
-    if (vh - inset > pad * 4) vh -= inset;
+    if (vh - inset > MIN_GRAPH_H) vh -= inset;
 
     const sx = (vw - pad * 2) / bbox.width;
     const sy = (vh - pad * 2) / bbox.height;
