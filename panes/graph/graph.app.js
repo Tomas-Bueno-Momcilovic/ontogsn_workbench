@@ -523,7 +523,14 @@ class GraphApp {
 
     // An update query changed the store, from this pane or from another one.
     this._unsubs.push(
-      this.bus.on("store:changed", () => {
+      this.bus.on("store:changed", (ev) => {
+        // The event gives the source of the update. The template names the sources
+        // that do not change the graph, for example a tick in the checklist.
+        const ignored = splitTokens(
+          this.rootEl?.querySelector("[data-ignore-updates]")?.getAttribute("data-ignore-updates")
+        );
+        if (ignored.includes(ev?.detail?.source)) return;
+
         this._rerender().catch((err) =>
           console.warn("[GraphApp] render after an update failed:", err)
         );
