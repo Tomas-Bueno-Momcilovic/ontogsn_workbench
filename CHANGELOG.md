@@ -1,12 +1,12 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+This file lists the notable changes of each version.
 
-Note: our current approach only weakly adheres to the Semantic Versioning (SemVer) best practices. We will likely improve the versioning in the future.
+The Workbench uses semantic versions, from 0.3.0 on. Each version has a git tag `v<version>`. The first line of a version names the OntoGSN version that the example data and the queries fit.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-05
 
-These entries cover the changes from 2025-12-17 to 2026-12-05. The example data and the queries fit OntoGSN-Main 1.4.1.
+The example data and the queries fit OntoGSN-Main 1.4.1. These entries cover the changes from 2025-12-17 to 2026-12-05.
 
 ### Added
 - Shell: an application bar, one tab strip for each slot, a divider between the two slots, and a full-size mode for one slot.
@@ -19,6 +19,7 @@ These entries cover the changes from 2025-12-17 to 2026-12-05. The example data 
 - Editor pane: one action for each write query of OntoGSN.
 - Converter pane: a button that loads the result into the store.
 - Settings pane: the OntoGSN version of the store.
+- Graph pane: the button "Reset data" loads the data again from the files, because a rule has no inverse.
 - Document pane: the tooltip of a tag shows the identifier and the statement of the element.
 - `tests/query_check.py`: a test that compares the row counts of each query with a record.
 - `ARCHITECTURE.md` with the approach, the conventions and the rules.
@@ -40,6 +41,8 @@ These entries cover the changes from 2025-12-17 to 2026-12-05. The example data 
 - The OpenRouter API key stays in the session storage of the browser tab.
 - D3 and Oxigraph are files in `vendor/`, so the Workbench starts without a network. N3 is not a dependency now.
 - The welcome text is in plain English and describes the current menus.
+- Graph pane: the zoom and the fit go down to the scale 0.1, so the view "All" fits the pane. In a low pane, the legend starts closed.
+- The query files of the car challenge use the word "challenge": `delete_`, `read_` and `write_challenge_overloadedCar.sparql`, and `propagate_challenge.sparql`. The legend keeps the GSN word "defeater".
 
 ### Fixed
 - The tag lookup of the document pane, the chat context query and the module view.

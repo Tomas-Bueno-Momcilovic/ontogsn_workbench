@@ -60,7 +60,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Data change | The facade emits `store:changed` after each update. The event gives the `source` of the update, which is the path of the query file. A pane that shows store data listens. It draws again if it is visible, or on its next `resume`. A pane can ignore a source that does not change its view: the graph template names such sources in `data-ignore-updates`. | `panes/table/table.js`, `panes/graph/graph.html` |
 | Wiring in HTML | Attributes name the query and its effect: `data-query`, `data-queries`, `data-class`, `data-delete-query`, `data-state-query`, `data-event`, `data-ignore-updates`. | `panes/graph/graph.html` |
 | Vocabulary | Data uses a term of OntoGSN-Main or of the OntoGSN Augmentation where one exists, then a term of schema.org. A term that only the Workbench needs is in the namespace `https://w3id.org/OntoGSN/workbench#`, with the prefix `wb:`. | `data/ontologies/README.md` |
-| Rules | A rule is an update that writes its result into the store. A rule check box in the graph pane runs the update, and then a read query marks each element that has the flag. A rule of OntoGSN is the OntoGSN file, not a copy of its logic. | `panes/graph/graph.html` |
+| Rules | A rule is an update that writes its result into the store. A rule check box in the graph pane runs the update, and then a read query marks each element that has the flag. A rule of OntoGSN is the OntoGSN file, not a copy of its logic. A rule has no inverse: the button "Reset data" calls `queries.reset()`, which loads the datasets again. | `panes/graph/graph.html` |
 | State | The store is the source of truth. A pane reads its state from the store when it mounts. | The overload rule in the graph pane and in the model pane |
 | Storage | A key in the storage of the browser has the form `ontogsn.<owner>.<key>`. The owner is the pane or the core module that writes the value. The address parameter `?reset` deletes each key but `ontogsn.theme`. | `ontogsn.checklist.collapsed`, `ontogsn.layout.split` |
 | Cleanup | `_unsubs` arrays, an `AbortController` for DOM listeners, sequence counters against late results. | `core/panes.js` |
@@ -68,6 +68,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Theme | Colors are CSS variables, and `html[data-theme="dark"]` sets the dark values. A pane uses the variables, not a fixed color. The page colors are in the core style sheet. A pane style sheet defines only the colors of its own notation, for example the GSN node colors. | `core/app.css`, `panes/graph/graph.css` |
 | Code format | 2 spaces, double quotes, semicolons, `// --- section ---` dividers, `_name` for private module state. The file `.editorconfig` gives the indent, the character set and the end of a file to the editor. | All files |
 | Commit message | `<Area>: <what changed>` in plain English. | "Graph pane: take the state of the overload rule from the store" |
+| Versions | Semantic versions, from 0.3.0 on. Each version has an entry in `CHANGELOG.md` and a git tag `v<version>`. The entry names the OntoGSN version that the example data and the queries fit. | `v0.3.0`: OntoGSN-Main 1.4.1 |
 
 ## Rules
 
