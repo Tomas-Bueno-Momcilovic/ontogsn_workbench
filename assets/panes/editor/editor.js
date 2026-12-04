@@ -199,13 +199,7 @@ export async function mount({ root, queries }) {
 
   // Optional refresh when tab becomes active
   _busLeftTab = (ev) => {
-    const d = ev?.detail || {};
-    const isEditor =
-      d.view === "editor" ||
-      d.paneId === "editor-root" ||
-      d.tabId === "tab-editor";
-
-    if (!isEditor) return;
+    if (ev?.detail?.paneId !== root.id) return;
 
     // If types are empty for some reason, reload them
     if (!typeSelect.children.length) {

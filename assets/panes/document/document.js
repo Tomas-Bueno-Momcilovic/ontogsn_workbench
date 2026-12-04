@@ -129,12 +129,7 @@ export async function mount({ root, queries }) {
 
   _busLeftTab = (ev) => {
     const d = ev?.detail || {};
-    const isDoc =
-      d.view === "doc" ||
-      d.paneId === "doc-root" ||
-      d.tabId === "tab-doc";
-
-    if (!isDoc) return;
+    if (d.paneId !== root.id) return;
     if (!d.docQuery) return;
 
     runDocQueryInto(docRoot, d.docQuery, d.docVar || "").catch((err) => {

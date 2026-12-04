@@ -428,8 +428,8 @@ class TerminalApp {
         const path = cmd.slice("open doc ".length).trim();
         if (!path) throw new Error("Missing doc path. Example: open doc report.md");
 
-        // Activate Document tab and open the doc
-        this.panes.activateLeftTab?.("tab-document");
+        // Open the Document tab. The document pane then hears the event.
+        await this.panes.activate("document");
         safeInvoke(this.bus, "emit", "doc:open", { path });
         this.printOk("Opened document.");
         return;
@@ -556,13 +556,7 @@ class TerminalApp {
 
     // Focus input when the pane becomes active
     const offFocus = this.bus.on("left:tab", (ev) => {
-      const d = ev?.detail || {};
-      const isTerm =
-        d.view === "terminal" ||
-        d.paneId === "terminal-root" ||
-        d.tabId === "tab-terminal";
-
-      if (!isTerm) return;
+      if (ev?.detail?.paneId !== this.rootEl?.id) return;
       this.focus();
     });
     if (typeof offFocus === "function") this._unsubs.push(offFocus);
