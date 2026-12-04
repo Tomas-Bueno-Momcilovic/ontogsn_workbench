@@ -18,10 +18,7 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `read_defeater_overloadedCar.sparql` | **Selects** the challenge of the "overloaded car" rule when it is in the store. The graph pane sets the rule checkbox from the result. |
 | `read_docToGraph.sparql` | A template query to **select** the GSN element that a document passage links to, by the key or the tag of the passage. The bridge between the document and the graph uses it for a double-click on a passage. |
 | `read_document.sparql` | **Selects** the URL of the Markdown document that is associated with the main assurance case for display in the "Document" tab. |
-| `rule_assumptionInvalidation.sparql` | **Selects** GSN elements that should be considered invalid because they depend on an `gsn:Assumption` that has been marked as `gsn:valid false`. |
 | `rule_checkLoadWeight.sparql` | **Selects** a boolean indicating if the current roof load is compliant with the maximum weight, and calculates the amount of overweight if applicable. |
-| `rule_truthContradiction.sparql` | **Selects** nodes involved in a logical contradiction, such as when a `false` goal supports a `true` goal. |
-| `rule_untrueSolution.sparql` | **Selects** all GSN elements that are supported by a `gsn:Solution` which has been marked as `gsn:true false`. |
 | `update_box_off.sparql` | **Deletes** the `ex:isActiveLoad` property from the roof box part, marking it as inactive for weight calculations. |
 | `update_box_on.sparql` | **Inserts** the `ex:isActiveLoad` property for the roof box part, marking it as active for weight calculations. |
 | `update_luggage_off.sparql` | **Deletes** the `ex:isActiveLoad` property from the luggage part, marking it as inactive. |
@@ -30,6 +27,17 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `visualize_graph.sparql` | **Selects** all core GSN triples (supportedBy, inContextOf, challenges) to render the entire assurance case graph. |
 | `visualize_invalid_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:valid false` for highlighting. |
 | `visualize_layers.sparql` | **Selects** nodes and their corresponding "defence-in-depth" layers for rendering the layered or swimlane visualization. |
+| `visualize_untrue_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:true false` for highlighting. |
 | `visualize_undev_nodes.sparql` | **Selects** all nodes that are considered undeveloped, either by being explicitly marked or by being a Goal/Strategy with no further support. |
 | `visualize_valid_nodes.sparql` | **Selects** all nodes that are explicitly marked as `gsn:valid true` for highlighting. |
 | `write_defeater_overloadedCar.sparql` | **Inserts** a goal that challenges the goal G1.2 (`gsn:challenges`), if the active load on the roof is above the limit. The query does not assert `gsn:Defeater`, because OntoGSN infers that class for a goal that challenges. |
+
+## Queries of OntoGSN
+
+A file with the extension `.rq` is a copy of a query of OntoGSN, from `ontology/queries/` in the OntoGSN repository. The file keeps its OntoGSN name, which is the ID of the query. Do not edit such a file here. Change it in OntoGSN, and copy it again.
+
+| Query | Purpose |
+| :--- | :--- |
+| `RL-GSN-assumption_invalidation.rq` | Rule. **Sets** `gsn:valid false` on each element that is in the context of an invalid `gsn:Assumption`. |
+| `RL-GSN-contradictory_goal_truth.rq` | Rule. **Sets** `gsn:valid false` on each true element that has a false goal as its support. |
+| `RL-GSN-solution_propagation_false.rq` | Rule. **Sets** `gsn:true false` on each element that has a false `gsn:Solution` as its support. |

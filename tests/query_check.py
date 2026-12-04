@@ -35,6 +35,9 @@ QUERIES = os.path.join(DATA, "queries")
 CONFIG = os.path.join(REPO, "core", "rdf", "config.js")
 RECORD = os.path.join(REPO, "tests", "query_counts.json")
 
+# A Workbench query is a .sparql file. A query of OntoGSN keeps its OntoGSN name, a .rq file.
+QUERY_EXTENSIONS = (".sparql", ".rq")
+
 # The words that start a SPARQL update, as in core/rdf/sparql.js.
 UPDATE_KEYWORDS = {"INSERT", "DELETE", "WITH", "LOAD", "CREATE", "DROP", "CLEAR", "COPY", "MOVE", "ADD"}
 
@@ -132,7 +135,7 @@ def main():
     args = ap.parse_args()
 
     record = json.loads(read_text(RECORD)) if os.path.exists(RECORD) else {}
-    names = sorted(n for n in os.listdir(QUERIES) if n.endswith(".sparql"))
+    names = sorted(n for n in os.listdir(QUERIES) if n.endswith(QUERY_EXTENSIONS))
     dump = load_store().dump(format=ox.RdfFormat.N_QUADS)
 
     problems = []

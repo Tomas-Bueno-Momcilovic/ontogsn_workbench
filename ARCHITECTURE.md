@@ -53,11 +53,12 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Larger panes | One file per role, with a dot suffix: `.app`, `.model`, `.view`, `.renderer`, `.config`, `.state`, `.actions`. | `panes/graph/` |
 | Template | `new URL("./x.html", import.meta.url)`, then `mountTemplate(root, { templateUrl, cssUrl })`. | `panes/model/model.controller.js` |
 | Communication | Panes talk through the event bus. Event names have the form `namespace:event`. | `left:tab`, `doc:loaded` |
-| Queries | One SPARQL file per query. The file name starts with a verb: `read_`, `visualize_`, `rule_`, `propagate_`, `write_`, `delete_`, `update_`, `list_`, `create_`. | `data/queries/` |
+| Queries | One SPARQL file per query. The file name starts with a verb: `read_`, `visualize_`, `rule_`, `propagate_`, `write_`, `delete_`, `update_`, `list_`, `create_`. A query of OntoGSN is a copy with its OntoGSN name, which is its ID: `RL-GSN-assumption_invalidation.rq`. | `data/queries/` |
 | Query parameters | A query template names a parameter as `{{NAME}}`. Some templates use `__NAME__`. The pane escapes each value with `sparqlIri` or `turtleEscapeLiteral` before it fills the template. | `panes/editor/editor.js` |
 | Running a query | A pane takes the query facade from the parameter `queries` of `mount`. It does not import the facade and it does not call the store. `runPath` runs a file, `runText` runs text, `selectBindings` gives the RDF terms, and `update` runs one update or a list of updates. | `core/queries.js`, `panes/checklist/checklist.js` |
 | Data change | The facade emits `store:changed` after each update. A pane that shows store data listens. It draws again if it is visible, or on its next `resume`. | `panes/table/table.js` |
 | Wiring in HTML | Attributes name the query and its effect: `data-query`, `data-queries`, `data-class`, `data-delete-query`, `data-state-query`, `data-event`. | `panes/graph/graph.html` |
+| Rules | A rule is an update that writes its result into the store. A rule check box in the graph pane runs the update, and then a read query marks each element that has the flag. A rule of OntoGSN is the OntoGSN file, not a copy of its logic. | `panes/graph/graph.html` |
 | State | The store is the source of truth. A pane reads its state from the store when it mounts. | The overload rule in the graph pane and in the model pane |
 | Cleanup | `_unsubs` arrays, an `AbortController` for DOM listeners, sequence counters against late results. | `core/panes.js` |
 | View controller | A view returns an object with `fit` and `destroy`, plus its own methods. | `panes/graph/graph.renderer.js` |

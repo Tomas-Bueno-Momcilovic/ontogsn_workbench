@@ -22,6 +22,11 @@
             invalid
         </label>
 
+        <label class="gsn-chip" title="Mark the elements that are not true">
+            <input type="checkbox" data-query="@data/queries/visualize_untrue_nodes.sparql" data-class="untrue">
+            not true
+        </label>
+
         <label class="gsn-chip" title="Mark the goals that are undeveloped">
             <input type="checkbox" data-query="@data/queries/visualize_undev_nodes.sparql" data-class="undev">
             undeveloped
@@ -36,16 +41,26 @@
     <div class="gsn-toolbar-row gsn-graph-rules">
         <span class="gsn-row-label">Rules</span>
 
-        <label class="gsn-chip"><input type="checkbox" data-query="@data/queries/rule_assumptionInvalidation.sparql"
-                data-class="rule">
+        <!-- An OntoGSN rule is an update. The store keeps its result until the page loads again.
+             The read query after the rule marks each element that has the flag of the rule. -->
+        <label class="gsn-chip"
+            title="OntoGSN rule RL-GSN-assumption_invalidation: an element in the context of an invalid assumption is invalid">
+            <input type="checkbox" data-queries="@data/queries/RL-GSN-assumption_invalidation.rq;
+                    @data/queries/visualize_invalid_nodes.sparql" data-class="invalid">
             Invalid assumptions
         </label>
 
-        <label class="gsn-chip"><input type="checkbox" data-query="@data/queries/rule_truthContradiction.sparql" data-class="rule">
+        <label class="gsn-chip"
+            title="OntoGSN rule RL-GSN-contradictory_goal_truth: a true element with a false goal as its support is invalid">
+            <input type="checkbox" data-queries="@data/queries/RL-GSN-contradictory_goal_truth.rq;
+                    @data/queries/visualize_invalid_nodes.sparql" data-class="invalid">
             Contradicting truth
         </label>
 
-        <label class="gsn-chip"><input type="checkbox" data-query="@data/queries/rule_untrueSolution.sparql" data-class="rule">
+        <label class="gsn-chip"
+            title="OntoGSN rule RL-GSN-solution_propagation_false: an element with a false solution as its support is not true">
+            <input type="checkbox" data-queries="@data/queries/RL-GSN-solution_propagation_false.rq;
+                    @data/queries/visualize_untrue_nodes.sparql" data-class="untrue">
             Untrue solution
         </label>
 
@@ -148,6 +163,15 @@
                         </g>
                     </svg>
                     invalid
+                </span>
+
+                <span class="gsn-key-item">
+                    <svg class="gsn-legend-node" viewBox="0 0 80 36" aria-hidden="true">
+                        <g class="gsn-node untrue">
+                            <rect x="4" y="4" width="72" height="28"></rect>
+                        </g>
+                    </svg>
+                    not true
                 </span>
 
                 <span class="gsn-key-item">
