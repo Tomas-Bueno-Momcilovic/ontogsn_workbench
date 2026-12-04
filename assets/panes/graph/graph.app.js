@@ -1,6 +1,6 @@
 // assets/panes/graph/graph.app.js
 
-import { resolveEl, splitTokens, exposeForDebug } from "@core/utils.js";
+import { resolveEl, splitTokens, exposeForDebug, fetchText } from "@core/utils.js";
 import { isUpdateQuery } from "@rdf/sparql.js";
 
 import { DEFAULT_GRAPH_RENDER_OPTS } from "./graph.config.js";
@@ -9,23 +9,23 @@ import { visualizeSPO } from "./graph.renderer.js";
 export function createGraphApp({
   panes,
   bus,
-  qs = null,
+  queries = null,
   paths,
   labelFn = (x) => x,
   renderOpts = {},
 } = {}) {
-  return new GraphApp({ panes, bus, qs, paths, labelFn, renderOpts });
+  return new GraphApp({ panes, bus, queries, paths, labelFn, renderOpts });
 }
 
 class GraphApp {
-  constructor({ panes, bus, qs, paths, labelFn, renderOpts }) {
+  constructor({ panes, bus, queries, paths, labelFn, renderOpts }) {
     if (!panes) throw new Error("createGraphApp: panes is required");
     if (!bus) throw new Error("createGraphApp: bus is required");
     if (!paths) throw new Error("createGraphApp: paths is required");
 
     this.panes = panes;
     this.bus = bus;
-    this.qs = qs;
+    this.queries = queries;
     this.paths = paths;
 
     this.rootEl = null;
@@ -50,15 +50,15 @@ class GraphApp {
     };
   }
 
-  async init({ qs, rootEl } = {}) {
+  async init({ queries, rootEl } = {}) {
     this.rootEl =
       rootEl || resolveEl("#graph-root", {
         required: true,
         name: "GraphApp root",
       });
 
-    if (qs) this.qs = qs;
-    if (!this.qs) throw new Error("GraphApp.init: qs is required");
+    if (queries) this.queries = queries;
+    if (!this.queries) throw new Error("GraphApp.init: queries is required");
 
     if (this._wired) return;
 
@@ -97,7 +97,7 @@ class GraphApp {
   }
 
   async run(queryPath, overlayClass = null) {
-    if (!this.qs) throw new Error("GraphApp.run: call init({qs}) first");
+    if (!this.queries) throw new Error("GraphApp.run: call init({queries}) first");
 
     // Main "All" graph query resets module highlight
     if (queryPath === this.paths?.q?.visualize) {
@@ -106,7 +106,7 @@ class GraphApp {
 
     this._beginBusy();
     try {
-      const res = await this.qs.runPath(queryPath, {
+      const res = await this.queries.runPath(queryPath, {
         cache: "no-store",
         bust: true,
       });
@@ -119,11 +119,11 @@ class GraphApp {
   }
 
   async runInline(queryText, overlayClass = null, { source = "inline" } = {}) {
-    if (!this.qs) throw new Error("GraphApp.runInline: call init({qs}) first");
+    if (!this.queries) throw new Error("GraphApp.runInline: call init({queries}) first");
 
     this._beginBusy();
     try {
-      const res = await this.qs.runText(queryText, { source });
+      const res = await this.queries.runText(queryText, { source });
       await this._handleQueryResult(res, overlayClass);
     } finally {
       this._endBusy();
@@ -256,7 +256,7 @@ class GraphApp {
   // A checkbox with data-state-query is on when that query returns a row, and off when not.
   async _syncRulesFromStore(seq) {
     const host = this.rootEl;
-    if (!host || !this.qs) return;
+    if (!host || !this.queries) return;
 
     const boxes = host.querySelectorAll('input[type="checkbox"][data-state-query]');
 
@@ -274,10 +274,10 @@ class GraphApp {
         const raw = el.getAttribute("data-queries") ?? el.getAttribute("data-query") ?? "";
 
         for (const path of splitTokens(raw)) {
-          const text = await this.qs.fetchQueryText(path, { cache: "no-store", bust: true });
+          const text = await fetchText(path, { cache: "no-store", bust: true });
           if (isUpdateQuery(text)) continue;
 
-          const res = await this.qs.runText(text, { source: path });
+          const res = await this.queries.runText(text, { source: path });
           if (seq !== this._renderSeq) return;
           await this._handleQueryResult(res, cls);
         }
@@ -292,12 +292,12 @@ class GraphApp {
     const path = el.getAttribute("data-state-query");
     if (!path) return true;
 
-    const state = await this.qs.runPath(path, { cache: "no-store", bust: true });
+    const state = await this.queries.runPath(path, { cache: "no-store", bust: true });
     return (state.rows ?? []).length > 0;
   }
 
   async _buildModulesBar(activeModuleIri = null) {
-    if (!this.qs) return;
+    if (!this.queries) return;
 
     const rightRoot = this.rootEl ?? this.panes.getRightPane?.() ?? document;
 
@@ -312,7 +312,7 @@ class GraphApp {
       hud.appendChild(bar);
     }
 
-    const res = await this.qs.runPath(this.paths.q.listModules, {
+    const res = await this.queries.runPath(this.paths.q.listModules, {
       cache: "no-store",
       bust: true,
     });
@@ -360,7 +360,7 @@ class GraphApp {
   async _renderModule(iri) {
     this._activeModuleIri = iri;
 
-    const tmpl = await this.qs.fetchQueryText(this.paths.q.visualizeByMod, {
+    const tmpl = await fetchText(this.paths.q.visualizeByMod, {
       cache: "no-store",
       bust: true,
     });
@@ -448,10 +448,10 @@ class GraphApp {
         const iri = ev?.detail?.id;
         if (!iri || !this.graphCtl) return;
 
-        const tmpl = await this.qs.fetchQueryText(this.paths.q.propCtx);
+        const tmpl = await fetchText(this.paths.q.propCtx, { cache: "no-store", bust: true });
         const q = tmpl.replaceAll("{{CTX_IRI}}", `<${iri}>`);
 
-        const { rows } = await this.qs.runText(q, { source: this.paths.q.propCtx });
+        const { rows } = await this.queries.runText(q, { source: this.paths.q.propCtx });
         const ids = (rows ?? []).map((r) => r.nodeIRI).filter(Boolean);
 
         this.graphCtl?.clearAll?.();
@@ -465,10 +465,10 @@ class GraphApp {
         const iri = ev?.detail?.id;
         if (!iri || !this.graphCtl) return;
 
-        const tmpl = await this.qs.fetchQueryText(this.paths.q.propDef);
+        const tmpl = await fetchText(this.paths.q.propDef, { cache: "no-store", bust: true });
         const q = tmpl.replaceAll("{{DFT_IRI}}", `<${iri}>`);
 
-        const { rows } = await this.qs.runText(q, { source: this.paths.q.propDef });
+        const { rows } = await this.queries.runText(q, { source: this.paths.q.propDef });
         const ids = (rows ?? []).map((r) => r.hitIRI).filter(Boolean);
 
         this.graphCtl?.clearAll?.();

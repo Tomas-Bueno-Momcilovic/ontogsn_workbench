@@ -1,4 +1,3 @@
-import app from "@core/queries.js";
 import { bus as coreBus } from "@core/events.js";
 
 import {
@@ -22,6 +21,7 @@ const CODE_SOLUTION_QUERY = "@data/queries/read_solutionWithCode.sparql";
 // --- module state ----------------------------------------------------------
 let _root = null;
 let _bus = null;
+let _queries = null;
 
 let _codeBox = null;
 let _statusEl = null;
@@ -31,14 +31,6 @@ let _currentIri = TARGET_SOLUTION_IRI;
 let _cleanup = null;
 
 // --- helpers ---------------------------------------------------------------
-async function runSparql(query) {
-  await app.init();
-  if (!app?.selectBindings) {
-    throw new Error("SPARQL store not available (app.selectBindings missing)");
-  }
-  return app.selectBindings(query);
-}
-
 function setStatus(msg = "") {
   if (_statusEl) _statusEl.textContent = msg;
 }
@@ -68,7 +60,7 @@ async function fetchCodeMeta(solutionIri) {
   });
 
   const query = raw.replaceAll("${solutionIri}", solutionIri);
-  const bindings = await runSparql(query);
+  const bindings = await _queries.selectBindings(query);
 
   if (!bindings || !bindings.length) {
     throw new Error(`No code artefact found for ${solutionIri}`);
@@ -127,9 +119,10 @@ async function render(solutionIri) {
 
 // --- PaneManager lifecycle exports -----------------------------------------
 
-export async function mount({ root, bus, payload }) {
+export async function mount({ root, bus, queries, payload }) {
   _root = root;
   _bus = bus || coreBus;
+  _queries = queries;
 
   await mountTemplate(root, {
     templateUrl: HTML,

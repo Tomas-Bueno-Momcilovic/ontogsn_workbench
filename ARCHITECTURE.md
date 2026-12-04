@@ -30,7 +30,7 @@ PaneManager (`assets/core/panes.js`) calls the functions that a pane module expo
 | `suspend` | When the user leaves the pane. | It stops work that needs a visible pane. |
 | `unmount` | After `suspend`, if the pane has `cache: false` and `mount` returned no cleanup function. | It removes its listeners and its view. |
 
-Each function receives one object with `root`, `bus`, `panes`, `slot`, `paneId` and `payload`. The payload holds the parameters of the tab button.
+Each function receives one object with `root`, `bus`, `panes`, `queries`, `slot`, `paneId` and `payload`. The object `queries` is the query facade. The payload holds the parameters of the tab button.
 
 A pane stays in the page after the user leaves it, and PaneManager hides its root element. A pane with `cache: false` is removed instead. The graph pane is the one pane with `cache: false`.
 
@@ -51,7 +51,7 @@ The layout module (`assets/core/layout.js`) uses the same life cycle. When one s
 | Communication | Panes talk through the event bus. Event names have the form `namespace:event`. | `left:tab`, `doc:loaded` |
 | Queries | One SPARQL file per query. The file name starts with a verb: `read_`, `visualize_`, `rule_`, `propagate_`, `write_`, `delete_`, `update_`, `list_`, `create_`. | `assets/data/queries/` |
 | Query parameters | A query template names a parameter as `{{NAME}}`. Some templates use `__NAME__`. The pane escapes each value with `sparqlIri` or `turtleEscapeLiteral` before it fills the template. | `assets/panes/editor/editor.js` |
-| Running a query | A pane runs a query through the query facade: `runPath` for a file, `runText` for text, `selectBindings` for raw terms. | `assets/core/queries.js` |
+| Running a query | A pane takes the query facade from the parameter `queries` of `mount`. It does not import the facade and it does not call the store. `runPath` runs a file, `runText` runs text, `selectBindings` gives the RDF terms, and `update` runs one update or a list of updates. | `assets/core/queries.js`, `assets/panes/checklist/checklist.js` |
 | Data change | The facade emits `store:changed` after each update. A pane that shows store data listens. It draws again if it is visible, or on its next `resume`. | `assets/panes/table/table.js` |
 | Wiring in HTML | Attributes name the query and its effect: `data-query`, `data-queries`, `data-class`, `data-delete-query`, `data-state-query`, `data-event`. | `assets/panes/graph/graph.html` |
 | State | The store is the source of truth. A pane reads its state from the store when it mounts. | The overload rule in the graph pane and in the model pane |
@@ -95,5 +95,4 @@ These parts are older than the conventions. Do not copy them into new code.
 | Part | Where | Use this instead |
 |---|---|---|
 | The folder `assets/` holds all code and data. It was a temporary choice. | Repository root | The import map aliases. Only `index.html` names `assets/`. |
-| A direct call on the store. | Four panes | The query facade. A direct update emits no `store:changed`. |
 | The right controller (`setRightController`, `clearRightPane`). Only the model pane uses it. | `assets/core/panes.js` | A view controller that the pane keeps and destroys itself. |

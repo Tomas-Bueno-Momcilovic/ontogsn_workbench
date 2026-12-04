@@ -1,4 +1,3 @@
-import app from "@core/queries.js";
 import { bus as coreBus } from "@core/events.js";
 
 import {
@@ -46,6 +45,7 @@ function saveCollapsed(set) {
 // --- module state ----------------------------------------------------------
 let _root = null;
 let _bus = null;
+let _queries = null;
 
 let _listEl = null;
 let _emptyEl = null;
@@ -94,20 +94,23 @@ async function getUpdateDoneTemplate() {
   });
 }
 
-async function updateDoneInStore(goalIri, doneBool) {
-  await app.init();
-
-  const subj = sparqlIri(goalIri);
-  if (!subj) throw new Error("updateDoneInStore: missing goal IRI");
-
+// One call for all the goals, so that the other panes hear store:changed one time.
+async function updateDoneInStore(goalIris, doneBool) {
   const lit = doneBool
     ? `"true"^^<http://www.w3.org/2001/XMLSchema#boolean>`
     : `"false"^^<http://www.w3.org/2001/XMLSchema#boolean>`;
 
   const tpl = await getUpdateDoneTemplate();
-  const update = applyTemplate(tpl, { SUBJ: subj, LIT: lit }).trim();
 
-  await app.store.update(update);
+  const operations = [];
+  for (const goalIri of goalIris) {
+    const subj = sparqlIri(goalIri);
+    if (!subj) throw new Error("updateDoneInStore: missing goal IRI");
+    operations.push(applyTemplate(tpl, { SUBJ: subj, LIT: lit }).trim());
+  }
+  if (!operations.length) return;
+
+  await _queries.update(operations, { source: UPDATE_DONE_PATH });
 }
 
 // --- filtering -------------------------------------------------------------
@@ -131,23 +134,21 @@ function emitSelect(goalIri) {
 
 // --- queries ---------------------------------------------------------------
 async function queryGoals() {
-  await app.init();
   const queryText = await fetchText(GOALS_QUERY_PATH, {
     cache: "no-store",
     bust: true
   });
-  const bindings = await app.selectBindings(queryText);
+  const bindings = await _queries.selectBindings(queryText);
   return (bindings || []).map(normalizeItem).filter(x => x.goal);
 }
 
 async function queryGoalParents() {
-  await app.init();
   const queryText = await fetchText(PARENTS_QUERY_PATH, {
     cache: "no-store",
     bust: true
   });
 
-  const bindings = await app.selectBindings(queryText);
+  const bindings = await _queries.selectBindings(queryText);
   const parentsByChild = new Map();
 
   for (const row of (bindings || [])) {
@@ -401,10 +402,8 @@ function renderList(listEl, emptyEl, statsEl, items, state, filterText, {
       const targets = hasKids ? collectDescendants(it.goal, childrenOf) : [it.goal];
 
       try {
-        for (const iri of targets) {
-          await updateDoneInStore(iri, next);
-          state[iri] = next;
-        }
+        await updateDoneInStore(targets, next);
+        for (const iri of targets) state[iri] = next;
       } catch (e) {
         console.error("[Checklist] failed to update xyz:done:", e);
       } finally {
@@ -474,9 +473,10 @@ function renderList(listEl, emptyEl, statsEl, items, state, filterText, {
 
 // --- PaneManager lifecycle exports ----------------------------------------
 
-export async function mount({ root, bus }) {
+export async function mount({ root, bus, queries }) {
   _root = root;
   _bus = bus || coreBus;
+  _queries = queries;
 
   await mountTemplate(root, {
     templateUrl: HTML,
@@ -548,10 +548,14 @@ export async function mount({ root, bus }) {
   const onClearClick = async (ev) => {
     ev.preventDefault();
 
-    for (const it of _items) {
-      try { await updateDoneInStore(it.goal, false); }
-      catch (e) { console.warn("[Checklist] clear failed for", it.goal, e); }
+    try {
+      await updateDoneInStore(_items.map(it => it.goal), false);
+    } catch (e) {
+      console.warn("[Checklist] clear failed:", e);
+      return;
+    }
 
+    for (const it of _items) {
       _state[it.goal] = false;
       it.done = false;
     }
@@ -564,7 +568,8 @@ export async function mount({ root, bus }) {
   _clearEl?.addEventListener("click", onClearClick);
   _searchEl?.addEventListener("input", onSearchInput);
 
-  // An update query of another pane changed the store. A hidden checklist waits for resume().
+  // An update query changed the store, from this pane or from another one.
+  // A hidden checklist waits for resume().
   const offStoreChanged = safeInvoke(_bus, "on", "store:changed", () => {
     if (!_root || _root.hidden) return;
     _refresh?.();

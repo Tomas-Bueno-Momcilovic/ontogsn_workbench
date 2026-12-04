@@ -1,4 +1,5 @@
 export let docRoot = null;
+export let queries = null;   // the query facade, from the mount parameters
 export let currentDocPath = null;
 export let pendingHighlight = null;
 
@@ -6,6 +7,10 @@ let docReq = 0;
 
 export function setDocRoot(root) {
   docRoot = root;
+}
+
+export function setQueries(q) {
+  queries = q || null;
 }
 
 export function setCurrentDocPath(path) {
