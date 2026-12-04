@@ -75,7 +75,7 @@ The layout module (`assets/core/layout.js`) uses the same life cycle. When one s
 
 The OntoGSN repository holds a filtered copy of the Workbench in `docs/playground/`. The script `development/dev_tools/playground_sync.py` in that repository makes the copy. It replaces the ontology with the ontology of the OntoGSN release, and it leaves out the audio, video, image and terminal panes.
 
-The Playground has its own versions of `index.html` and `assets/core/boot.js`. A change to one of these two files here needs a manual merge there.
+The Playground has its own versions of `index.html`, `assets/core/boot.js` and `assets/data/welcome.md`. A change to one of these three files here needs a manual merge there. The welcome text here names the Workbench, and the Playground version names the Playground.
 
 The copied core files read the shell of the page. The Playground version of `index.html` must keep `#shell`, `#shellDivider`, `data-slot`, `data-tab-group` and `data-layout-max`. The Playground version of `boot.js` must call `initLayout()`.
 

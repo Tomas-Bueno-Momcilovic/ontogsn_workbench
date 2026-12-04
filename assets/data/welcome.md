@@ -1,8 +1,8 @@
-# Welcome to the OntoGSN Playground
+# Welcome to the OntoGSN Workbench
 
-The Playground shows a semantic assurance case: an assurance case whose goals, evidence and context are data in a graph, linked to a model of the system. The graph runs in your browser. You cannot break anything, and a reload starts again from the beginning.
+The Workbench shows a semantic assurance case: an assurance case whose goals, evidence and context are data in a graph, linked to a model of the system. The graph runs in your browser. You cannot break anything, and a reload starts again from the beginning.
 
-The Playground loads the current version of the OntoGSN ontology. The [Tutorial](https://fortiss.github.io/OntoGSN/tutorial/) uses the same version.
+The Workbench loads a fixed copy of the OntoGSN ontology, which can be older than the current version. The [Playground](https://fortiss.github.io/OntoGSN/playground/) on the OntoGSN website loads the current version.
 
 ## Try this
 
@@ -51,4 +51,4 @@ The rule calculated that the roof load is above its limit. It added a challenge 
 | **Code** | Shows the code that is used as evidence |
 | **Converter** | Converts an ASCE assurance case (`.axml`) to OntoGSN |
 | **Chat** | Answers questions about the case through a language model. You need an OpenRouter API key. Try "What are the top-level goals?" |
-| **Settings** (the icon at the end) | Changes the files that the Playground loads |
+| **Settings** (the icon at the end) | Changes the files that the Workbench loads |
