@@ -13,7 +13,7 @@ const Q_ALL_SOLUTIONS = "@data/queries/read_all_solutions.sparql";
 const Q_ALL_NODES     = "@data/queries/read_all_nodes.sparql";
 const Q_LIST_MODULES  = "@data/queries/list_modules.sparql";
 
-const HISTORY_KEY  = "ontogsn_terminal_history_v1";
+const HISTORY_KEY  = "ontogsn.terminal.history";
 const MAX_HISTORY  = 200;
 const MAX_OUT_LINES = 2000;
 

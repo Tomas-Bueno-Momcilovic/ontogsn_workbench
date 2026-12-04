@@ -10,7 +10,7 @@ const API_TXT_URL = new URL("./api.txt", import.meta.url);
 const OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models";
 
 // Store the video pane model separately so it doesn't inherit a non-video model
-const VIDEO_MODEL_KEY = "openrouter_video_model";
+const VIDEO_MODEL_KEY = "ontogsn.video.openrouter_model";
 
 // Cache of models that actually support video input (filled by ensureOpenRouterVideoModels)
 let VIDEO_MODEL_IDS = new Set();

@@ -23,7 +23,7 @@ const PARENTS_QUERY_PATH = "@data/queries/read_goalParentsForChecklist.sparql";
 const UPDATE_DONE_PATH   = "@data/queries/update_doneForChecklist.sparql";
 
 // --- UI persistence --------------------------------------------------------
-const COLLAPSE_KEY = "ontogsn_checklist_collapsed_v1";
+const COLLAPSE_KEY = "ontogsn.checklist.collapsed";
 
 function loadCollapsed() {
   try {

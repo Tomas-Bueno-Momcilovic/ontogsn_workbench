@@ -43,9 +43,9 @@ export const PATHS = {
 };
 
 // --- Runtime overrides (UI writes JSON here) -------------------------------
-// Version 2: a path names its folder through an alias of the import map ("@data/...").
-// The overrides of version 1 hold paths of the older form, so the page does not read them.
-export const RUNTIME_CONFIG_KEY = "ontogsn_config_overrides_v2";
+// A storage key has the form "ontogsn.<owner>.<key>". The page does not read the overrides
+// that an earlier version stored under another key, because their paths have an older form.
+export const RUNTIME_CONFIG_KEY = "ontogsn.config.overrides";
 
 function _isPlainObject(x) {
   return !!x && typeof x === "object" && (x.constructor === Object || Object.getPrototypeOf(x) === null);

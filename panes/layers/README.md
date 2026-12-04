@@ -11,7 +11,7 @@ Swimlane-style view of a GSN graph, grouping nodes into ontology-defined “laye
 
 ## UI
 - Zoom/pan like the Graph pane
-- Toggle `Show unassigned` (persisted in localStorage key `ontogsn_layers_show_unassigned_v1`)
+- Toggle `Show unassigned` (persisted in localStorage key `ontogsn.layers.show_unassigned`)
 - Optional “Unassigned” lane when a node has no layer membership
 
 ## Pane lifecycle

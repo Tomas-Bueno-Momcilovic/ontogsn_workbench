@@ -20,7 +20,7 @@ ensureCss(new URL("./layers.css", import.meta.url));
 
 const NODE_H = 26;
 
-const K_SHOW_UNASSIGNED = "ontogsn_layers_show_unassigned_v1";
+const K_SHOW_UNASSIGNED = "ontogsn.layers.show_unassigned";
 
 // ============================================================================
 // Pure renderer (controller-style) — safe to call repeatedly
