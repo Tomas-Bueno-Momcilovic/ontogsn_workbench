@@ -10,7 +10,7 @@ A lightweight checklist view for OntoGSN goals/solutions, backed by SPARQL queri
 - Tri-state checkboxes (checked / indeterminate / unchecked) based on child completion
 - Clicking a row emits a selection event for cross-pane navigation
 - Stores collapsed state in `localStorage`
-- Updates completion via SPARQL UPDATE (writes xyz:done boolean)
+- Updates completion via SPARQL UPDATE (writes `wb:done`, a boolean in the Workbench namespace `https://w3id.org/OntoGSN/workbench#`)
 
 ## Controls
 - **Filter**: text search across id, module, statement, IRI, supportedBy

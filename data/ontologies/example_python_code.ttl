@@ -1,25 +1,22 @@
 @prefix py:     <https://example.org/python-code#> .
 @prefix gsn:    <https://w3id.org/OntoGSN/ontology#> .
+@prefix gsnaug: <https://w3id.org/OntoGSN/augmentation#> .
 @prefix schema: <http://schema.org/> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix case:   <https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
 
-py:CodeArtefact rdf:type owl:Class ;
-                rdfs:label "Code Artefact"@en .
-py:progLanguage rdf:type owl:DatatypeProperty ;
-            rdfs:label "programming language"@en .
-py:filePath rdf:type owl:DatatypeProperty ;
-            rdfs:label "filepath"@en .
-py:implements rdf:type owl:ObjectProperty ;
-              rdfs:label "implements" .
-py:implementedIn rdf:type owl:ObjectProperty ;
-              rdfs:label "implemented in" .
+# The code file is an artefact, and a function is a part of it (OntoGSN Augmentation).
+# The tag of the part is the name of the function. The solution case:Sn11 refers to
+# the part, in example_ac.ttl.
+# The path of the file is relative to the data folder.
 
-py:SqlSanitizer_v1 a py:CodeArtefact , gsn:Artefact ;
+py:db_utils a gsn:Artefact , schema:SoftwareSourceCode ;
+  schema:identifier "db_utils" ;
+  rdfs:label "db_utils.py" ;
+  schema:programmingLanguage "Python" ;
+  schema:url "examples/code_example.py" .
+
+py:SqlSanitizer_v1 a gsnaug:ArtefactPart , gsn:Artefact ;
   schema:identifier "SqlSanitizer_v1" ;
   rdfs:label "sanitize_input in db_utils.py" ;
-  py:progLanguage "Python" ;
-  py:filePath "examples/code_example.py#sanitize_input" ;
-  py:implements case:Sn11 .
+  gsnaug:partOf py:db_utils ;
+  gsnaug:tag "sanitize_input" .

@@ -6,7 +6,7 @@ Displays the source-code artefact linked to a selected OntoGSN Solution node.
 
 ## How it works
 - Runs SPARQL query: `data/queries/read_solutionWithCode.sparql`
-- Resolves `py:filePath` + language for a Solution IRI
+- Reads the path, the language and the function for a Solution IRI. The solution refers (`gsn:refersTo`) to a `gsnaug:ArtefactPart` of a code file (`schema:SoftwareSourceCode`)
 - Fetches the referenced file from `data/` and renders it with syntax highlighting
 
 ## Interaction
