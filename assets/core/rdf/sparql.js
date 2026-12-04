@@ -4,7 +4,7 @@ const RX_BASE    = /^BASE\s*<[^>]*>/i;
 
 // The first word after the comments and the PREFIX and BASE declarations.
 // A declaration and the operation can be on one line.
-export function getFirstKeyword(queryText) {
+function getFirstKeyword(queryText) {
   let rest = String(queryText ?? "");
 
   for (;;) {
@@ -26,7 +26,7 @@ export function isUpdateQuery(queryText) {
   return UPDATE_KEYWORDS.has(getFirstKeyword(queryText));
 }
 
-export function termToDisplay(t) {
+function termToDisplay(t) {
   if (!t) return "";
   switch (t.termType) {
     case "NamedNode": return t.value;
