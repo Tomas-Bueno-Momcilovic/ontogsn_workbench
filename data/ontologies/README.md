@@ -13,6 +13,10 @@ This directory contains the ontology files (`.ttl`) that define the data models 
 | `docLinks.ttl` | The report as a `gsn:Artefact`, and one `gsnaug:ArtefactPart` for each marked passage of `documents/report.md`. The `gsnaug:tag` of a part is the key of its marker. | Links each element of the car case to its passage. A context or a solution has `gsn:refersTo`, and each other element has `gsnaug:linksTo`. The bridge between the graph and the document reads these links. |
 | `example_python_code.ttl` | The code file as a `gsn:Artefact` and a `schema:SoftwareSourceCode`, and one `gsnaug:ArtefactPart` for one function. | Gives the code pane the path, the language and the function for a solution that refers to the part. |
 | `example_checklist.ttl` | A `wb:done` value for goals and solutions of the LLM case. | Holds the state of the checklist pane. |
+| `asce.ttl` | Classes and properties for the content of an ASCE file: `asce:Node`, `asce:Link`, `asce:View`, and properties such as `asce:type` and `asce:userTitle`. | Gives the terms of the Turtle text that the converter pane writes. |
+| `asce_ontogsn_mapping.ttl` | Classes such as `asce_m:GoalNode`, each one defined as an `asce:Node` with one value of `asce:type`. | Maps the node types of ASCE to the classes of OntoGSN. |
+
+The store loads eight of the files, as `PATHS` in `core/rdf/config.js` lists them. It does not load `harmbench_targets_text.ttl`, `asce.ttl` and `asce_ontogsn_mapping.ttl`.
 
 ## Vocabularies
 
@@ -24,3 +28,4 @@ This directory contains the ontology files (`.ttl`) that define the data models 
 | `wb:` | `https://w3id.org/OntoGSN/workbench#` | Terms of the Workbench that no ontology has: `wb:done` for the checklist. The example case also uses `wb:WebApp` and `wb:addressedBy`. |
 | `case:`, `ex:`, `py:` | `https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#`, `https://example.org/car-demo#`, `https://example.org/python-code#` | The individuals of the example data. `ex:` also holds the terms of the car model. |
 | `did:` | `http://www.fortiss-demo.org/ontologies/defence-in-depth/` | The layers of `defence_in_depth.ttl`. |
+| `asce:`, `asce_m:` | `https://fortiss.github.io/OntoGSN/ontology/asce#`, `https://fortiss.github.io/OntoGSN/ontology/asce_mappings#` | The terms of `asce.ttl` and of `asce_ontogsn_mapping.ttl`. |

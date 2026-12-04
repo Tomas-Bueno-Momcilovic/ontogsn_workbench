@@ -1,16 +1,35 @@
-# JavaScript Modules
+# Panes
 
-This directory contains the core JavaScript modules for the OntoGSN frontend application.
+A pane is one view of the Workbench. Each pane has its own folder, and the `README.md` of the folder gives the details.
 
-| File | Purpose and Description |
+`PANES` in `core/app.config.js` has one entry for each tab, and PaneManager builds the tab strip from it. The table has the same rows in the same order. To add a pane, add its folder and one entry in `PANES`, and then add a row here. `ARCHITECTURE.md` in the repository root gives the rules for a pane.
+
+| Tab | Slot | Folder | Task of the pane |
+| :--- | :--- | :--- | :--- |
+| Welcome | left | `document/` | Shows the welcome text. The tab opens the document pane with the query `read_welcomeDoc.sparql`. |
+| Table | left | `table/` | Shows the result of a read query as a table. |
+| Checklist | left | `checklist/` | Lists the goals and the solutions with a check box, and writes the value `wb:done` to the store. |
+| Editor | left | `editor/` | Gives a form for each write query of OntoGSN, and runs the query on the store. |
+| Document | left | `document/` | Shows a Markdown document. A tag in the text shows its entity from the store. A marked passage links to an element of the graph. |
+| Code | left | `code/` | Shows the code file that a solution refers to. |
+| Terminal | left | `terminal/` | Gives a command line for read queries and for actions of the page. |
+| Converter | left | `converter/` | Converts an ASCE file (`.axml`) to Turtle. The user can save the result or load it into the store. |
+| Chat | left | `chat/` | Sends a question to a model of OpenRouter, with the elements of the store that fit the question. |
+| Settings | left | `settings/` | Shows and changes the base IRIs, the paths and the datasets of the store. It also shows the OntoGSN version of the store. |
+| Tree | right | `graph/` | Draws the argument as a GSN graph, with the marks and the rules of its toolbar. |
+| Layer | right | `layers/` | Draws the argument in lanes, one lane for each layer of the defence-in-depth model. |
+| Model | right | `model/` | Draws the car of the example data in 3D. The switches for the roof load write to the store. |
+| Audio | right | `audio/` | Records audio, and transcribes it with a model of OpenRouter. |
+| Video | right | `video/` | Records video, and describes sample frames with a model of OpenRouter. |
+| Image | right | `image/` | Takes an image from a file or the camera, and describes it with a model of OpenRouter. |
+
+The tabs "Welcome" and "Document" open the same pane. The Playground of the OntoGSN website has no terminal, audio, video and image pane.
+
+## Files of a pane
+
+| File | Content |
 | :--- | :--- |
-| `queries.js` | This is the main application driver. It initializes the in-browser triplestore (Oxigraph), loads all the ontology (.ttl) files, and provides the core `run` method for executing SPARQL queries. It orchestrates the process of fetching query results and passing them to the appropriate visualization module, such as `graph.js` or `table renderer`. |
-| `panes.js` | This module manages the main UI layout, specifically the left and right panes. It provides a centralized way to access these panes and, most importantly, manages the lifecycle of the "controller" (e.g., a graph, 3D model, or layered view) currently displayed in the right pane. This ensures that old views are properly destroyed before new ones are rendered. |
-| `graph.js` | This module is responsible for rendering the primary GSN graph visualization using D3.js. It takes SPARQL query results and transforms them into a hierarchical tree of nodes (Goals, Strategies, Solutions, etc.) and links. It defines the visual appearance (shapes, colors, styles) for each GSN element and handles user interactions like zoom, pan, and click events on nodes. |
-| `layers.js` | This module provides an alternative "swimlane" or layered visualization for the assurance case, also built with D3.js. It arranges GSN nodes into distinct vertical lanes based on their depth or a custom assignment function. This view is useful for understanding the flow and dependencies across different stages or architectural layers. |
-| `model.js` | This module renders an interactive 3D model of a car using Three.js, with its geometry and parts defined in a `car.ttl` ontology file. It allows users to interact with parts of the car, and it can update the triplestore based on user actions (e.g., adding luggage). It also reacts to changes in the triplestore, for example by highlighting parts that are determined to be "overloaded" by a SPARQL rule. |
-| `editor.js` | This module provides a simple user interface for authoring and editing GSN data. It presents a form where users can select an action (like "Create GSN node"), fill in details for the new element, and execute a SPARQL UPDATE query against the triplestore. It includes a preview of the generated query before execution. |
-| `document.js` | This module is responsible for fetching and rendering Markdown documents within the UI. It can run a SPARQL query to find a document path and then displays its content. It includes a special feature that parses the Markdown for specific ontology-related tags (like `$roof-rack`), making them interactive elements that can display tooltips with information queried directly from the triplestore. |
-| `code.js`     | This module dynamically fetches and displays code artifacts referenced in the knowledge graph. It queries the triplestore for code metadata (language, file path), fetches the code from the specified URL, and renders it within a UI panel with syntax highlighting. |
-| `table.js`    | This module is responsible for rendering SPARQL query results in a tabular format. It dynamically creates an HTML table from the bindings returned by SPARQL SELECT queries, handling data display and basic formatting. It also manages user interactions for switching between different predefined SPARQL queries to display various data sets (e.g., nodes, relations). |
-| `converter.js` | This module handles the conversion of ASCE XML (`.axml`) files into ASCE-shaped Turtle ABox data. It provides functions to parse XML, generate Turtle triples for nodes and links, and sets up a user interface for file selection, conversion, and downloading the resulting Turtle file. |
+| `<name>.js` | The pane module. It exports `mount`, and it can export `resume`, `suspend` and `unmount`. A large pane has more modules, for example `graph.app.js` and `graph.view.js`. |
+| `<name>.html` | The template of the pane. The wiring is in `data-*` attributes. |
+| `<name>.css` | The style sheet of the pane. Colors come from the CSS variables of `core/app.css`. |
+| `README.md` | The description of the pane, with a picture. |
