@@ -56,7 +56,7 @@
   },
   "WQ-GSN-delete_challenge_and_its_effects.rq": {
     "added": 0,
-    "removed": 5,
+    "removed": 6,
     "values": "\"D1.2.1\""
   },
   "WQ-GSN-delete_element_and_its_links.rq": {
@@ -126,7 +126,7 @@
     "rows": 61
   },
   "read_all_relations.sparql": {
-    "rows": 77
+    "rows": 83
   },
   "read_all_solutions.sparql": {
     "rows": 11
@@ -183,7 +183,7 @@
     "rows": 35
   },
   "read_graph.sparql": {
-    "rows": 48
+    "rows": 50
   },
   "read_graphToDoc.sparql": {
     "params": {
@@ -260,13 +260,13 @@
     "rows": 1
   },
   "visualize_graph.sparql": {
-    "rows": 57
+    "rows": 59
   },
   "visualize_graph_by_module.sparql": {
     "params": {
       "MODULE_IRI": "<https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#M1>"
     },
-    "rows": 24
+    "rows": 26
   },
   "visualize_invalid_nodes.sparql": {
     "rows": 3

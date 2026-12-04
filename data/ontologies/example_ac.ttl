@@ -281,12 +281,14 @@ case:D1_2_2
     a gsn:Goal ;
     schema:identifier "D1.2.2" ;
     gsn:statement "Placeholder" ;
+    gsn:inContextOf case:C2 ;
     gsn:challenges case:G1_2_2 .
 
 case:D1_2_1
     a gsn:Goal ;
     schema:identifier "D1.2.1" ;
     gsn:statement "Placeholder" ;
+    gsn:inContextOf case:C2 ;
     gsn:challenges case:Sn1_2_1 .
 
 case:Req_XYZ
@@ -347,22 +349,50 @@ case:C3
 case:Sn3_2
     a gsn:Solution ;
     schema:identifier "Sn3_2" ;
-    gsn:statement "Review record of the prefilled prompt patterns and their edit limit." .
+    gsn:statement "Review record of the prefilled prompt patterns and their edit limit." ;
+    gsn:refersTo case:Ev_PromptPatternReview .
 
 case:Sn3_3_1_1
     a gsn:Solution ;
     schema:identifier "Sn3_3_1_1" ;
-    gsn:statement "Screen record of the disclaimer dialog." .
+    gsn:statement "Screen record of the disclaimer dialog." ;
+    gsn:refersTo case:Ev_DisclaimerRecord .
 
 case:Sn3_3_1_2
     a gsn:Solution ;
     schema:identifier "Sn3_3_1_2" ;
-    gsn:statement "Acceptance log of the terms of use." .
+    gsn:statement "Acceptance log of the terms of use." ;
+    gsn:refersTo case:Ev_TermsAcceptanceLog .
 
 case:Sn3_3_2
     a gsn:Solution ;
     schema:identifier "Sn3_3_2" ;
-    gsn:statement "Review record of the instructions and warnings beneath the chatbox." .
+    gsn:statement "Review record of the instructions and warnings beneath the chatbox." ;
+    gsn:refersTo case:Ev_InstructionsReview .
+
+case:Ev_PromptPatternReview
+    a gsn:Artefact ;
+    schema:identifier "Ev-PromptPatterns" ;
+    rdfs:label "Review record of the prefilled prompt patterns (2025-10)" ;
+    schema:sameAs <https://example.org/ACT-FAST/assurance/prompt-pattern-review-2025-10.pdf> .
+
+case:Ev_DisclaimerRecord
+    a gsn:Artefact ;
+    schema:identifier "Ev-Disclaimer" ;
+    rdfs:label "Screen record of the disclaimer dialog (2025-10)" ;
+    schema:sameAs <https://example.org/ACT-FAST/assurance/disclaimer-dialog-2025-10.mp4> .
+
+case:Ev_TermsAcceptanceLog
+    a gsn:Artefact ;
+    schema:identifier "Ev-TermsLog" ;
+    rdfs:label "Acceptance log of the terms of use (2025-10)" ;
+    schema:sameAs <https://example.org/ACT-FAST/assurance/terms-acceptance-2025-10.csv> .
+
+case:Ev_InstructionsReview
+    a gsn:Artefact ;
+    schema:identifier "Ev-Instructions" ;
+    rdfs:label "Review record of the instructions and warnings (2025-10)" ;
+    schema:sameAs <https://example.org/ACT-FAST/assurance/instructions-review-2025-10.pdf> .
 
 case:G11
   a gsn:Goal ;
