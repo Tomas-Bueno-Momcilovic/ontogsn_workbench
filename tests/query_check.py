@@ -59,7 +59,7 @@ def read_text(path):
 def datasets():
     """The (file, base IRI) pairs of DATASETS in config.js, in load order."""
     text = read_text(CONFIG)
-    bases = dict(re.findall(r'export const BASE_(\w+)\s*=\s*"([^"]+)"', text))
+    bases = dict(re.findall(r'const BASE_(\w+)\s*=\s*"([^"]+)"', text))
     bases = {name.lower(): iri for name, iri in bases.items()}
     paths = dict(re.findall(r'(\w+)\s*:\s*"[^"]*?data/([^"]+\.ttl)"', text))
     pairs = re.findall(r"\{\s*path:\s*PATHS\.(\w+),\s*base:\s*BASES\.(\w+)\s*\}", text)
