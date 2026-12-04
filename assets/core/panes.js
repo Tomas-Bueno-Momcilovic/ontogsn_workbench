@@ -78,27 +78,32 @@ class PaneManager {
     }
   }
 
+  // Resolves to false when another activation took over, and to true otherwise.
   async _activatePane(slot, paneId, payload) {
-    if (!paneId) return;
+    if (!paneId) return true;
 
     const seq = ++this._activateSeq[slot];
 
     if (this._activePaneId[slot] === paneId) {
       const state = this._paneState[slot].get(paneId);
       if (state?.mod?.resume) {
-        try { await state.mod.resume({ ...this.ctx, bus: this.bus, panes: this, slot, paneId, payload }); } catch { }
+        try {
+          await state.mod.resume({ ...this.ctx, bus: this.bus, panes: this, slot, paneId, payload });
+        } catch (e) {
+          console.warn(`[PaneManager] resume failed for ${slot}:${paneId}`, e);
+        }
       }
-      return;
+      return true;
     }
 
     const prev = this._activePaneId[slot];
     this._activePaneId[slot] = paneId;
     await this._deactivatePane(slot, prev);
 
-    if (seq !== this._activateSeq[slot]) return;
+    if (seq !== this._activateSeq[slot]) return false;
 
     const def = this._paneDefs[slot].get(paneId);
-    if (!def?.loader) return;
+    if (!def?.loader) return true;
 
     let state = this._paneState[slot].get(paneId) || { mod: null, cleanup: null, mounted: false };
 
@@ -113,7 +118,7 @@ class PaneManager {
       const root = document.getElementById(paneId);
       if (!root) {
         console.warn(`[PaneManager] pane root #${paneId} not found`);
-        return;
+        return true;
       }
 
       if (!state.mounted && state.mod?.mount) {
@@ -139,6 +144,15 @@ class PaneManager {
       }
     }
     this._paneState[slot].set(paneId, state);
+
+    // The user can leave a pane while it mounts. Its state was not stored at that time,
+    // so the next activation did not suspend it. Suspend it now.
+    if (this._activePaneId[slot] !== paneId) {
+      await this._deactivatePane(slot, paneId);
+      return false;
+    }
+
+    return true;
   }
 
   _ensureLoadingUI(slot) {
@@ -353,7 +367,10 @@ class PaneManager {
       console.log("[PaneManager] activating", { slot, paneId, tabId: b.id, label: b.textContent });
 
       return Promise.resolve(this._activatePane(slot, paneId, payload))
-        .then(() => {
+        .then((active) => {
+          // Another tab took over in the meantime. That tab sends its own event.
+          if (active === false) return null;
+
           safeInvoke(this.bus, "emit", `${slot}:tab`, payload);
           safeInvoke(this.bus, "emit", "pane:tab", payload);
           return payload;
