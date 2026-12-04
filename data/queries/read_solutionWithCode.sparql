@@ -1,20 +1,18 @@
-PREFIX py:   <https://example.org/python-code#>
-PREFIX gsn:  <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema: <http://schema.org/>
 
 SELECT ?lang ?filePath WHERE {
   BIND(<${solutionIri}> AS ?sol)
 
-  {
-    # Case 1: Solution → code
-    ?sol py:providedByCode ?code .
-  }
-  UNION
-  {
-    # Case 2: Code → solution
-    ?code py:implements ?sol .
-  }
+  ?sol gsn:refersTo ?code .
+  ?code a gsnaug:ArtefactPart ;
+        gsnaug:partOf ?file ;
+        gsnaug:tag    ?name .
+  ?file a schema:SoftwareSourceCode ;
+        schema:programmingLanguage ?lang ;
+        schema:url ?path .
 
-  ?code py:progLanguage ?lang ;
-        py:filePath     ?filePath .
+  BIND(CONCAT(STR(?path), "#", STR(?name)) AS ?filePath)
 }
 LIMIT 1

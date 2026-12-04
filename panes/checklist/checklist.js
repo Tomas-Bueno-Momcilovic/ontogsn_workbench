@@ -405,7 +405,7 @@ function renderList(listEl, emptyEl, statsEl, items, state, filterText, {
         await updateDoneInStore(targets, next);
         for (const iri of targets) state[iri] = next;
       } catch (e) {
-        console.error("[Checklist] failed to update xyz:done:", e);
+        console.error("[Checklist] failed to update wb:done:", e);
       } finally {
         cb.disabled = false;
         renderList(listEl, emptyEl, statsEl, items, state, q, { collapsed, parentOf, childrenOf });

@@ -72,15 +72,15 @@ async function fetchCodeMeta(solutionIri) {
   const filePathLiteral = row.filePath?.value ?? "";
 
   if (!filePathLiteral) {
-    throw new Error(`Missing py:filePath for ${solutionIri}`);
+    throw new Error(`The code artefact of ${solutionIri} has no path`);
   }
 
   const [relativePath, fragment] = String(filePathLiteral).split("#");
   if (!relativePath) {
-    throw new Error(`Invalid py:filePath for ${solutionIri}: "${filePathLiteral}"`);
+    throw new Error(`The path of the code artefact of ${solutionIri} is not valid: "${filePathLiteral}"`);
   }
 
-  // py:filePath is a path from the store, relative to the data folder.
+  // The path comes from the store, and it is relative to the data folder.
   const codeUrl = resolvePath(relativePath);
 
   return {

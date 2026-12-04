@@ -1,12 +1,12 @@
-PREFIX dl: <https://example.org/ontogsn/doclink#>
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema: <http://schema.org/>
 
-SELECT ?iri ?docPath ?selector ?headingId ?tag ?text ?key WHERE {
-  ?m a dl:NodeToDocMapping ;
-     dl:node    ?iri ;
-     dl:docPath ?docPath .
-  OPTIONAL { ?m dl:selector  ?selector }
-  OPTIONAL { ?m dl:headingId ?headingId }
-  OPTIONAL { ?m dl:tag       ?tag }
-  OPTIONAL { ?m dl:text      ?text }
-  OPTIONAL { ?m dl:key       ?key }
+SELECT ?iri ?docPath ?key WHERE {
+  ?iri gsn:refersTo|gsnaug:linksTo ?part .
+  ?part a gsnaug:ArtefactPart ;
+        gsnaug:partOf ?doc ;
+        gsnaug:tag    ?key .
+  ?doc a schema:DigitalDocument ;
+       schema:contentUrl ?docPath .
 }

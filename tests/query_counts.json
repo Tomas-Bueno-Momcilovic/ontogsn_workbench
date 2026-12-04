@@ -63,7 +63,7 @@
   },
   "WQ-GSN-update_solution_artefact.rq": {
     "added": 1,
-    "removed": 1,
+    "removed": 2,
     "values": "(\"Sn1\" \"Ev-CarModel\")"
   },
   "delete_defeater_overloadedCar.sparql": {
@@ -107,7 +107,7 @@
     "rows": 61
   },
   "read_all_relations.sparql": {
-    "rows": 78
+    "rows": 77
   },
   "read_all_solutions.sparql": {
     "rows": 11

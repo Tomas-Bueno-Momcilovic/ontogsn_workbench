@@ -1,116 +1,101 @@
-@prefix ex:  <https://example.org/car-demo#> .
-@prefix dl:  <https://example.org/ontogsn/doclink#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:     <https://example.org/car-demo#> .
+@prefix case:   <https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#> .
+@prefix gsn:    <https://w3id.org/OntoGSN/ontology#> .
+@prefix gsnaug: <https://w3id.org/OntoGSN/augmentation#> .
+@prefix schema: <http://schema.org/> .
 
 # ------------------------------------------------------------------
-# Minimal vocabulary for graph-node -> document-marker mappings
+# Links from the elements of the car case to the passages of report.md
+#
+# The report is an artefact, and each passage is a part of it (OntoGSN Augmentation).
+# The tag of a part is the key of the marker in report.md, and must match it exactly.
+# A context or a solution refers to its passage. Each other element links to it.
+# The path of the report is schema:contentUrl on the report, in example_ac.ttl.
 # ------------------------------------------------------------------
 
-dl:NodeToDocMapping a owl:Class ;
-  rdfs:label "Node to document mapping"@en .
+case:ACT_FAST_Document a gsn:Artefact , schema:DigitalDocument .
 
-dl:node a owl:ObjectProperty ;
-  rdfs:domain dl:NodeToDocMapping ;
-  rdfs:label "mapped graph node"@en .
+ex:report_car_G1 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_G1" .
+ex:car_G1 gsnaug:linksTo ex:report_car_G1 .
 
-dl:docPath a owl:DatatypeProperty ;
-  rdfs:domain dl:NodeToDocMapping ;
-  rdfs:range xsd:string ;
-  rdfs:label "document path"@en .
+ex:report_car_S1 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_S1" .
+ex:car_S1 gsnaug:linksTo ex:report_car_S1 .
 
-dl:key a owl:DatatypeProperty ;
-  rdfs:domain dl:NodeToDocMapping ;
-  rdfs:range xsd:string ;
-  rdfs:label "document marker key"@en .
+ex:report_car_G1_1 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_G1_1" .
+ex:car_G1_1 gsnaug:linksTo ex:report_car_G1_1 .
 
-# ------------------------------------------------------------------
-# Node -> report.md marker mappings
-# Keys MUST match the marker keys used in report.md exactly.
-# ------------------------------------------------------------------
+ex:report_car_G1_2 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_G1_2" .
+ex:car_G1_2 gsnaug:linksTo ex:report_car_G1_2 .
 
-dl:map_car_G1 a dl:NodeToDocMapping ;
-  dl:node ex:car_G1 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_G1" .
+ex:report_car_G1_3 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_G1_3" .
+ex:car_G1_3 gsnaug:linksTo ex:report_car_G1_3 .
 
-dl:map_car_S1 a dl:NodeToDocMapping ;
-  dl:node ex:car_S1 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_S1" .
+ex:report_car_C1 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_C1" .
+ex:car_C1 gsn:refersTo ex:report_car_C1 .
 
-dl:map_car_G1_1 a dl:NodeToDocMapping ;
-  dl:node ex:car_G1_1 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_G1_1" .
+ex:report_car_C2 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_C2" .
+ex:car_C2 gsn:refersTo ex:report_car_C2 .
 
-dl:map_car_G1_2 a dl:NodeToDocMapping ;
-  dl:node ex:car_G1_2 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_G1_2" .
+ex:report_car_J1 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_J1" .
+ex:car_J1 gsnaug:linksTo ex:report_car_J1 .
 
-dl:map_car_G1_3 a dl:NodeToDocMapping ;
-  dl:node ex:car_G1_3 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_G1_3" .
+ex:report_car_C1_1 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_C1_1" .
+ex:car_C1_1 gsn:refersTo ex:report_car_C1_1 .
 
-dl:map_car_C1 a dl:NodeToDocMapping ;
-  dl:node ex:car_C1 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_C1" .
+ex:report_car_Sn1 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_Sn1" .
+ex:car_Sn1 gsn:refersTo ex:report_car_Sn1 .
 
-dl:map_car_C2 a dl:NodeToDocMapping ;
-  dl:node ex:car_C2 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_C2" .
+ex:report_car_A1 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_A1" .
+ex:car_A1 gsnaug:linksTo ex:report_car_A1 .
 
-dl:map_car_J1 a dl:NodeToDocMapping ;
-  dl:node ex:car_J1 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_J1" .
+ex:report_car_A2 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_A2" .
+ex:car_A2 gsnaug:linksTo ex:report_car_A2 .
 
-dl:map_car_C1_1 a dl:NodeToDocMapping ;
-  dl:node ex:car_C1_1 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_C1_1" .
+ex:report_car_C1_2 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_C1_2" .
+ex:car_C1_2 gsn:refersTo ex:report_car_C1_2 .
 
-dl:map_car_Sn1 a dl:NodeToDocMapping ;
-  dl:node ex:car_Sn1 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_Sn1" .
+ex:report_car_A3 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_A3" .
+ex:car_A3 gsnaug:linksTo ex:report_car_A3 .
 
-dl:map_car_A1 a dl:NodeToDocMapping ;
-  dl:node ex:car_A1 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_A1" .
+ex:report_car_Sn2 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_Sn2" .
+ex:car_Sn2 gsn:refersTo ex:report_car_Sn2 .
 
-dl:map_car_A2 a dl:NodeToDocMapping ;
-  dl:node ex:car_A2 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_A2" .
+ex:report_car_C1_3 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_C1_3" .
+ex:car_C1_3 gsn:refersTo ex:report_car_C1_3 .
 
-dl:map_car_C1_2 a dl:NodeToDocMapping ;
-  dl:node ex:car_C1_2 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_C1_2" .
-
-dl:map_car_A3 a dl:NodeToDocMapping ;
-  dl:node ex:car_A3 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_A3" .
-
-dl:map_car_Sn2 a dl:NodeToDocMapping ;
-  dl:node ex:car_Sn2 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_Sn2" .
-
-dl:map_car_C1_3 a dl:NodeToDocMapping ;
-  dl:node ex:car_C1_3 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_C1_3" .
-
-dl:map_car_Sn3 a dl:NodeToDocMapping ;
-  dl:node ex:car_Sn3 ;
-  dl:docPath "documents/report.md" ;
-  dl:key "car_Sn3" .
+ex:report_car_Sn3 a gsnaug:ArtefactPart , gsn:Artefact ;
+  gsnaug:partOf case:ACT_FAST_Document ;
+  gsnaug:tag "car_Sn3" .
+ex:car_Sn3 gsn:refersTo ex:report_car_Sn3 .

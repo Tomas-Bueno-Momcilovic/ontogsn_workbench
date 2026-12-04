@@ -1,10 +1,14 @@
-PREFIX dl: <https://example.org/ontogsn/doclink#>
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema: <http://schema.org/>
 
 SELECT ?iri ?docPath ?key WHERE {
-  ?m a dl:NodeToDocMapping ;
-     dl:node    ?iri ;
-     dl:docPath ?docPath ;
-     dl:key     ?key .
+  ?iri gsn:refersTo|gsnaug:linksTo ?part .
+  ?part a gsnaug:ArtefactPart ;
+        gsnaug:partOf ?doc ;
+        gsnaug:tag    ?key .
+  ?doc a schema:DigitalDocument ;
+       schema:contentUrl ?docPath .
   FILTER(STR(?iri) = {{IRI}})
 }
 LIMIT 10

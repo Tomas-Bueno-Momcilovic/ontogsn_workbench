@@ -7,7 +7,7 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix did:    <http://www.fortiss-demo.org/ontologies/defence-in-depth/> .
-@prefix xyz:    <http://www.example.com/placeholder#> .
+@prefix wb:     <https://w3id.org/OntoGSN/workbench#> .
 @prefix ex:     <https://example.org/car-demo#> .
 @prefix py:     <https://example.org/python-code#> .
 
@@ -15,7 +15,7 @@
 case:arXivPaper rdfs:label "arXiv preprint" .
 owl:Ontology rdfs:label "Ontology" .
 
-case:OntoGSNPlayground a xyz:WebApp;
+case:OntoGSNPlayground a wb:WebApp;
                         schema:contentUrl "documents/welcome.md" .
 
 case:AC_ACT_FASTRobustLLM
@@ -291,7 +291,7 @@ case:D1_2_1
 
 case:Req_XYZ
     a case:Requirement;
-    xyz:addressedBy case:G1, case:G2, case:G3 .
+    wb:addressedBy case:G1, case:G2, case:G3 .
 
 case:G3
     a gsn:Goal ;
@@ -381,8 +381,7 @@ case:Sn11
   a gsn:Solution ;
   schema:identifier "Sn11" ;
   gsn:statement "Python sanitize_input(..) function uses parameterized SQL queries." ;
-  gsn:refersTo py:SqlSanitizer_v1 ;
-  py:implementedIn py:SqlSanitizer_v1 .
+  gsn:refersTo py:SqlSanitizer_v1 .
 
 case:M_SQL a gsn:Module;
            rdfs:label "M:SQL";
