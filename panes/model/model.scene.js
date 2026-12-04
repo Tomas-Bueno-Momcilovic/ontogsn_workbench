@@ -113,8 +113,21 @@ export function createCarScene(config, { root = document } = {}) {
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.setClearColor(0xffffff, 1);
   container.appendChild(renderer.domElement);
+
+  // The scene has the background of the panel, in the light theme and in the dark theme.
+  function applyBackground() {
+    const bg = getComputedStyle(container).getPropertyValue("--panel-bg").trim();
+    renderer.setClearColor(new THREE.Color(bg || "#ffffff"), 1);
+  }
+  applyBackground();
+
+  // core/dark_mode.js sends this event on window when the user changes the theme.
+  const onTheme = () => {
+    applyBackground();
+    render();
+  };
+  window.addEventListener("ontogsn:theme", onTheme);
 
   const scene = new THREE.Scene();
 
@@ -366,6 +379,7 @@ export function createCarScene(config, { root = document } = {}) {
 
   function destroy() {
     resizeObserver.disconnect();
+    window.removeEventListener("ontogsn:theme", onTheme);
     renderer.domElement.removeEventListener("pointerdown", onPointerDown);
     controls.removeEventListener("change", render);
     controls.dispose();
