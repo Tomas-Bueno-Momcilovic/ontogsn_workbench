@@ -68,7 +68,7 @@ html[data-theme="dark"] .audio-status[data-kind="err"] {
   height: 10px;
 
   border: 2px solid var(--spinner-track);
-  border-top-color: var(--highlight-stroke, #186e78);
+  border-top-color: var(--accent);
   border-radius: 50%;
 
   display: inline-block;
@@ -97,7 +97,7 @@ html[data-theme="dark"] .audio-status[data-kind="err"] {
   border-radius: 10px;
 
   background: var(--panel-bg);
-  color: var(--highlight-stroke, #186e78);
+  color: var(--accent);
 }
 
 .audio-player {

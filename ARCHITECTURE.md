@@ -8,8 +8,8 @@ The Workbench is a static web application. The browser loads ES modules directly
 
 | Layer | Where | Role |
 |---|---|---|
-| Shell | `index.html` | Import map, tab buttons, pane root elements. |
-| Core | `assets/core/` | Boot, PaneManager, event bus, query facade, helpers, theme, OpenRouter client. |
+| Shell | `index.html` | Import map, application bar, and two slots with a divider between them. Each slot holds a tab strip and the pane root elements. |
+| Core | `assets/core/` | Boot, PaneManager, layout, event bus, query facade, helpers, theme, OpenRouter client. |
 | RDF | `assets/core/rdf/` | Paths and datasets, Oxigraph store, query service, SPARQL helpers. |
 | Panes | `assets/panes/<name>/` | One plugin per folder. The left slot holds tools and text. The right slot holds visual views. |
 | Bridges | `assets/bridges/<a>_<b>/` | Logic that links two panes, so that a pane does not import another pane. |
@@ -34,12 +34,16 @@ Each function receives one object with `root`, `bus`, `panes`, `slot`, `paneId` 
 
 A pane stays in the page after the user leaves it, and PaneManager hides its root element. A pane with `cache: false` is removed instead. The graph pane is the one pane with `cache: false`.
 
+The layout module (`assets/core/layout.js`) uses the same life cycle. When one slot takes the full size, `panes.suspendSlot` leaves the pane of the other slot, as a tab change does. When the two slots show again, `panes.resumeSlot` opens the active tab of that slot again.
+
 ## Conventions
 
 | Topic | Convention | Example |
 |---|---|---|
 | Registration | `panes.registerPane(slot, rootId, () => import(...), { cache })`. The import is lazy. | `assets/core/boot.js` |
-| Tabs | A button in `index.html` names the pane in `data-pane`. It passes parameters in `data-view`, `data-query`, `data-doc-query`, `data-doc-var` and `data-label`. | `index.html` |
+| Tabs | A `button.tab` inside a `[data-tab-group]` element names the pane in `data-pane`. It passes parameters in `data-view`, `data-query`, `data-doc-query`, `data-doc-var` and `data-label`. A tab that shows only an icon has the class `tab-icon` and gives its name in `data-label`. | `index.html` |
+| Layout | The layout module sets two values on `#shell`, and the style sheet does the rest. The variable `--split` is the share of the left slot, from 0 to 1. The attribute `data-max` names the slot at full size. A button with `data-layout-max` switches the full size. The browser stores the share as `ontogsn.layout.split`. | `assets/core/layout.js`, `assets/core/app.css` |
+| Size | A view takes the size of its root element. It has no fixed height in pixels. It fits again from a `ResizeObserver` on that element, not from the `resize` event of the window. | `assets/panes/graph/graph.app.js` |
 | Pane files | `name.js`, `name.html`, `name.css`, `README.md` and one picture. | `assets/panes/editor/` |
 | Larger panes | One file per role, with a dot suffix: `.app`, `.model`, `.view`, `.renderer`, `.config`, `.state`, `.actions`. | `assets/panes/graph/` |
 | Template | `new URL("./x.html", import.meta.url)`, then `mountTemplate(root, { templateUrl, cssUrl })`. | `assets/panes/model/model.controller.js` |
@@ -52,7 +56,7 @@ A pane stays in the page after the user leaves it, and PaneManager hides its roo
 | State | The store is the source of truth. A pane reads its state from the store when it mounts. | The overload rule in the graph pane and in the model pane |
 | Cleanup | `_unsubs` arrays, an `AbortController` for DOM listeners, sequence counters against late results. | `assets/core/panes.js` |
 | View controller | A view returns an object with `fit` and `destroy`, plus its own methods. | `assets/panes/graph/graph.renderer.js` |
-| Theme | Colors are CSS variables, and `html[data-theme="dark"]` sets the dark values. A pane uses the variables, not a fixed color. | `assets/core/app.css` |
+| Theme | Colors are CSS variables, and `html[data-theme="dark"]` sets the dark values. A pane uses the variables, not a fixed color. The page colors are in the core style sheet. A pane style sheet defines only the colors of its own notation, for example the GSN node colors. | `assets/core/app.css`, `assets/panes/graph/graph.css` |
 | Code format | 2 spaces, double quotes, semicolons, `// --- section ---` dividers, `_name` for private module state. | All files |
 | Commit message | `<Area>: <what changed>` in plain English. | "Graph pane: take the state of the overload rule from the store" |
 
@@ -72,6 +76,8 @@ A pane stays in the page after the user leaves it, and PaneManager hides its roo
 The OntoGSN repository holds a filtered copy of the Workbench in `docs/playground/`. The script `development/dev_tools/playground_sync.py` in that repository makes the copy. It replaces the ontology with the ontology of the OntoGSN release, and it leaves out the audio, video, image and terminal panes.
 
 The Playground has its own versions of `index.html` and `assets/core/boot.js`. A change to one of these two files here needs a manual merge there.
+
+The copied core files read the shell of the page. The Playground version of `index.html` must keep `#shell`, `#shellDivider`, `data-slot`, `data-tab-group` and `data-layout-max`. The Playground version of `boot.js` must call `initLayout()`.
 
 ## Legacy
 

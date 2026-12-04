@@ -11,8 +11,6 @@
       { "waitMs": 2200 }
     ]},
     { "name": "document", "steps": [
-      { "click": "[data-tab-group=\"left-main\"] [data-dropdown-trigger]" },
-      { "waitMs": 450 },
       { "click": "#tab-doc" },
       { "waitMs": 2600 },
       { "eval": "document.querySelector('#doc-root')?.scrollTo({top:260,behavior:'smooth'})" },
@@ -26,8 +24,6 @@
       { "waitMs": 2400 }
     ]},
     { "name": "layers", "steps": [
-      { "click": "[data-tab-group=\"right-main\"] [data-dropdown-trigger]" },
-      { "waitMs": 450 },
       { "click": "#btn-layers-view" },
       { "waitMs": 1800 },
       { "move": { "x": 950, "y": 380 } },
@@ -35,8 +31,6 @@
       { "waitMs": 2200 }
     ]},
     { "name": "model", "steps": [
-      { "click": "[data-tab-group=\"right-main\"] [data-dropdown-trigger]" },
-      { "waitMs": 450 },
       { "click": "#btn-model-view" },
       { "waitMs": 2600 },
       { "eval": "(()=>{const i=[...document.querySelectorAll('input[type=checkbox]')].find(x=>x.closest('label')?.textContent.includes('Box')); i&&i.click();})()" },
@@ -45,16 +39,12 @@
       { "waitMs": 2400 }
     ]},
     { "name": "table", "steps": [
-      { "click": "[data-tab-group=\"left-main\"] [data-dropdown-trigger]" },
-      { "waitMs": 450 },
       { "click": "#tab-table" },
       { "waitMs": 2200 },
       { "eval": "[...document.querySelectorAll('#results button, button')].find(b=>b.textContent.trim()==='Relations')?.click()" },
       { "waitMs": 2000 }
     ]},
     { "name": "checklist", "steps": [
-      { "click": "[data-tab-group=\"left-main\"] [data-dropdown-trigger]" },
-      { "waitMs": 450 },
       { "click": "#tab-checklist" },
       { "waitMs": 2200 },
       { "eval": "document.querySelectorAll('#checklist-root input[type=checkbox]')[1]?.click()" },

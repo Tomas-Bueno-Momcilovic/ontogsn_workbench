@@ -6,9 +6,11 @@ Interactive SVG renderer for OntoGSN/GSN graphs (DAG) using D3. Visualizes `supp
 
 ## Features
 - Renders nodes + edges from SPARQL `S/P/O` bindings
-- Legend toggles for context/defeaters + overlay classes (valid/invalid/undeveloped/artefacts/rules)
+- Toolbar check boxes for context/defeaters + overlay classes (valid/invalid/undeveloped/artefacts/rules)
 - Rule checkboxes run one or multiple SPARQL queries to highlight effects
-- Modules bar to filter visualization per module
+- Modules control to filter visualization per module
+- Legend box for the node and link kinds, which the user can close
+- The view takes the size of the pane and fits again when the size changes
 
 ## Events
 Emits:

@@ -40,6 +40,9 @@ class GraphApp {
     this._busyCount = 0;
 
     this._activeModuleIri = null;
+    this._drawnIds = new Set();   // the elements of the graph on the page
+    this._viewReady = null;       // the drawing of a module that is in progress
+    this._renderQueue = null;     // the renders, one after the other
 
     this.renderOpts = {
       ...DEFAULT_GRAPH_RENDER_OPTS,
@@ -79,10 +82,8 @@ class GraphApp {
       this._onDocChange = null;
     }
 
-    if (this._onResize) {
-      window.removeEventListener("resize", this._onResize);
-      this._onResize = null;
-    }
+    this._resizeObserver?.disconnect();
+    this._resizeObserver = null;
 
     try {
       this.graphCtl?.destroy?.();
@@ -192,7 +193,14 @@ class GraphApp {
     // Otherwise intentionally ignored (graph-only controller)
   }
 
-  async _renderGraph(rows) {
+  // Two renders use the same element, so one render waits for the render before it.
+  _renderGraph(rows) {
+    const render = () => this._renderGraphNow(rows);
+    this._renderQueue = (this._renderQueue ?? Promise.resolve()).then(render, render);
+    return this._renderQueue;
+  }
+
+  async _renderGraphNow(rows) {
     const seq = ++this._renderSeq;
     const host = this.rootEl;
     if (!host) return;
@@ -200,6 +208,9 @@ class GraphApp {
     // The template is mounted again on each render. Keep what the user selected.
     const checked = [...host.querySelectorAll('input[type="checkbox"]')].map((el) => el.checked);
 
+    try {
+      this.graphCtl?.destroy?.();
+    } catch {}
     this.graphCtl = null;
     host.innerHTML = "";
 
@@ -218,9 +229,16 @@ class GraphApp {
 
     this.graphCtl = newCtl;
 
+    this._drawnIds = new Set();
+    for (const r of rows) {
+      this._drawnIds.add(String(r.s));
+      this._drawnIds.add(String(r.o));
+    }
+
     host.querySelectorAll('input[type="checkbox"]').forEach((el, i) => {
       if (i < checked.length) el.checked = checked[i];
     });
+    this._syncKeyToggle();
 
     this.graphCtl?.fit?.();
     this._applyVisibility();
@@ -350,6 +368,28 @@ class GraphApp {
     await this.runInline(q, null, { source: this.paths.q.visualizeByMod });
   }
 
+  // Opens the graph of one module. If the data has no such module, it opens the whole graph.
+  showModule(iri) {
+    this._viewReady = (async () => {
+      await this._renderModule(iri);
+      if (!this._drawnIds.size) await this.run(this.paths.q.visualize);
+    })();
+    return this._viewReady;
+  }
+
+  // A highlight can name an element that is not in the module on the page.
+  // The whole graph then replaces the module, and the render applies the highlight.
+  async _showAllIfMissing(ids) {
+    try {
+      await this._viewReady;
+    } catch {}
+
+    if (!this._activeModuleIri) return;
+    if (ids.every((id) => this._drawnIds.has(String(id)))) return;
+
+    await this.run(this.paths.q.visualize);
+  }
+
   // Draw the current view again, after an update query changed the data.
   async _rerender() {
     if (this._activeModuleIri) {
@@ -373,6 +413,16 @@ class GraphApp {
     root.classList.toggle("hide-def", !showDef);
 
     this.graphCtl?.fit?.();
+  }
+
+  // The root keeps the class between two renders, and each render mounts a new button.
+  _syncKeyToggle() {
+    const btn = this.rootEl?.querySelector('[data-act="toggle-key"]');
+    if (!btn) return;
+
+    const collapsed = this.rootEl.classList.contains("gsn-key-collapsed");
+    btn.setAttribute("aria-expanded", String(!collapsed));
+    btn.title = collapsed ? "Show the legend" : "Hide the legend";
   }
 
   _reapplyOverlays() {
@@ -438,6 +488,10 @@ class GraphApp {
         if (this.graphCtl) {
           this._reapplyOverlays();
         }
+
+        this._showAllIfMissing(ids).catch((err) =>
+          console.warn("[GraphApp] highlight outside the module failed:", err)
+        );
       })
     );
 
@@ -465,10 +519,12 @@ class GraphApp {
       if (!target) return;
 
       const act = target.closest("[data-act]");
-      if (act?.dataset?.act === "toggle-overlay") {
-        const collapsed = this.rootEl.classList.toggle("gsn-overlay-collapsed");
-        act.setAttribute("aria-expanded", String(!collapsed));
-        act.title = collapsed ? "Show legend & rules" : "Hide legend & rules";
+      if (act?.dataset?.act === "toggle-key") {
+        this.rootEl.classList.toggle("gsn-key-collapsed");
+        this._syncKeyToggle();
+
+        // The key changed its height, and the fit keeps the graph above it.
+        this.graphCtl?.fit?.();
         return;
       }
 
@@ -535,12 +591,13 @@ class GraphApp {
       }
     };
 
-    // The SVG follows the width of the pane. Fit the graph again after a resize.
-    this._onResize = () => this.graphCtl?.fit?.();
-
     this.rootEl.addEventListener("click", this._onDocClick);
     this.rootEl.addEventListener("change", this._onDocChange);
-    window.addEventListener("resize", this._onResize);
+
+    // The SVG follows the size of the pane. Fit the graph again when that size changes:
+    // a window resize, a move of the divider, or the full size of a slot.
+    this._resizeObserver = new ResizeObserver(() => this.graphCtl?.fit?.());
+    this._resizeObserver.observe(this.rootEl);
   }
 
   _beginBusy() {
