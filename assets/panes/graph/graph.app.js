@@ -254,7 +254,7 @@ class GraphApp {
   }
 
   // The pane is mounted again on each visit, but the store keeps what a rule wrote.
-  // A checkbox with data-state-query is on when that query returns a row.
+  // A checkbox with data-state-query is on when that query returns a row, and off when not.
   async _syncRulesFromStore(seq) {
     const host = this.rootEl;
     if (!host || !this.qs) return;
@@ -262,17 +262,13 @@ class GraphApp {
     const boxes = host.querySelectorAll('input[type="checkbox"][data-state-query]');
 
     for (const el of boxes) {
-      if (el.checked) continue;
-
       try {
-        const state = await this.qs.runPath(el.getAttribute("data-state-query"), {
-          cache: "no-store",
-          bust: true,
-        });
+        const on = await this._ruleIsOn(el);
         if (seq !== this._renderSeq) return;
-        if (!(state.rows ?? []).length) continue;
+        if (el.checked === on) continue;
 
-        el.checked = true;
+        el.checked = on;
+        if (!on) continue;
 
         // Show the marks of the rule again. The update queries already ran.
         const cls = el.getAttribute("data-class") || "overlay";
@@ -290,6 +286,15 @@ class GraphApp {
         console.warn("[GraphApp] rule state query failed:", err);
       }
     }
+  }
+
+  // A rule with no data-state-query is on after its queries ran.
+  async _ruleIsOn(el) {
+    const path = el.getAttribute("data-state-query");
+    if (!path) return true;
+
+    const state = await this.qs.runPath(path, { cache: "no-store", bust: true });
+    return (state.rows ?? []).length > 0;
   }
 
   async _buildModulesBar(activeModuleIri = null) {
@@ -567,8 +572,22 @@ class GraphApp {
             await this.run(path, cls);
           }
 
+          // An update can insert nothing. The state query then shows that the rule is off.
+          let active = true;
+          try {
+            active = await this._ruleIsOn(el);
+          } catch (err) {
+            console.warn("[GraphApp] rule state query failed:", err);
+          }
+
+          if (!active) {
+            el.checked = false;
+            this.overlays.set(cls, new Set());
+            this._reapplyOverlays();
+          }
+
           if (eventName) {
-            emitCompat(this.bus, eventName, { active: true });
+            emitCompat(this.bus, eventName, { active });
           }
         })();
       } else {
