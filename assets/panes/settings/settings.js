@@ -1,4 +1,3 @@
-import panes from "@core/panes.js";
 import {
   RUNTIME_CONFIG_KEY,
   getConfigSnapshot,
@@ -240,17 +239,9 @@ async function renderSettingsPane(root) {
 let _rootEl = null;
 let _ac = null;
 let _suspended = false;
-let _tabsInitDone = false;
 
 export async function mount({ root } = {}) {
   _rootEl = root ?? resolveEl("#settings-root", { required: true, name: "Settings pane root" });
-
-  // Optional: if Settings is a "left pane" module, keep this behavior,
-  // but do it only when mounted.
-  if (!_tabsInitDone) {
-    try { panes.initLeftTabs?.(); } catch {}
-    _tabsInitDone = true;
-  }
 
   // fresh abort controller per mount (for clean listener cleanup)
   _ac?.abort?.();

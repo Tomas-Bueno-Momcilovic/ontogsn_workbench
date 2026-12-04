@@ -95,7 +95,5 @@ These parts are older than the conventions. Do not copy them into new code.
 | Part | Where | Use this instead |
 |---|---|---|
 | The folder `assets/` holds all code and data. It was a temporary choice. | Repository root | The import map aliases. Only `index.html` names `assets/`. |
-| The aliases `run` and `runInline`. | `assets/core/queries.js` | `runPath` and `runText`. |
 | A direct call on the store. | Four panes | The query facade. A direct update emits no `store:changed`. |
 | The right controller (`setRightController`, `clearRightPane`). Only the model pane uses it. | `assets/core/panes.js` | A view controller that the pane keeps and destroys itself. |
-| `emitCompat`, which also sends each event to `window`. | `assets/core/events.js` | `bus.emit`. |

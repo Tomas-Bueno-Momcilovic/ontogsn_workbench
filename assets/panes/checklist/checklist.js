@@ -127,7 +127,6 @@ function matchesFilter(item, q) {
 // --- selection -------------------------------------------------------------
 function emitSelect(goalIri) {
   safeInvoke(_bus, "emit", "checklist:select", { iri: goalIri });
-  window.dispatchEvent(new CustomEvent("checklist:select", { detail: { iri: goalIri } }));
 }
 
 // --- queries ---------------------------------------------------------------

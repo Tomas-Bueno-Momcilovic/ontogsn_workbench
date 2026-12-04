@@ -3,36 +3,32 @@
         <span class="gsn-row-label">Show</span>
 
         <label class="gsn-chip" title="Context, assumptions and justifications">
-            <input id="toggle-context" type="checkbox" checked data-no-table="1">
+            <input id="toggle-context" type="checkbox" checked>
             context
         </label>
 
         <label class="gsn-chip" title="Defeaters (challenges)">
-            <input id="toggle-defeat" type="checkbox" checked data-no-table="1">
+            <input id="toggle-defeat" type="checkbox" checked>
             defeater
         </label>
 
         <label class="gsn-chip" title="Mark the elements that are valid">
-            <input type="checkbox" data-query="@data/queries/visualize_valid_nodes.sparql" data-class="valid"
-                data-no-table="1">
+            <input type="checkbox" data-query="@data/queries/visualize_valid_nodes.sparql" data-class="valid">
             valid
         </label>
 
         <label class="gsn-chip" title="Mark the elements that are invalid">
-            <input type="checkbox" data-query="@data/queries/visualize_invalid_nodes.sparql" data-class="invalid"
-                data-no-table="1">
+            <input type="checkbox" data-query="@data/queries/visualize_invalid_nodes.sparql" data-class="invalid">
             invalid
         </label>
 
         <label class="gsn-chip" title="Mark the goals that are undeveloped">
-            <input type="checkbox" data-query="@data/queries/visualize_undev_nodes.sparql" data-class="undev"
-                data-no-table="1">
+            <input type="checkbox" data-query="@data/queries/visualize_undev_nodes.sparql" data-class="undev">
             undeveloped
         </label>
 
         <label class="gsn-chip" title="Artefacts (evidential or contextual)">
-            <input type="checkbox" data-query="@data/queries/read_all_collections.sparql" data-class="collection"
-                data-no-table="1">
+            <input type="checkbox" data-query="@data/queries/read_all_collections.sparql" data-class="collection">
             artefacts
         </label>
     </div>
@@ -41,17 +37,15 @@
         <span class="gsn-row-label">Rules</span>
 
         <label class="gsn-chip"><input type="checkbox" data-query="@data/queries/rule_assumptionInvalidation.sparql"
-                data-class="rule" data-no-table="1">
+                data-class="rule">
             Invalid assumptions
         </label>
 
-        <label class="gsn-chip"><input type="checkbox" data-query="@data/queries/rule_truthContradiction.sparql" data-class="rule"
-                data-no-table="1">
+        <label class="gsn-chip"><input type="checkbox" data-query="@data/queries/rule_truthContradiction.sparql" data-class="rule">
             Contradicting truth
         </label>
 
-        <label class="gsn-chip"><input type="checkbox" data-query="@data/queries/rule_untrueSolution.sparql" data-class="rule"
-                data-no-table="1">
+        <label class="gsn-chip"><input type="checkbox" data-query="@data/queries/rule_untrueSolution.sparql" data-class="rule">
             Untrue solution
         </label>
 
@@ -59,8 +53,7 @@
                     @data/queries/propagate_overloadedCar.sparql;
                     @data/queries/write_defeater_overloadedCar.sparql"
                 data-delete-query="@data/queries/delete_defeater_overloadedCar.sparql"
-                data-state-query="@data/queries/read_defeater_overloadedCar.sparql" data-class="rule"
-                data-no-table="1" data-event="car:overloadChanged">
+                data-state-query="@data/queries/read_defeater_overloadedCar.sparql" data-class="rule" data-event="car:overloadChanged">
             Overloaded car
         </label>
     </div>

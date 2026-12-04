@@ -33,16 +33,6 @@ class QueriesApp {
     return this.qs.runText(queryText, { source });
   }
 
-  // Backwards-compat aliases (in case any pane still calls app.run / app.runInline)
-  // NOTE: graph rendering / overlays are now handled by graph.js, so these return results only.
-  async run(queryPath, _overlayClass = null, fetchOpts = { cache: "no-store", bust: true }) {
-    return this.runPath(queryPath, fetchOpts);
-  }
-
-  async runInline(queryText, _overlayClass = null, opts = {}) {
-    return this.runText(queryText, { source: "inline", ...opts });
-  }
-
   // Keep this exactly (Table/Editor panes often want raw binding terms)
   async selectBindings(queryText) {
     await this.init();

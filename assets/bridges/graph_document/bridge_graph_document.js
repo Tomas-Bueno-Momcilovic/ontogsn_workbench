@@ -1,6 +1,6 @@
 import queries from "@core/queries.js";
 import panes from "@core/panes.js";
-import { bus, emitCompat } from "@core/events.js";
+import { bus } from "@core/events.js";
 import { PATHS } from "@rdf/config.js";
 import { fetchText, mountTemplate } from "@core/utils.js";
 
@@ -110,7 +110,7 @@ async function emitDocHighlightAfterOpen(path, highlightPayload) {
 
   if (!path) {
     if (highlightPayload) {
-      emitCompat(bus, "doc:highlight", {
+      bus.emit("doc:highlight", {
         ...highlightPayload,
         add: false,
         scroll: true,
@@ -120,7 +120,7 @@ async function emitDocHighlightAfterOpen(path, highlightPayload) {
   }
 
   if (!highlightPayload) {
-    emitCompat(bus, "doc:open", { path });
+    bus.emit("doc:open", { path });
     return;
   }
 
@@ -134,7 +134,7 @@ async function emitDocHighlightAfterOpen(path, highlightPayload) {
     try { if (typeof off === "function") off(); } catch {}
 
     const run = () => {
-      emitCompat(bus, "doc:highlight", {
+      bus.emit("doc:highlight", {
         ...highlightPayload,
         add: false,
         scroll: true,
@@ -146,7 +146,7 @@ async function emitDocHighlightAfterOpen(path, highlightPayload) {
   };
 
   off = bus.on("doc:loaded", onLoaded);
-  emitCompat(bus, "doc:open", { path });
+  bus.emit("doc:open", { path });
 }
 
 // Resolves after the graph pane is mounted, so that the pane hears the next event.
@@ -226,7 +226,7 @@ async function refreshDocLinkIndex({ applyToGraph = true, emitEvent = true } = {
     // Convert Maps to plain objects for safer transport.
     const byNodeObj = Object.fromEntries(Array.from(byNode.entries()));
     const byDocObj = Object.fromEntries(Array.from(byDoc.entries()));
-    emitCompat(bus, "bridge:docLinkIndex", {
+    bus.emit("bridge:docLinkIndex", {
       rows: norm,
       byNode: byNodeObj,
       byDoc: byDocObj,
@@ -241,7 +241,7 @@ function applyDocLinkMarkersToGraph() {
   const ids = _docLinkIndex?.nodeIds || [];
   if (!ids.length) return;
 
-  emitCompat(bus, "graph:highlight", {
+  bus.emit("graph:highlight", {
     ids,
     cls: CFG.graphLinkCls,
     replace: true,
@@ -346,7 +346,7 @@ async function onDocHitDblClick(ev) {
   if (!ids.length) return;
 
   await showGraphTab();
-  emitCompat(bus, "graph:highlight", { ids, cls: CFG.graphCls, replace: true });
+  bus.emit("graph:highlight", { ids, cls: CFG.graphCls, replace: true });
 }
 
 // --- init ------------------------------------------------------------------

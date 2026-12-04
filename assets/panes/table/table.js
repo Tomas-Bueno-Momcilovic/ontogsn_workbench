@@ -101,9 +101,6 @@ class TableApp {
       name: "Table view: #table-content"
     });
 
-    // Optional: keep this behavior if your left tabs are global
-    try { this.panes.initLeftTabs?.(); } catch {}
-
     // Wire listeners once per mount
     this._ac?.abort?.();
     this._ac = new AbortController();
