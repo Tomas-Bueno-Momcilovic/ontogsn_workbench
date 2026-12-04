@@ -39,8 +39,8 @@ async function boot() {
   initLayout();
 
   try {
-    // The store module loads Oxigraph from the network. With a dynamic import,
-    // a failed download reaches the catch block below.
+    // The store module loads Oxigraph and its WebAssembly file. With a dynamic import,
+    // a failed load reaches the catch block below.
     const { default: queries } = await import("@core/queries.js");
     await queries.init();
 

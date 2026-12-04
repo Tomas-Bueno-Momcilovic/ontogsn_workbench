@@ -38,7 +38,7 @@ These entries cover the changes from 2025-12-17 to 2026-12-05. The example data 
 - A query template names a parameter as `{{NAME}}`, and one function escapes each value by its kind.
 - The model pane reads the car parts, the roof loads and the overload rule from the store.
 - The OpenRouter API key stays in the session storage of the browser tab.
-- D3 and Oxigraph come from a CDN, with exact versions in the import map. N3 is not a dependency now.
+- D3 and Oxigraph are files in `vendor/`, so the Workbench starts without a network. N3 is not a dependency now.
 - The welcome text is in plain English and describes the current menus.
 
 ### Fixed
