@@ -1,0 +1,32 @@
+OntoGSN Workbench
+Copyright 2025-2026 Tomas Bueno Momčilović
+
+This product is under the Apache License, Version 2.0. The file LICENSE has the text.
+
+This product includes files of third parties. The record vendor/VENDOR.json has the
+version, the source and the hash of each file.
+
+  three.js 0.160.0, with OrbitControls (vendor/three.module.js, vendor/OrbitControls.js)
+    Copyright 2010-2023 Three.js Authors. MIT License.
+
+  highlight.js 11.9.0, with the themes GitHub and GitHub Dark
+  (vendor/highlight.min.js, vendor/github.min.css, vendor/github-dark.min.css)
+    Copyright 2006 Ivan Sagalaev and other contributors. BSD 3-Clause License.
+
+  marked 12.0.2 (vendor/marked.esm.js)
+    Copyright (c) 2011-2024, Christopher Jeffrey. MIT License.
+
+  DOMPurify 3.3.1 (vendor/purify.es.js)
+    (c) Cure53 and other contributors. Apache License 2.0 or Mozilla Public License 2.0.
+
+This product includes copies from OntoGSN (https://github.com/fortiss/OntoGSN), which is
+under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
+
+  OntoGSN-Main 1.4.1 (data/ontologies/ontogsn.ttl)
+  16 queries of OntoGSN (data/queries/RL-GSN-*.rq, data/queries/WQ-GSN-*.rq)
+
+The page loads these libraries from a CDN. The repository does not hold them.
+
+  D3 7.9.2. ISC License.
+  Oxigraph 0.5.2. MIT License or Apache License 2.0.
+  Transformers.js 3.8.0, in the audio pane. Apache License 2.0.

@@ -15,7 +15,7 @@ The Workbench is a static web application. The browser loads ES modules directly
 | Panes | `panes/<name>/` | One plugin per folder. The left slot holds tools and text. The right slot holds visual views. |
 | Bridges | `bridges/<a>_<b>/` | Logic that links two panes, so that a pane does not import another pane. |
 | Data | `data/` | `ontologies/`, `queries/`, `documents/` with their pictures, and `examples/` with the code file and the converter input. |
-| Vendor | `vendor/` | Third-party libraries as files. D3 and Oxigraph come from a CDN, and the import map names their exact versions as `d3` and `oxigraph`. |
+| Vendor | `vendor/` | Third-party libraries as files. D3 and Oxigraph come from a CDN, and the import map names their exact versions as `d3` and `oxigraph`. The record `vendor/VENDOR.json` gives the version, the license, the source and the hash of each library, and the state of the copies from OntoGSN. |
 | Images | `images/` | The icon of the page and the pictures of the README. |
 | Tests | `tests/` | The query test and its record. |
 | Showcase | `showcase/` | A page with recordings of seven panes. |
@@ -78,7 +78,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Domain knowledge goes into a query file or a data attribute, not into JavaScript. | A change in OntoGSN then needs a query edit only. |
 | A query does not depend on a comment. | The Playground sync removes SPARQL comments. |
 | No file or folder name starts with `_`, `.` or `#`. | Jekyll does not publish such names in the Playground. |
-| The commit that adds a library records its source, its version and its license. | The Workbench has the Apache 2.0 license and holds the library files. |
+| The commit that adds or changes a library records its source, its version and its license in `vendor/VENDOR.json` and in `NOTICE`. | The Workbench has the Apache 2.0 license and holds the library files. |
 
 ## Tests
 
