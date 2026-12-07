@@ -559,19 +559,6 @@ class TerminalApp {
       this.focus();
     });
     if (typeof offFocus === "function") this._unsubs.push(offFocus);
-
-    // Other panes can print into terminal
-    const offPrint = this.bus.on("terminal:print", (ev) => {
-      const { text = "", kind = "meta" } = ev?.detail || {};
-      this.appendLine(String(text), kind);
-    });
-    if (typeof offPrint === "function") this._unsubs.push(offPrint);
-
-    const offRun = this.bus.on("terminal:run", (ev) => {
-      const { command = "" } = ev?.detail || {};
-      this.execCommand(String(command));
-    });
-    if (typeof offRun === "function") this._unsubs.push(offRun);
   }
 }
 

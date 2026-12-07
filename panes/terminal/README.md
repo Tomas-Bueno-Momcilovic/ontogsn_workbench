@@ -14,7 +14,7 @@ Lightweight command-line UI for running common OntoGSN SPARQL queries and trigge
 - Enter run · ↑/↓ history · Tab complete · Esc clear input · Ctrl+L clear output
 
 ## Integration
-- Listens to bus events: `terminal:print`, `terminal:run`, and focuses on terminal tab activation
+- Focuses the input when its tab opens (`left:tab`). No other pane sends commands to the terminal
 
 ## Exports
 - Pane lifecycle: `mount`, `resume`, `suspend`, `unmount`

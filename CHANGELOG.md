@@ -4,6 +4,14 @@ This file lists the notable changes of each version.
 
 The Workbench uses semantic versions, from 0.3.0 on. Each version has a git tag `v<version>`. The first line of a version names the OntoGSN version that the example data and the queries fit.
 
+## [Unreleased]
+
+### Changed
+- The README and the showcase page name the repository `fortiss/ontogsn_workbench`.
+
+### Removed
+- Terminal pane: the events `terminal:print` and `terminal:run`. No pane sent them.
+
 ## [0.3.0] - 2026-12-05
 
 The example data and the queries fit OntoGSN-Main 1.4.1. These entries cover the changes from 2025-12-17 to 2026-12-05.

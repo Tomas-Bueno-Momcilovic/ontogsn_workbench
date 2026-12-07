@@ -94,19 +94,6 @@ export const EVENTS = {
     emitter: "panes/checklist",
     listeners: ["panes/code"],
   },
-
-  // --- terminal pane ---
-  // The two commands have no emitter. The role of the terminal is not decided.
-  "terminal:print": {
-    payload: "{ text, kind }",
-    emitter: null,
-    listeners: ["panes/terminal"],
-  },
-  "terminal:run": {
-    payload: "{ command }",
-    emitter: null,
-    listeners: ["panes/terminal"],
-  },
 };
 
 // --- Bus --------------------------------------------------------------------
