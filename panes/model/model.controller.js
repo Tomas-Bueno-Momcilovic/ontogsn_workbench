@@ -2,7 +2,7 @@ import panes from "@core/panes.js";
 import { mountTemplate, resolveEl } from "@core/dom.js";
 import { bus } from "@core/events.js";
 
-import { ensureCarConfig } from "./model.carConfig.js";
+import { ensureCarConfig } from "./model.car_config.js";
 import { createCarScene } from "./model.scene.js";
 import { EX } from "./model.constants.js";
 import {

@@ -8,6 +8,7 @@ The Workbench uses semantic versions, from 0.3.0 on. Each version has a git tag 
 
 ### Changed
 - The README and the showcase page name the repository `fortiss/ontogsn_workbench`.
+- Names follow one form. The table root is `#table-root`, the converter elements are `#converter-*`, and the files are `query_service.js`, `bridge_graph_document.css`, `model.car_config.js` and `panes/chat/image.png`. The panes have no default export.
 
 ### Removed
 - Terminal pane: the events `terminal:print` and `terminal:run`. No pane sent them.

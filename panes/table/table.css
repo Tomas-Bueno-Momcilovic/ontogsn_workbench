@@ -23,7 +23,7 @@ table.sparql thead th {
 
 /* A sticky element stops at the padding of the pane. The pane has no padding at the top,
    so the head of the table reaches the top edge. The controls hold that space. */
-#results {
+#table-root {
   flex: 1 1 auto;
   min-height: 0;
   padding-top: 0;
@@ -31,13 +31,13 @@ table.sparql thead th {
   overflow-x: hidden;
 }
 
-#results table.sparql {
+#table-root table.sparql {
   width: 100%;
   table-layout: fixed;
 }
 
-#results table.sparql th,
-#results table.sparql td {
+#table-root table.sparql th,
+#table-root table.sparql td {
   overflow: hidden;
   overflow-wrap: anywhere;
 }

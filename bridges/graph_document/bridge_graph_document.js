@@ -6,7 +6,7 @@ import { fillTemplate, asLiteral } from "@rdf/sparql.js";
 import { fetchText } from "@core/fetch.js";
 import { mountTemplate } from "@core/dom.js";
 
-const BRIDGE_CSS = new URL("./bridgeGraphDocument.css", import.meta.url);
+const BRIDGE_CSS = new URL("./bridge_graph_document.css", import.meta.url);
 
 const CFG = {
   qNodeToDoc: PATHS.q.bridge_nodeToDoc,

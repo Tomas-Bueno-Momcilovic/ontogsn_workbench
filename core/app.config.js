@@ -39,7 +39,7 @@ export const PANES = [
   },
   {
     id: "table", slot: "left", label: "Table",
-    pane: "results", module: "@panes/table/table.js",
+    pane: "table-root", module: "@panes/table/table.js",
   },
   {
     id: "checklist", slot: "left", label: "Checklist",

@@ -1175,12 +1175,3 @@ export async function unmount() {
 
   _root = null;
 }
-
-// The default export has the functions of the named exports.
-export default {
-  mount,
-  resume,
-  suspend,
-  unmount,
-  visualizeLayers,
-};

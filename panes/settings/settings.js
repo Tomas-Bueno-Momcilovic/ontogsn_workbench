@@ -284,5 +284,3 @@ export async function unmount() {
 
   _rootEl = null;
 }
-
-export default { mount, unmount };

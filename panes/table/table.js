@@ -84,7 +84,7 @@ class TableApp {
     // Root = element passed by PaneManager
     this.rootEl =
       root
-      ?? resolveEl("#results", { required: true, name: "Table view root (#results)" });
+      ?? resolveEl("#table-root", { required: true, name: "Table view root (#table-root)" });
 
     await mountTemplate(this.rootEl, {
       templateUrl: HTML,
@@ -221,5 +221,3 @@ export async function unmount() {
   try { _app?.destroy?.(); } catch {}
   _app = null;
 }
-
-export default { mount, resume, suspend, unmount };

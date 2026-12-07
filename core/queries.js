@@ -1,5 +1,5 @@
 import { initStore, reloadStore } from "@rdf/store.js";
-import { createQueryService } from "@rdf/queryService.js";
+import { createQueryService } from "@rdf/query_service.js";
 import { isUpdateQuery } from "@rdf/sparql.js";
 import { MIME_TTL } from "@rdf/config.js";
 import { bus } from "@core/events.js";

@@ -225,11 +225,11 @@ export async function mount({ root, queries, payload }) {
     replace: true
   });
 
-  _fileInput    = root.querySelector("#kettle-axml-input");
-  _convertBtn   = root.querySelector("#kettle-convert-btn");
-  _downloadBtn  = root.querySelector("#kettle-download-btn");
-  _loadBtn      = root.querySelector("#kettle-load-btn");
-  _logEl        = root.querySelector("#kettle-log");
+  _fileInput    = root.querySelector("#converter-axml-input");
+  _convertBtn   = root.querySelector("#converter-convert-btn");
+  _downloadBtn  = root.querySelector("#converter-download-btn");
+  _loadBtn      = root.querySelector("#converter-load-btn");
+  _logEl        = root.querySelector("#converter-log");
 
   updateDownloadEnabled();
   log("Ready.");

@@ -596,5 +596,3 @@ export async function unmount() {
   try { _app?.destroy?.(); } catch {}
   _app = null;
 }
-
-export default { mount, resume, suspend, unmount };

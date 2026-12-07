@@ -2,7 +2,7 @@
 
 Minimal chat UI that connects **OntoGSN** to **OpenRouter** for asking questions about the currently loaded assurance-case graph.
 
-![Screenshot of the Chat pane.](screenshot.png)
+![Screenshot of the Chat pane.](image.png)
 
 ## What it does
 - Keeps your OpenRouter API key in `sessionStorage` (this browser tab only) and the chosen model in `localStorage`
