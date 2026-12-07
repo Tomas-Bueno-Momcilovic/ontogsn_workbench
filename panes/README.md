@@ -19,6 +19,7 @@ A pane is one view of the Workbench. Each pane has its own folder, and the `READ
 | Tree | right | `graph/` | Draws the argument as a GSN graph, with the marks and the rules of its toolbar. |
 | Layer | right | `layers/` | Draws the argument in lanes, one lane for each layer of the defence-in-depth model. |
 | Model | right | `model/` | Draws the car of the example data in 3D. The switches for the roof load write to the store. |
+| Audit | right | `audit/` | Draws the assurance case of an audit as a map of dots, with a glance and a detail panel. The pane takes the full size of its slot. It reads a data file, not the store. |
 
 The tabs "Welcome" and "Document" open the same pane. The Playground of the OntoGSN website has no terminal pane.
 

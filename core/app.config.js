@@ -97,4 +97,8 @@ export const PANES = [
     pane: "model-root", module: "@panes/model/model.js",
     params: { view: "model", query: "@data/queries/read_carLoadWeight.sparql" },
   },
+  {
+    id: "audit", slot: "right", label: "Audit",
+    pane: "audit-root", module: "@panes/audit/audit.js",
+  },
 ];

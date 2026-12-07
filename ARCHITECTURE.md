@@ -14,10 +14,10 @@ The Workbench is a static web application. The browser loads ES modules directly
 | RDF | `core/rdf/` | Paths and datasets, Oxigraph store, query service, SPARQL helpers. |
 | Panes | `panes/<name>/` | One plugin per folder. The left slot holds tools and text. The right slot holds visual views. |
 | Bridges | `bridges/<a>_<b>/` | Logic that links two panes, so that a pane does not import another pane. |
-| Data | `data/` | `ontologies/`, `queries/`, `documents/` with their pictures, and `examples/` with the code file and the converter input. |
+| Data | `data/` | `ontologies/`, `queries/`, `documents/` with their pictures, and `examples/` with the code file, the converter input and the assurance case of the Audit pane. |
 | Vendor | `vendor/` | Third-party libraries as files, so that the Workbench starts without a network. The import map names D3 as `d3` and Oxigraph as `oxigraph`. The record `vendor/VENDOR.json` gives the version, the license, the source and the hash of each library, and the state of the copies from OntoGSN. |
 | Images | `images/` | The icon of the page and the pictures of the README. |
-| Tests | `tests/` | The query test and its record. |
+| Tests | `tests/` | The query test with its record, and the test of the Audit pane. |
 | Showcase | `showcase/` | A page with recordings of seven panes. |
 
 A module imports the code of another layer through an alias of the import map: `@core/`, `@rdf/`, `@panes/`, `@bridges/`, `@vendor/`, `@data/`. No module imports through a relative path that leaves its own folder. The import map in `index.html` is the one place that names the folders, so a folder can move with one edit.
@@ -49,6 +49,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Tabs | PaneManager builds a `button.tab` with the element id `tab-<id>` inside the `[data-tab-group]` element of its slot. The button names the pane in `data-pane`. It passes the `params` of its entry in `data-view`, `data-query`, `data-module`, `data-doc-query` and `data-doc-var`. A tab that shows only an icon has the class `tab-icon` and gives its name in `data-label`. | `index.html` |
 | Opening a tab | `panes.activate(id)` opens the tab with this id of `PANES`. The promise resolves after the pane is mounted, so the pane hears the event that the caller emits next. A pane finds its own tab events with `detail.paneId === root.id`. | `bridges/graph_document/bridge_graph_document.js` |
 | Layout | The layout module sets two values on `#shell`, and the style sheet does the rest. The variable `--split` is the share of the left slot, from 0 to 1. The attribute `data-max` names the slot at full size. A button with `data-layout-max` switches the full size. The browser stores the share as `ontogsn.layout.split`. | `core/layout.js`, `core/app.css` |
+| Full-size pane | A pane that needs the two slots calls `maximize(slot)` in `mount` and in `resume`. In `suspend`, it calls `restore()` if the full size is still its own. The user can show the two slots while the pane is open, so the pane also has a layout for the half of the page. | `panes/audit/audit.js` |
 | Size | A view takes the size of its root element. It has no fixed height in pixels. It fits again from a `ResizeObserver` on that element, not from the `resize` event of the window. | `panes/graph/graph.app.js` |
 | Pane files | `name.js`, `name.html`, `name.css`, `README.md` and the picture `image.png`. | `panes/editor/` |
 | Larger panes | One file per role, with a dot suffix: `.app`, `.model`, `.view`, `.renderer`, `.config`, `.state`, `.actions`. | `panes/graph/` |
@@ -87,6 +88,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Test | Command | What it does |
 |---|---|---|
 | Query test | `python tests/query_check.py` | It loads the datasets of `core/rdf/config.js` into Oxigraph, runs each file in `data/queries/`, and compares the counts with `tests/query_counts.json`. A read query gives a number of rows. An update gives the numbers of added and removed triples. |
+| Audit test | `node tests/audit_check.mjs` | It reads `data/examples/rsc_assurance_case.json` and imports the half of `panes/audit/audit.app.js` that has no DOM. It checks the model, the layout of the map and the rules of the view. It needs node 22.7 or later. |
 
 The record `tests/query_counts.json` also holds the test value for each parameter of a query template, and the row of values for each write query of OntoGSN. After a change of the data or of a query, read the difference. If the new count is correct, run the script with `--update` and commit the record. The script needs `pip install pyoxigraph`.
 

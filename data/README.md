@@ -14,8 +14,11 @@ data/
 │   ├── zastava101_photo.jpg    a picture in the report
 │   └── zastava101_model.gif    a picture in the report
 └── examples/
-    ├── code_example.py         the code file of the Code tab
-    └── kettle.axml             an example input for the Converter tab
+    ├── code_example.py              the code file of the Code tab
+    ├── kettle.axml                  an example input for the Converter tab
+    └── rsc_assurance_case.json      the assurance case of the Audit tab
 ```
+
+The file `rsc_assurance_case.json` is a built assurance case with fictional data: the Regulatory Software Controls audit of the company "N Financials". The builder of the Assurance Case Hub writes it, and `panes/audit/README.md` describes its keys. Do not edit the file by hand.
 
 A path in the store is relative to this folder. For example, `schema:contentUrl "documents/report.md"` in `ontologies/example_ac.ttl` names the report.
