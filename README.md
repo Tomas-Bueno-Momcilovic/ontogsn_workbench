@@ -58,13 +58,13 @@ Steps using Python[¹](#footnote-id) from your terminal:
 
 1. Clone this repository with `git`[²](#footnote-id).
 ```bash
-git clone https://github.com/Tomas-Bueno-Momcilovic/html_ontogsn_test.git path/ontogsn_sandbox
+git clone https://github.com/fortiss/ontogsn_workbench.git path/ontogsn_workbench
 ```
 
 2. Navigate to the folder with the cloned repo.
 
 ```bash
-cd path/ontogsn_sandbox
+cd path/ontogsn_workbench
 ```
 
 3. Start your HTTP server on your chosen port (default: `8000`).
