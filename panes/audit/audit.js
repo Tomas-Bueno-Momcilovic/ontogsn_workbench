@@ -19,6 +19,9 @@ let _view = null;
 // True when this pane set the full size, so that it can end it.
 let _tookFullSize = false;
 
+// True when the pane left the page because the other slot took the full size.
+let _hiddenByOtherSlot = false;
+
 async function loadCase() {
   return JSON.parse(await fetchText(CASE_FILE));
 }
@@ -68,14 +71,24 @@ export async function mount({ root, slot } = {}) {
     _view?.destroy();
     _view = null;
     _tookFullSize = false;
+    _hiddenByOtherSlot = false;
   };
 }
 
 export function resume({ slot } = {}) {
+  // The pane comes back because the user asked for the two slots. It stays in its half.
+  if (_hiddenByOtherSlot) {
+    _hiddenByOtherSlot = false;
+    return;
+  }
+
   takeFullSize(slot);
 }
 
 export function suspend({ slot } = {}) {
+  const max = fullSizeSlot();
+  _hiddenByOtherSlot = max !== null && max !== slot;
+
   endFullSize(slot);
 }
 
@@ -83,4 +96,5 @@ export function unmount() {
   _view?.destroy();
   _view = null;
   _tookFullSize = false;
+  _hiddenByOtherSlot = false;
 }

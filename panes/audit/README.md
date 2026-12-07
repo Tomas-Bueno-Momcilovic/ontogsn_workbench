@@ -24,6 +24,8 @@ The map needs the width of the page. The pane takes the full size of its slot ea
 
 The user can show the two slots while the pane is open, with the button of the slot or with the Escape key. The pane then puts the glance and the detail panel below the map.
 
+The left slot can take the full size while the pane is open. When the user then shows the two slots again, the pane stays in its half.
+
 ## Data
 The pane reads one file: `data/examples/rsc_assurance_case.json`. The file has four keys.
 
