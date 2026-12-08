@@ -30,6 +30,7 @@ The public example is the Regulatory Software Controls audit of the company "N F
 | `data/examples/rsc/assurance/audits.json` | The audit runs and the reviews of the manual mechanisms. |
 | `data/examples/rsc/assurance/built/` | The built case. See its `README.md`. |
 | `data/examples/rsc/registry.csv` | One row for each query of the two folders, and one row for the rule of the builder. |
+| `data/examples/rsc/QUERY-COMMENTS.md` | The comments that the query files held before. |
 | `data/examples/rsc_assurance_case.json` | The built case without its JavaScript wrapper, for the Audit pane. |
 
 The tool `example.py` joins the example of the clone and these files in a temporary root. It runs one verb on that root, copies the files of the Workbench back, and writes the data file of the Audit pane.
@@ -64,6 +65,67 @@ The three tools and `cli.py` work on each root that has the layout of the Hub: `
 python tools/builder/ac_build.py --root PATH [--check]
 python tools/builder/cli.py --root PATH instantiate --fetch
 ```
+
+## The build, in order
+
+`ac_build.py` runs these steps. A refusal in step 1 or 2 writes nothing, and the previous case stays. A broken case file, or a spec that the builder cannot follow, stops the build.
+
+| Step | Module | What it does |
+| :--- | :--- | :--- |
+| 1 | `builder/inputs.py` `gather` | It collects the declared case, with the instantiations, the connections and the audit. |
+| 1a | `builder/source.py` `read_case` | It reads every OntoGSN file under `assurance/argument/` of the root. |
+| 1b | `builder/instantiate.py` `gather` | It expands each template with its rows. |
+| 1c | `builder/connect.py` `gather` | It applies each connection: rules, evidence sets, summaries. |
+| 1d | `builder/audit.py` `gather` | It reads what the latest audit run says. |
+| 2 | `builder/model.py` `build` | It makes the set of nodes, and decides status and doubt. |
+| 3 | `builder/pattern.py` `read` | It reads the audit pattern, which the build writes beside the case. |
+| 4 | `builder/writers.py` | `write_ttl`, `write_js`, `write_attention`. |
+| 5 | `builder/links.py` `write_links` | It writes `links.json`: each control claim with what is bound to it. |
+| 6 | `ac_build.py` | It writes one Turtle slice for each instantiation and each connection, and removes old slices. |
+| 7 | `checks.py` of the Hub, `shacl_check` | With `--check` only: SHACL against the shapes of OntoGSN. |
+
+## How the builder decides a status
+
+- `gsn:true true|false` on a goal means satisfied or not satisfied. A parent is as weak as its weakest decided child. A child without a truth value has no weight. A goal with nothing under it is undeveloped.
+- The `gsn:true` of a solution counts in the same way. The rules `RL-GSN-solution_propagation_true` and `RL-GSN-solution_propagation_false` of OntoGSN lift it to its goal. The rules of the group `truth_from_report` set it from the newest report of a check. The case file declares no truth value, so each satisfied element goes back to a report.
+- A goal is not satisfied while a solution under it has no truth value (the shape TrueClaimSolutionShape of OntoGSN). The built case lists those solutions on the goal (`open_evidence`).
+- A goal or solution that `gsn:challenges` something and that nothing supports is a defeater. A challenger that the argument supports stays a goal.
+- A defeater puts its target in doubt while it stands. It stands unless it is `gsn:uninstantiated`, judged false, or cleared: a satisfied claim challenges it or its evidence. An element that a satisfied claim challenges is in doubt.
+- A challenge can target a reified relationship. While it stands, a challenged `supportedBy` or `inContextOf` link is in doubt, and so is its subject. This is the rule `RL-RSC-link_doubt` of the builder (`builder/model.py`, `link_doubt`), and no rule of OntoGSN. The built Turtle marks the relationship `gsn:inDoubt`. A challenge to a `challenges` link has no effect at this time.
+
+## Where to start
+
+| The work | Open first |
+| :--- | :--- |
+| A status, doubt or defeater rule gives a wrong result | `builder/model.py`: `resolve_status`, `clear_defeaters`, `link_doubt`, `derive_undeveloped` |
+| The builder reads the case file wrong, or the build refuses it | `builder/source.py`: `read_case` |
+| A template expands wrong | `builder/instantiate.py`: `Spec`, `Instantiation.expand`, `to_graph` |
+| A connection derives wrong triples | `builder/connect.py`: `apply_rule`, `apply_evidence`, `apply_summary`, `apply_issue_rules` |
+| A fetch from the knowledge graph fails | `builder/instantiate.py`: `fetch_rows`, `run_query`. `builder/connect.py`: `fetch`. `builder/kg_endpoint.py`: `serve` |
+| The built case holds wrong or missing data | `builder/writers.py`: `write_js`. `builder/links.py`: `write_links` |
+| The two parts of the example do not join | `example.py`: `assemble`, `keep` |
+
+Each long module has section comments that start with `# ---`.
+
+| File | Sections, in order |
+| :--- | :--- |
+| `builder/instantiate.py` | The spec, the rows, the expansion, the graph, the inputs, the fetch of the rows |
+| `builder/connect.py` | The specs, the graphs, rules, evidence, summaries, gather, the fetch |
+| `builder/source.py` | The reading, then inside `read_case`: elements, the reified relationships, edges, `gsn:refersTo`, what instantiates what, the Augmentation |
+| `builder/model.py` | The roll-up, the build, the status rules |
+| `selftest.py` | The build, the lock, instantiation, connections, the example |
+
+## Query IDs
+
+The file name of each query is its ID, in the form of the Hub and of OntoGSN: `<KIND>-RSC-<slug>.rq`, with `RQ` for a read and `RL` for a rule. In a slug, each hyphen or dot of a spec name becomes an underscore. The data files of a spec (`.rows.json`, `.facts.ttl`, `.results.json`) keep the name of the spec.
+
+| Query | Slug | Example |
+| :--- | :--- | :--- |
+| The main query of an instantiation spec | `<spec>_rows` | `RQ-RSC-rsc_rows` |
+| A selection of an instantiation spec | `<spec>_<selection>` | `RQ-RSC-rsc_years` |
+| A query of a connection spec | `<spec>_<part>`. The rule of a connection is `RL-RSC-<spec>` | `RQ-RSC-ownership_fetch`, `RL-RSC-ownership` |
+
+`data/examples/rsc/registry.csv` has one row for each query, with the columns of the registries of OntoGSN. A new query needs a row. No query file holds a comment: `data/examples/rsc/QUERY-COMMENTS.md` keeps the comments that the files held before.
 
 ## Files
 
