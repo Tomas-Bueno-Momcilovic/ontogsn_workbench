@@ -1,6 +1,6 @@
 // Reusable OpenRouter helpers (non-streaming chat.completions)
 
-const OPENROUTER_CHAT_ENDPOINT =
+export const OPENROUTER_CHAT_ENDPOINT =
   "https://openrouter.ai/api/v1/chat/completions";
 
 export const OPENROUTER_DEFAULT_MODEL = "openai/gpt-4o-mini";
@@ -63,9 +63,17 @@ export function saveOpenRouterPrefs(opts = {}) {
   } catch {}
 }
 
+// The API key of this browser tab. The chat pane has the field for it, and each
+// pane that calls OpenRouter reads the key here.
+export function requireOpenRouterApiKey() {
+  const { apiKey } = loadOpenRouterPrefs();
+  if (!apiKey) throw new Error("No OpenRouter API key. Enter the key in the Chat tab.");
+  return apiKey;
+}
+
 // ---- request helpers -----------------------------------------------------
 
-function buildOpenRouterHeaders(apiKey, opts = {}) {
+export function buildOpenRouterHeaders(apiKey, opts = {}) {
   const {
     referer = location.origin,
     title = "App",
@@ -82,7 +90,7 @@ function buildOpenRouterHeaders(apiKey, opts = {}) {
 }
 
 // Low-level call: returns parsed JSON
-async function openRouterChatCompletions(opts = {}) {
+export async function openRouterChatCompletions(opts = {}) {
   const {
     apiKey,
     model = OPENROUTER_DEFAULT_MODEL,

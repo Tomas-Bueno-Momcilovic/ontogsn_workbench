@@ -238,7 +238,7 @@ export async function mount({ root, bus, queries }) {
   _onSubmit = (ev) => handleSubmit(ev);
   formEl?.addEventListener("submit", _onSubmit);
 
-  // The key stays in the session storage of the browser tab.
+  // The audio, video and image panes read the key from the same storage.
   const onKeyChange = () => saveOpenRouterPrefs({ apiKey: normCmd(keyEl.value) });
   keyEl?.addEventListener("change", onKeyChange);
 

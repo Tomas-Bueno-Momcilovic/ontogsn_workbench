@@ -1,5 +1,5 @@
 {
-  "note": "The third-party files of the Workbench, and the copies from OntoGSN. Update this record in the commit that adds or changes one of them. Each sha256 value is the hash of the file with LF line ends, as the repository stores it. For a file with a source, it is the same as the hash of the file at the source. For a file with a build, the build gives the command and the package versions.",
+  "note": "The third-party files of the Workbench, the libraries that it loads from a CDN, and the copies from OntoGSN. Update this record in the commit that adds or changes one of them. Each sha256 value is the hash of the file with LF line ends, as the repository stores it. For a file with a source, it is the same as the hash of the file at the source. For a file with a build, the build gives the command and the package versions.",
   "files": {
     "three.module.js": {
       "name": "three.js",
@@ -91,6 +91,16 @@
       "source": "https://cdn.jsdelivr.net/npm/oxigraph@0.5.2/web_bg.wasm",
       "sha256": "b416221f9110c70d129c813f79660eb727d43a8fe85419753747968961d5e013",
       "used_by": ["vendor/oxigraph/web.js"]
+    }
+  },
+  "cdn": {
+    "transformers": {
+      "name": "Transformers.js",
+      "version": "3.8.0",
+      "license": "Apache-2.0",
+      "url": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.0/dist/transformers.min.js",
+      "named_in": "panes/audio/audio.js",
+      "used_by": ["panes/audio"]
     }
   },
   "ontogsn": {

@@ -29,7 +29,7 @@ The example data and the queries fit OntoGSN-Main 1.4.1. These entries cover the
 ### Added
 - Shell: an application bar, one tab strip for each slot, a divider between the two slots, and a full-size mode for one slot.
 - `core/app.config.js`: the name of the instance and one entry for each tab. PaneManager builds the tabs and the pane roots from it.
-- Panes: checklist, terminal and settings.
+- Panes: checklist, terminal, settings, audio, video and image. The audio, video and image panes send their input to models of OpenRouter.
 - A bridge between the graph and the document. A double-click on an element opens its passage, and a double-click on a passage marks its element.
 - A dark theme.
 - Graph pane: the OntoGSN rules as check boxes, and the marks "in doubt" and "defeated". The car challenge now puts G1.2 in doubt and defeats it.
@@ -69,7 +69,7 @@ The example data and the queries fit OntoGSN-Main 1.4.1. These entries cover the
 
 ### Removed
 - Unused helpers, exports, events and debug output.
-- The audio, video and image panes. They are on the branch `media-panes`, and they come back when they use the store.
+- The code that read an API key from a file `api.txt` in the web root.
 
 ## [0.2.0] - 2025-12-16
 

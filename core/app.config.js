@@ -101,4 +101,19 @@ export const PANES = [
     id: "audit", slot: "right", label: "Audit",
     pane: "audit-root", module: "@panes/audit/audit.js",
   },
+  {
+    id: "audio", slot: "right", label: "Audio",
+    pane: "audio-root", module: "@panes/audio/audio.js",
+    params: { view: "audio" },
+  },
+  {
+    id: "video", slot: "right", label: "Video",
+    pane: "video-root", module: "@panes/video/video.js",
+    params: { view: "video" },
+  },
+  {
+    id: "image", slot: "right", label: "Image",
+    pane: "image-root", module: "@panes/image/image.js",
+    params: { view: "image" },
+  },
 ];

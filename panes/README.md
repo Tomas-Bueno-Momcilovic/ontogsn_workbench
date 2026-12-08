@@ -20,10 +20,11 @@ A pane is one view of the Workbench. Each pane has its own folder, and the `READ
 | Layer | right | `layers/` | Draws the argument in lanes, one lane for each layer of the defence-in-depth model. |
 | Model | right | `model/` | Draws the car of the example data in 3D. The switches for the roof load write to the store. |
 | Audit | right | `audit/` | Draws the assurance case of an audit as a map of dots, with a glance and a detail panel. The pane takes the full size of its slot. It reads a data file, not the store. |
+| Audio | right | `audio/` | Records audio, and transcribes it with a model of OpenRouter. |
+| Video | right | `video/` | Records video, and describes sample frames with a model of OpenRouter. |
+| Image | right | `image/` | Takes an image from a file or the camera, and describes it with a model of OpenRouter. |
 
-The tabs "Welcome" and "Document" open the same pane. The Playground of the OntoGSN website has no terminal pane.
-
-The audio, video and image panes are on the branch `media-panes`. They come back when they use the store.
+The tabs "Welcome" and "Document" open the same pane. The Playground of the OntoGSN website has no terminal, audio, video and image pane.
 
 ## Files of a pane
 

@@ -15,7 +15,7 @@ The Workbench is a static web application. The browser loads ES modules directly
 | Panes | `panes/<name>/` | One plugin per folder. The left slot holds tools and text. The right slot holds visual views. |
 | Bridges | `bridges/<a>_<b>/` | Logic that links two panes, so that a pane does not import another pane. |
 | Data | `data/` | `ontologies/`, `queries/`, `documents/` with their pictures, and `examples/` with the code file, the converter input and the assurance case of the Audit pane. |
-| Vendor | `vendor/` | Third-party libraries as files, so that the Workbench starts without a network. The import map names D3 as `d3` and Oxigraph as `oxigraph`. The record `vendor/VENDOR.json` gives the version, the license, the source and the hash of each library, and the state of the copies from OntoGSN. |
+| Vendor | `vendor/` | Third-party libraries as files, so that the Workbench starts without a network. The import map names D3 as `d3` and Oxigraph as `oxigraph`. Only the audio pane loads a library from a CDN. The record `vendor/VENDOR.json` gives the version, the license, the source and the hash of each library, and the state of the copies from OntoGSN. |
 | Images | `images/` | The icon of the page and the three pictures of the README, `interface_*.png`. |
 | Tests | `tests/` | The query test with its record, and the test of the Audit pane. |
 | Tools | `tools/` | Python tools that a person runs. The page does not load them. `tools/builder/` builds the assurance case of the Audit pane, and it reads shared code and data from a clone of the Assurance Case Hub. |
@@ -102,7 +102,7 @@ The Playground has its own versions of two files: `core/app.config.js` and `data
 
 | File | What differs in the Playground |
 |---|---|
-| `core/app.config.js` | `APP.name` is "Playground". `APP.link` is the link back to the OntoGSN website. `PANES` has no entry for the terminal pane. `APP.dev` has no value, so the Playground uses the HTTP cache. |
+| `core/app.config.js` | `APP.name` is "Playground". `APP.link` is the link back to the OntoGSN website. `PANES` has no entry for the terminal, audio, video and image panes. `APP.dev` has no value, so the Playground uses the HTTP cache. |
 | `data/documents/welcome.md` | The text names the Playground and its ontology version. |
 
 All other files are copies, and this includes `index.html` and `core/boot.js`. A change to the name, the link or the tabs of the page goes into `core/app.config.js`, not into `index.html`. A new entry in `PANES` here needs the same entry there, if the Playground gets the pane.

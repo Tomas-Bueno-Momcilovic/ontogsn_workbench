@@ -1,0 +1,26 @@
+# Image Pane
+
+Local-first image capture/viewer pane with optional AI description via OpenRouter. Supports upload, drag/drop, and webcam capture, with a minimal HUD (download + metadata) and a textarea for the generated description.
+
+## Features
+- Upload image file or drag/drop into the stage
+- Webcam start/stop + single-frame capture (“Capture” / “Retake”)
+- HUD overlay: download button (top-right) + metadata (bottom-left)
+- AI “Describe image” button → sends image + prompt to OpenRouter and renders text output
+- Copy-to-clipboard for the AI description
+
+## AI (OpenRouter)
+- Entry point: `ai.js` (`wireImageDescribeAI(...)`)
+- Reads the API key that the Chat tab stored in `sessionStorage` (this browser tab only)
+  - If no key is there, the status line says so
+- Default model: `anthropic/claude-opus-4.6`
+- Default prompt: concise image description + text transcription (for UI/screenshots too)
+
+## Files
+- UI: `image.html`
+- Styles: `image.css`
+- Pane logic + lifecycle: `image.js`
+- OpenRouter wiring: `ai.js`
+
+## Exports
+- Pane lifecycle: `mount`, `resume`, `suspend`, `unmount`
