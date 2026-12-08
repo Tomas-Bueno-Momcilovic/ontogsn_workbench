@@ -22,6 +22,14 @@ function fmtBytes(bytes) {
   return `${v >= 10 ? v.toFixed(1) : v.toFixed(2)} ${units[i]}`;
 }
 
+// A time in milliseconds as text, for example "01:05".
+function fmtTime(ms) {
+  const s = Math.max(0, Math.floor(Number(ms || 0) / 1000));
+  const mm = String(Math.floor(s / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return `${mm}:${ss}`;
+}
+
 const HTML = new URL("./video.html", import.meta.url);
 const CSS = new URL("./video.css", import.meta.url);
 
