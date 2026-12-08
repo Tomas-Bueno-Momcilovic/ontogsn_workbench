@@ -4,7 +4,7 @@ The pane shows one assurance case of an audit as a map. Each element is a dot, a
 
 The pane comes from the Assurance Case Hub, a separate tool that builds an assurance case from audit data. The Workbench shows the case that the Hub built. It does not build a case and it does not run a check.
 
-![alt text](image.png)
+![Screenshot of the Audit pane at full size: three toolbar rows, the legend, the map of dots with the top goal open as a text box, and the side column with the glance and the detail panel.](image.png)
 
 ## Features
 - Two views of the model. "Example" draws the case. "Template" draws the audit pattern that the case is an instance of

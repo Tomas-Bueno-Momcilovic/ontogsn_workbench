@@ -12,7 +12,9 @@ The Workbench uses semantic versions, from 0.3.0 on. Each version has a git tag 
 - `tests/audit_check.mjs`: a test of the data and of the layout of the Audit pane.
 
 ### Changed
-- The README and the showcase page name the repository `fortiss/ontogsn_workbench`.
+- The README names the repository `fortiss/ontogsn_workbench`.
+- The picture of each pane and the pictures of the README show the current shell. The README has a third picture, of the Audit pane. The two older pictures have the names `images/interface_document_model.png` and `images/interface_table_tree.png`.
+- The README files of core and of the panes name the current files, queries, events and parameters. `ARCHITECTURE.md` has a convention for the pictures.
 - Names follow one form. The table root is `#table-root`, the converter elements are `#converter-*`, and the files are `query_service.js`, `bridge_graph_document.css`, `model.car_config.js` and `panes/chat/image.png`. The panes have no default export.
 
 ### Removed
@@ -39,7 +41,6 @@ The example data and the queries fit OntoGSN-Main 1.4.1. These entries cover the
 - `ARCHITECTURE.md` with the approach, the conventions and the rules.
 - `vendor/VENDOR.json` with the version, the license and the checksum of each vendor file, and `NOTICE`.
 - `.editorconfig` with the code format.
-- `showcase/`: a page with seven recordings of the Workbench.
 - `launch_server.ps1`: a script that starts a local web server on Windows.
 
 ### Changed

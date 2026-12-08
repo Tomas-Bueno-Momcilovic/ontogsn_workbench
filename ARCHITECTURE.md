@@ -16,9 +16,8 @@ The Workbench is a static web application. The browser loads ES modules directly
 | Bridges | `bridges/<a>_<b>/` | Logic that links two panes, so that a pane does not import another pane. |
 | Data | `data/` | `ontologies/`, `queries/`, `documents/` with their pictures, and `examples/` with the code file, the converter input and the assurance case of the Audit pane. |
 | Vendor | `vendor/` | Third-party libraries as files, so that the Workbench starts without a network. The import map names D3 as `d3` and Oxigraph as `oxigraph`. The record `vendor/VENDOR.json` gives the version, the license, the source and the hash of each library, and the state of the copies from OntoGSN. |
-| Images | `images/` | The icon of the page and the pictures of the README. |
+| Images | `images/` | The icon of the page and the three pictures of the README, `interface_*.png`. |
 | Tests | `tests/` | The query test with its record, and the test of the Audit pane. |
-| Showcase | `showcase/` | A page with recordings of seven panes. |
 
 A module imports the code of another layer through an alias of the import map: `@core/`, `@rdf/`, `@panes/`, `@bridges/`, `@vendor/`, `@data/`. No module imports through a relative path that leaves its own folder. The import map in `index.html` is the one place that names the folders, so a folder can move with one edit.
 
@@ -52,6 +51,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Full-size pane | A pane that needs the two slots calls `maximize(slot)` in `mount` and in `resume`. In `suspend`, it calls `restore()` if the full size is still its own. A `resume` that follows the full size of the other slot does not take the full size. The user can show the two slots while the pane is open, so the pane also has a layout for the half of the page. | `panes/audit/audit.js` |
 | Size | A view takes the size of its root element. It has no fixed height in pixels. It fits again from a `ResizeObserver` on that element, not from the `resize` event of the window. | `panes/graph/graph.app.js` |
 | Pane files | `name.js`, `name.html`, `name.css`, `README.md` and the picture `image.png`. | `panes/editor/` |
+| Pictures | A picture shows the light theme, the example data and a page that opened with `?reset`. The picture of a pane shows its slot at full size, with the tab strip, in a window of 1000 pixels width. The Audit pane has a window of 1280 pixels width. A picture of the README shows the page in a window of 1440 × 810 pixels. Take the pictures again after a change of the shell or of a pane template. | `panes/graph/image.png`, `images/interface_table_tree.png` |
 | Larger panes | One file per role, with a dot suffix: `.app`, `.model`, `.view`, `.renderer`, `.config`, `.state`, `.actions`. | `panes/graph/` |
 | Names | The name of a code, template, style or picture file is in lower case, and an underscore joins two words. A dot joins the pane name and the role of a file. A pane root has the id `<name>-root`. A new element id of a pane starts with the pane name. The model pane, the terminal and the shell keep their older ids. A pane module has named exports only, because PaneManager calls `mount`, `resume`, `suspend` and `unmount` by name. | `core/rdf/query_service.js`, `panes/model/model.car_config.js`, `#table-root`, `#converter-log` |
 | Template | `new URL("./x.html", import.meta.url)`, then `mountTemplate(root, { templateUrl, cssUrl })`. | `panes/model/model.controller.js` |
@@ -77,7 +77,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 | Rule | Reason |
 |---|---|
 | No build step and no framework. | The Workbench runs from any static server, and the Playground is a file copy. |
-| A pane does not import another pane. Shared logic goes to core or to a bridge. | A pane can be left out, as the Playground does with four panes. |
+| A pane does not import another pane. Shared logic goes to core or to a bridge. | A pane can be left out, as the Playground does with the terminal pane. |
 | Domain knowledge goes into a query file or a data attribute, not into JavaScript. | A change in OntoGSN then needs a query edit only. |
 | A query does not depend on a comment. | The Playground sync removes SPARQL comments. |
 | No file or folder name starts with `_`, `.` or `#`. | Jekyll does not publish such names in the Playground. |
@@ -94,7 +94,7 @@ The record `tests/query_counts.json` also holds the test value for each paramete
 
 ## The Playground copy
 
-The OntoGSN repository holds a filtered copy of the Workbench in `docs/playground/`. The script `development/dev_tools/playground_sync.py` in that repository makes the copy. It replaces the ontology with the ontology of the OntoGSN release, and it leaves out the audio, video, image and terminal panes.
+The OntoGSN repository holds a filtered copy of the Workbench in `docs/playground/`. The script `development/dev_tools/playground_sync.py` in that repository makes the copy. It replaces the ontology with the ontology of the OntoGSN release. It leaves out the terminal pane, the picture of each pane and the pictures of the README.
 
 The Playground has its own versions of two files: `core/app.config.js` and `data/documents/welcome.md`. The script does not replace these two files. It reports a change of the Workbench version, and a person then merges the change by hand.
 

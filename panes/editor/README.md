@@ -2,7 +2,7 @@
 
 Form for the write queries of OntoGSN. The user selects an action, fills the fields, and the pane runs the query as a SPARQL update on the local store.
 
-![alt text](image.png)
+![Screenshot of the Editor pane: the action "Add a goal below an element", three filled fields, the button "Run SPARQL UPDATE" and the closed preview of the query.](image.png)
 
 ## How it works
 - Each option of the action list in `editor.html` names one query file in `data-query`. The files are copies of OntoGSN write queries (`data/queries/WQ-GSN-*.rq`)

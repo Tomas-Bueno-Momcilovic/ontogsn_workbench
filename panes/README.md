@@ -33,3 +33,4 @@ The audio, video and image panes are on the branch `media-panes`. They come back
 | `<name>.html` | The template of the pane. The wiring is in `data-*` attributes. |
 | `<name>.css` | The style sheet of the pane. Colors come from the CSS variables of `core/app.css`. |
 | `README.md` | The description of the pane, with a picture. |
+| `image.png` | The picture of the pane: its slot at full size, with the example data. `ARCHITECTURE.md` gives the sizes. |

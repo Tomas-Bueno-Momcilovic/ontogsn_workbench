@@ -2,7 +2,7 @@
 
 Interactive SVG renderer for OntoGSN/GSN graphs (DAG) using D3. Visualizes `supportedBy`, `inContextOf`, and `challenges` relations with pan/zoom, overlays, and rule-driven highlights.
 
-![alt text](image.png)
+![Screenshot of the Graph pane: the rows "Show" and "Rules" with check boxes, the GSN graph of the car case with the goal G1.2 in doubt and defeated by the challenge D1.2, the legend and the module buttons.](image.png)
 
 ## Features
 - Renders nodes + edges from SPARQL `S/P/O` bindings
