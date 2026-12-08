@@ -1,0 +1,9 @@
+PREFIX gsn:       <https://w3id.org/OntoGSN/ontology#>
+PREFIX wb:        <https://w3id.org/OntoGSN/workbench#>
+PREFIX harmbench: <https://fortiss-demo.org/ontologies/actfast/harmbench#>
+
+SELECT ?case ?solution WHERE {
+  ?solution a gsn:Solution ;
+            wb:hasTestCase ?caseIRI .
+  GRAPH <https://w3id.org/OntoGSN/workbench#orchestrator> { ?caseIRI harmbench:identifier ?case . }
+}

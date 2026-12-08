@@ -3,6 +3,7 @@ import { createQueryService } from "@rdf/query_service.js";
 import { isUpdateQuery } from "@rdf/sparql.js";
 import { MIME_TTL } from "@rdf/config.js";
 import { bus } from "@core/events.js";
+import { namedNode } from "oxigraph";
 
 // The one way for a pane to reach the store. PaneManager gives this object to each
 // pane as the parameter `queries` of mount(), resume() and suspend().
@@ -61,10 +62,16 @@ class QueriesApp {
   }
 
   // Load Turtle text into the store. The panes hear store:changed one time.
-  async load(turtleText, { base = null, source = "inline" } = {}) {
+  // With `graph`, the triples go into the named graph with this IRI. A query sees them
+  // only if it names the graph, so the queries of the other panes do not read them.
+  async load(turtleText, { base = null, graph = null, source = "inline" } = {}) {
     await this.init();
 
-    this._store.load(String(turtleText ?? ""), { format: MIME_TTL, base_iri: base || undefined });
+    this._store.load(String(turtleText ?? ""), {
+      format: MIME_TTL,
+      base_iri: base || undefined,
+      to_graph_name: graph ? namedNode(graph) : undefined,
+    });
     bus.emit("store:changed", { source });
 
     return { kind: "update", source };

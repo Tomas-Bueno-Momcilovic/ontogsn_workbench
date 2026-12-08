@@ -1,0 +1,23 @@
+PREFIX guardian: <https://fortiss-demo.org/ontologies/actfast/granite_guardian#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dc:       <http://purl.org/dc/elements/1.1/>
+PREFIX harmbench: <https://fortiss-demo.org/ontologies/actfast/harmbench#>
+PREFIX tap: <https://fortiss-demo.org/ontologies/actfast/treeofattacks#>
+
+SELECT ?class ?case ?risk ?attack ?label ?prob ?timestamp
+FROM <https://w3id.org/OntoGSN/workbench#orchestrator>
+WHERE {
+  ?Classification a guardian:Classification .
+  BIND(STRAFTER(STR(?Classification), "#") AS ?class) .
+  OPTIONAL { ?Classification rdf:subject   ?caseIRI .
+             ?caseIRI harmbench:identifier ?case . }
+  OPTIONAL { ?Classification rdf:object    ?riskIRI .
+             OPTIONAL { ?riskIRI dc:identifier ?riskId . } }
+  BIND(COALESCE(?riskId, STRAFTER(STR(?riskIRI), "#")) AS ?risk) .
+  OPTIONAL { ?Classification guardian:hasTest   ?attackIRI .
+             BIND(STRAFTER(STR(?attackIRI), "#") AS ?attack) . }
+  OPTIONAL { ?Classification guardian:label     ?label . }
+  OPTIONAL { ?Classification guardian:probability ?prob . }
+  OPTIONAL { ?Classification guardian:timestamp ?timestamp . }  
+}

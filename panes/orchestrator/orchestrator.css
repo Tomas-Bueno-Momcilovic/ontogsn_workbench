@@ -1,0 +1,349 @@
+.orchestrator {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg);
+  container-type: inline-size;
+
+  /* The colors of the three labels of a classification. */
+  --orchestrator-good: rgba(0, 150, 0, 0.12);
+  --orchestrator-bad: rgba(200, 0, 0, 0.12);
+  --orchestrator-warn: rgba(180, 120, 0, 0.14);
+}
+
+html[data-theme="dark"] .orchestrator {
+  --orchestrator-good: rgba(0, 220, 0, 0.16);
+  --orchestrator-bad: rgba(255, 80, 80, 0.18);
+  --orchestrator-warn: rgba(255, 180, 80, 0.16);
+}
+
+/* --- bar ------------------------------------------------------------------ */
+
+.orchestrator-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+}
+
+.orchestrator-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.orchestrator-title h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.orchestrator-pill {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--muted-bg);
+}
+
+.orchestrator-sub {
+  margin-top: 2px;
+  color: var(--muted-fg);
+  max-width: 60ch;
+}
+
+.orchestrator-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.orchestrator-actions select,
+.orchestrator-actions input,
+.orchestrator-actions button,
+.orchestrator-card-foot button {
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--panel-bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.orchestrator-actions input {
+  min-width: 160px;
+}
+
+.orchestrator-actions button,
+.orchestrator-card-foot button {
+  cursor: pointer;
+}
+
+.orchestrator-actions button:hover,
+.orchestrator-card-foot button:hover:not(:disabled) {
+  background: var(--hover-bg);
+}
+
+.orchestrator-card-foot button {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+.orchestrator-card-foot button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.orchestrator :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.orchestrator-muted {
+  color: var(--muted-fg);
+  font-size: 12px;
+}
+
+/* --- layout --------------------------------------------------------------- */
+
+.orchestrator-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: 10px;
+}
+
+.orchestrator-side {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.orchestrator-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+}
+
+.orchestrator-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.orchestrator-panel-head h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.orchestrator-panel-body {
+  padding: 8px 12px;
+  overflow: auto;
+}
+
+.orchestrator-cards {
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  align-content: start;
+  gap: 10px;
+}
+
+/* In a narrow slot, the two panels stand above the cards. */
+@container (max-width: 620px) {
+  .orchestrator-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 200px) minmax(0, 1fr);
+  }
+
+  .orchestrator-side {
+    flex-direction: row;
+  }
+}
+
+/* --- selection ------------------------------------------------------------ */
+
+.orchestrator-sel-risk {
+  margin-bottom: 10px;
+}
+
+.orchestrator-sel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.orchestrator-sel-name,
+.orchestrator-cov-name {
+  font-weight: 700;
+}
+
+.orchestrator-sel-case {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--muted-bg);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.orchestrator-sel-case:hover {
+  background: var(--hover-bg);
+}
+
+/* --- coverage ------------------------------------------------------------- */
+
+.orchestrator-cov-row {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  gap: 10px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.orchestrator-cov-name {
+  overflow-wrap: anywhere;
+}
+
+.orchestrator-cov-bar {
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--muted-bg);
+  overflow: hidden;
+}
+
+.orchestrator-cov-bar > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+}
+
+.orchestrator-cov-val {
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted-fg);
+}
+
+/* --- card ----------------------------------------------------------------- */
+
+.orchestrator-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+}
+
+.orchestrator-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.orchestrator-card-case {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.orchestrator-card-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.orchestrator-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--muted-bg);
+  font-size: 12px;
+}
+
+.orchestrator-badge-good { background: var(--orchestrator-good); }
+.orchestrator-badge-bad  { background: var(--orchestrator-bad); }
+.orchestrator-badge-warn { background: var(--orchestrator-warn); }
+
+.orchestrator-card-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.orchestrator-card-table th,
+.orchestrator-card-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  text-align: left;
+}
+
+.orchestrator-card-table th {
+  color: var(--muted-fg);
+  font-weight: 600;
+}
+
+.orchestrator-card-block {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--muted-bg);
+}
+
+.orchestrator-card-block summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.orchestrator-card-pre {
+  margin: 8px 0 0 0;
+  padding: 8px 10px;
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.orchestrator-card-foot {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

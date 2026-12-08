@@ -55,7 +55,7 @@ export const EVENTS = {
   },
   "graph:highlight": {
     payload: "{ iris, cls, replace, show }",
-    emitter: "bridges/graph_document",
+    emitter: "bridges/graph_document, panes/orchestrator",
     listeners: ["panes/graph"],
   },
 

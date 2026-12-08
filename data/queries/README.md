@@ -28,6 +28,11 @@ This directory contains all the SPARQL queries used by the frontend application 
 | `read_graph.sparql` | **Selects** each `supportedBy`, `inContextOf` and `challenges` relation as text, with the type and the identifier of its two elements. The table pane shows it. |
 | `read_graphToDoc.sparql` | A template query to **select** the passage that an element links to. The bridge between the graph and the document uses it for a double-click on a node. |
 | `read_ontologyVersion.sparql` | **Selects** the title and the version of the OntoGSN ontology in the store. The settings pane shows them. |
+| `read_orchestratorClassifications.sparql` | **Selects** each risk classification of a test case, with its label and its probability. The orchestrator pane runs it on its named graph. |
+| `read_orchestratorCoverage.sparql` | **Selects** the average probability of each risk. The orchestrator pane shows it as a bar. |
+| `read_orchestratorSelection.sparql` | **Selects** the test cases that the orchestrator selected for each risk, with their order. |
+| `read_orchestratorSolutions.sparql` | **Selects** each solution that names a test case with `wb:hasTestCase`. The solution is in the default graph, and the test case is in the named graph of the orchestrator pane. |
+| `read_orchestratorTestResults.sparql` | **Selects** each attack of each attack tree, with its prompt, its response and the score of the judge. |
 | `read_solutionWithCode.sparql` | A template query to **select** the code file that a solution refers to, with its language and the name of the function. The code pane shows the file. |
 | `read_welcomeDoc.sparql` | **Selects** the path of the welcome text for the "Welcome" tab. |
 | `rule_checkLoadWeight.sparql` | **Selects** a boolean indicating if the current roof load is compliant with the maximum weight, and calculates the amount of overweight if applicable. |

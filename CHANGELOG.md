@@ -12,6 +12,8 @@ The Workbench uses semantic versions, from 0.3.0 on. Each version has a git tag 
 - `tests/audit_check.mjs`: a test of the data and of the layout of the Audit pane.
 - `tools/builder/`: the builder of the assurance case, from the Assurance Case Hub, with its test. It writes the case of the Audit pane, and it reads shared code and data from a clone of the Hub.
 - `data/examples/rsc/`: the instantiation, the connections, the built case and the query registry of the public example.
+- Orchestrator pane: the test cases, the attacks and the risk classifications of an adversarial test run, from the branch `orchestratorPane` of January. The pane loads its ontologies from `panes/orchestrator/ontos/`, which the repository does not hold.
+- Query facade: `load()` takes a `graph`, and puts the triples into this named graph.
 
 ### Changed
 - The README names the repository `fortiss/ontogsn_workbench`.

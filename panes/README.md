@@ -20,6 +20,7 @@ A pane is one view of the Workbench. Each pane has its own folder, and the `READ
 | Layer | right | `layers/` | Draws the argument in lanes, one lane for each layer of the defence-in-depth model. |
 | Model | right | `model/` | Draws the car of the example data in 3D. The switches for the roof load write to the store. |
 | Audit | right | `audit/` | Draws the assurance case of an audit as a map of dots, with a glance and a detail panel. The pane takes the full size of its slot. It reads a data file, not the store. |
+| Orchestrator | right | `orchestrator/` | Shows the test cases, the attacks and the risk classifications of an adversarial test run. It loads its own ontologies into a named graph. The repository does not hold these ontologies. |
 
 The tabs "Welcome" and "Document" open the same pane. The Playground of the OntoGSN website has no terminal pane.
 

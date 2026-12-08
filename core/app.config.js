@@ -101,4 +101,8 @@ export const PANES = [
     id: "audit", slot: "right", label: "Audit",
     pane: "audit-root", module: "@panes/audit/audit.js",
   },
+  {
+    id: "orchestrator", slot: "right", label: "Orchestrator",
+    pane: "orchestrator-root", module: "@panes/orchestrator/orchestrator.js",
+  },
 ];

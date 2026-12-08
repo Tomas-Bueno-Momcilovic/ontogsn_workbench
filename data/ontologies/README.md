@@ -25,7 +25,7 @@ The store loads eight of the files, as `PATHS` in `core/rdf/config.js` lists the
 | `gsn:` | `https://w3id.org/OntoGSN/ontology#` | OntoGSN-Main. The store loads `ontogsn.ttl`. |
 | `gsnaug:` | `https://w3id.org/OntoGSN/augmentation#` | OntoGSN Augmentation. The data uses `ArtefactPart`, `partOf`, `tag` and `linksTo`. The store does not load the Augmentation ontology. |
 | `schema:` | `http://schema.org/` | Identifiers, paths (`contentUrl` for a document, `url` for a code file), the car model. |
-| `wb:` | `https://w3id.org/OntoGSN/workbench#` | Terms of the Workbench that no ontology has: `wb:done` for the checklist. The example case also uses `wb:WebApp` and `wb:addressedBy`. |
+| `wb:` | `https://w3id.org/OntoGSN/workbench#` | Terms of the Workbench that no ontology has: `wb:done` for the checklist. The example case also uses `wb:WebApp` and `wb:addressedBy`. The orchestrator pane uses `wb:hasTestCase`, and `wb:orchestrator` is the name of its graph. |
 | `case:`, `ex:`, `py:` | `https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#`, `https://example.org/car-demo#`, `https://example.org/python-code#` | The individuals of the example data. `ex:` also holds the terms of the car model. |
 | `did:` | `http://www.fortiss-demo.org/ontologies/defence-in-depth/` | The layers of `defence_in_depth.ttl`. |
 | `asce:`, `asce_m:` | `https://fortiss.github.io/OntoGSN/ontology/asce#`, `https://fortiss.github.io/OntoGSN/ontology/asce_mappings#` | The terms of `asce.ttl` and of `asce_ontogsn_mapping.ttl`. |

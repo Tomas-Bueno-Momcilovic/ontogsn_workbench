@@ -204,6 +204,21 @@
   "read_ontologyVersion.sparql": {
     "rows": 1
   },
+  "read_orchestratorClassifications.sparql": {
+    "rows": 0
+  },
+  "read_orchestratorCoverage.sparql": {
+    "rows": 0
+  },
+  "read_orchestratorSelection.sparql": {
+    "rows": 0
+  },
+  "read_orchestratorSolutions.sparql": {
+    "rows": 0
+  },
+  "read_orchestratorTestResults.sparql": {
+    "rows": 0
+  },
   "read_solutionWithCode.sparql": {
     "params": {
       "SOLUTION_IRI": "<https://w3id.org/OntoGSN/cases/ACT-FAST-robust-llm#Sn11>"

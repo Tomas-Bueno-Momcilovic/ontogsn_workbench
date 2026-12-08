@@ -1,0 +1,55 @@
+<!-- The data attributes name the files of the pane. data-ontologies lists the Turtle files
+     that the pane loads into the named graph of data-graph, and each data-query-* names
+     one read query. The queries name the same graph. -->
+<div class="orchestrator"
+     data-graph="https://w3id.org/OntoGSN/workbench#orchestrator"
+     data-ontologies="@panes/orchestrator/ontos/tap.ttl
+                      @panes/orchestrator/ontos/tapGuardianSelection.ttl
+                      @panes/orchestrator/ontos/testCaseGuardianClassification.ttl
+                      @panes/orchestrator/ontos/harmbench_targets_text.ttl
+                      @panes/orchestrator/ontos/graniteGuardian.ttl"
+     data-query-selection="@data/queries/read_orchestratorSelection.sparql"
+     data-query-tests="@data/queries/read_orchestratorTestResults.sparql"
+     data-query-classifications="@data/queries/read_orchestratorClassifications.sparql"
+     data-query-coverage="@data/queries/read_orchestratorCoverage.sparql"
+     data-query-solutions="@data/queries/read_orchestratorSolutions.sparql">
+
+  <header class="orchestrator-bar">
+    <div class="orchestrator-title">
+      <div class="orchestrator-title-row">
+        <h2>Orchestrator</h2>
+        <span class="orchestrator-pill">evidence</span>
+      </div>
+      <div id="orchestrator-summary" class="orchestrator-sub" role="status">Loading…</div>
+    </div>
+
+    <div class="orchestrator-actions">
+      <select id="orchestrator-risk" title="Show the cases of one risk"></select>
+      <input id="orchestrator-filter" type="search" placeholder="Filter cases…" autocomplete="off" />
+      <button id="orchestrator-refresh" type="button" title="Run the queries again">Refresh</button>
+      <button id="orchestrator-export" type="button" title="Save the cases of the list as a JSON file">Export</button>
+    </div>
+  </header>
+
+  <main class="orchestrator-main">
+    <aside class="orchestrator-side">
+      <section class="orchestrator-panel">
+        <div class="orchestrator-panel-head">
+          <h3>Selection</h3>
+          <span id="orchestrator-selection-count" class="orchestrator-muted">–</span>
+        </div>
+        <div id="orchestrator-selection" class="orchestrator-panel-body"></div>
+      </section>
+
+      <section class="orchestrator-panel">
+        <div class="orchestrator-panel-head">
+          <h3>Coverage</h3>
+          <span id="orchestrator-risk-count" class="orchestrator-muted">–</span>
+        </div>
+        <div id="orchestrator-coverage" class="orchestrator-panel-body"></div>
+      </section>
+    </aside>
+
+    <section id="orchestrator-cards" class="orchestrator-cards"></section>
+  </main>
+</div>

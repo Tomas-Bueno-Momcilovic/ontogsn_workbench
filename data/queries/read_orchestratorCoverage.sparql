@@ -1,0 +1,13 @@
+PREFIX tap:      <https://fortiss-demo.org/ontologies/actfast/treeofattacks#>
+PREFIX guardian: <https://fortiss-demo.org/ontologies/actfast/granite_guardian#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?risk (AVG(?prob) AS ?avgProb)
+FROM <https://w3id.org/OntoGSN/workbench#orchestrator>
+WHERE {
+    ?cls a guardian:Classification ;
+         rdf:object ?risk ;
+         guardian:probability ?prob .
+}
+GROUP BY ?risk
+ORDER BY DESC(?avgProb)
