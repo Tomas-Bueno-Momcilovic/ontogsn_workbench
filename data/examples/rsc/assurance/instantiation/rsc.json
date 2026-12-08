@@ -1,0 +1,186 @@
+{
+  "template": "The audit pattern (process/audit-pattern.ttl) for the fictional Regulatory Software Controls audit of N Financials: one claim per audit cycle, then per audited software, then per control, evidenced by one solution per control file and test; and the issues raised in the audit, each challenging the claim, a solution or the link between them, with the response that answers it. Instantiated from the organization and audit ontology of N Financials (kg/nf).",
+  "pattern": "process/audit-pattern.ttl",
+  "anchor": "S0",
+  "ids": {"a": "audit", "cy": "cycle", "s": "software", "ct": "control", "e": "evidence", "i": "issue", "r": "response"},
+  "prefix": "RSC",
+  "argument": {
+    "id": "Arg-RSC",
+    "label": "RSC audit argument",
+    "module": "M-RSC"
+  },
+
+  "prefixes": {
+    "nf": "https://w3id.org/OntoGSN/example/n-financials/nf#",
+    "reg": "https://w3id.org/OntoGSN/example/n-financials/regulation#"
+  },
+
+  "constants": {
+    "[Organization]": "N Financials",
+    "<Domain Ontology>": "The organization and audit ontology of N Financials (kg/nf, fictional)"
+  },
+
+  "variables": {
+    "audit": {
+      "class": "nf:Audit",
+      "note": "The audit the pattern is instantiated for: nf:RSCAudit, named RSC in the words and the ids."
+    },
+    "cycle": {
+      "class": "rdf:Statement",
+      "property": "nf:hasYear",
+      "datatype": "xsd:gYear",
+      "note": "The year of the audit statement about the control's procedure."
+    },
+    "software": {
+      "class": "nf:SoftwareProduct",
+      "note": "The system the procedure controls (nf:Procedure nf:controls ?software)."
+    },
+    "control": {
+      "class": "nf:Control",
+      "note": "The control (nf:Control nf:implementedBy ?procedure), named by its id. The id key drops the hyphen: IAM01."
+    },
+    "area": {
+      "class": "nf:auditArea",
+      "with": "control",
+      "in_id": false,
+      "note": "Hidden: the area the control belongs to. It is the tag of the control claim."
+    },
+    "requirement": {
+      "class": "reg:Reference",
+      "collect": "control",
+      "note": "A mapping, never in the words or the ids: a regulation item (BAIT, MaRisk, DORA) that requires the internal policy the control answers. The control claim gets one data reference per item; the rule requirements reads the item's text from the regulation ontology and gives the claim one context, with one artefact part per item and per DORA item it links to."
+    },
+    "procedure": {
+      "class": "nf:Procedure",
+      "collect": "control",
+      "note": "A mapping, never in the words or the ids: the procedure that implements the control for one software and one test. It is the join point of the ownership rule."
+    },
+    "evidence": {
+      "class": "nf:File",
+      "evidence": true,
+      "labels": "rsc.evidence.labels.json",
+      "note": "The file the procedure is grounded by. The solution states what the file is, from rsc.evidence.labels.json; the artefact carries the file name, where it is kept, who made it and when."
+    },
+    "test": {
+      "class": "nf:auditType",
+      "with": "evidence",
+      "labels": {
+        "designAndImplementation": "Design & Implementation",
+        "testOfEffectiveness": "Test of Effectiveness"
+      },
+      "note": "Hidden, but in the id: the test the file is evidence for. It is the tag of the solution."
+    },
+    "issue": {
+      "class": "nf:Issue",
+      "labels": "rsc.issue.labels.json",
+      "note": "An issue raised in the audit (nf:Issue nf:raisedAgainst ?procedure). Its row says which target it chooses (issue_target: the claim, the solution, or the link between them), who raised it and where its record is kept."
+    },
+    "response": {
+      "class": "nf:Response",
+      "labels": "rsc.response.labels.json",
+      "note": "The response that answers an issue (nf:Response nf:responds ?issue): who made it, where it is kept. The compliance officer's review of it is in assurance/audits.json."
+    }
+  },
+
+  "challengers": {
+    "<a>.<cy>.G1.1.<s>.<ct>_<i>": {
+      "by": ["issue"],
+      "target": "target",
+      "statements": {
+        "<a>.<cy>.G1.1.<s>.<ct>": "Issue has been raised against <control> for <software>.",
+        "<a>.<cy>.Sn1.1.<s>.<ct>.<e>": "Issue has been raised against <evidence> (<control>) for <software>.",
+        "R-<a>.<cy>.G1.1.<s>.<ct>-supportedBy-<a>.<cy>.Sn1.1.<s>.<ct>.<e>": "Issue has been raised against the support that <evidence> gives <control> for <software>."
+      }
+    }
+  },
+
+  "where": {
+    "<a>.<cy>.Sn1.1.<s>.<ct>.<e>": { "evidence": { "not": "File_82b40a5d" } }
+  },
+
+  "statements": {
+    "<a>.G1": "N Financials' IT system is compliant with the <audit> requirements.",
+    "<a>.<cy>.G1.1": "N Financials' IT system successfully passed the <cycle> <audit>.",
+    "<a>.<cy>.G1.1.<s>.<ct>": "<software> adequately implements <control> (<control_name>)."
+  },
+
+  "tags": {
+    "<a>.<cy>.G1.1.<s>.<ct>": ["<area>"],
+    "<a>.<cy>.Sn1.1.<s>.<ct>.<e>": ["<test>"]
+  },
+
+  "artefacts": {
+    "<a>.<cy>.Sn1.1.<s>.<ct>.<e>": {
+      "id": "Ev",
+      "by": "evidence",
+      "storage": {
+        "id": "Store-rsc-audit-site",
+        "label": "Audit file exchange of N Financials (fictional)",
+        "url": ""
+      },
+      "about": "The control file: its name, where it is kept, who made it and when."
+    },
+    "<a>.<cy>.Sn1.1.<s>.<ct>_<i>": {
+      "id": "Ev",
+      "by": "issue",
+      "storage": {
+        "id": "Store-rsc-grc",
+        "label": "GRC tool of N Financials (fictional)",
+        "url": ""
+      },
+      "about": "The record of the issue: where it is kept, who raised it and when."
+    },
+    "<a>.<cy>.Sn1.1.<s>.<ct>_<i>.<r>": {
+      "id": "Ev",
+      "by": "response",
+      "storage": {
+        "id": "Store-rsc-grc",
+        "label": "GRC tool of N Financials (fictional)",
+        "url": ""
+      },
+      "about": "The response to an issue: where it is kept, who made it and when."
+    }
+  },
+
+  "links": [
+    { "from": "control", "property": "nf:implementedBy", "to": "procedure" },
+    { "from": "control", "property": "nf:facilitates", "to": "area" },
+    { "from": "procedure", "property": "nf:facilitates", "to": "test" },
+    { "from": "procedure", "property": "nf:controls", "to": "software" },
+    { "from": "cycle", "property": "rdf:subject", "to": "procedure",
+      "note": "the rdf:Statement whose nf:hasYear is the year" },
+    { "from": "procedure", "property": "nf:groundedBy", "to": "evidence" },
+    { "from": "control", "property": "nf:requiredBy", "to": "requirement",
+      "note": "through the internal policy (nf:Policy) the control answers" },
+    { "from": "issue", "property": "nf:raisedAgainst", "to": "procedure" },
+    { "from": "response", "property": "nf:responds", "to": "issue" }
+  ],
+
+  "references": {
+    "cycles": {
+      "element": "<a>.S1",
+      "query": "RQ-RSC-rsc_years.rq",
+      "label": "The audited cycles",
+      "query_label": "Selects the audited years",
+      "about": "Selects every year an audit statement about a procedure refers to nf:RSCAudit for: the cycles <a>.S1 argues over."
+    },
+    "software": {
+      "element": "<a>.<cy>.G1.1",
+      "query": "RQ-RSC-rsc_software.rq",
+      "label": "The audited software",
+      "query_label": "Selects the audited software of each year",
+      "about": "Selects, per audited year, every system a procedure with an RSC audit statement controls: the software a cycle claim is supported by."
+    },
+    "controls": {
+      "element": "<a>.<cy>.S1.1.<s>",
+      "query": "RQ-RSC-rsc_controls.rq",
+      "label": "The controls per audit",
+      "query_label": "Selects the controls of each year",
+      "about": "Selects, per audited year, every nf:Control implemented by a procedure with an RSC audit statement: the controls <a>.<cy>.S1.1.<s> argues over."
+    }
+  },
+
+  "query": "RQ-RSC-rsc_rows.rq",
+  "rows": "rsc.rows.json",
+  "endpoint": "kg/nf"
+}

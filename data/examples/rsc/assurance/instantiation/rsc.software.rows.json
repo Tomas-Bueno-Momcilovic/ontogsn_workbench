@@ -1,0 +1,79 @@
+{
+ "results": {
+  "bindings": [
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "software": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Gatekeep"
+    },
+    "software_label": {
+     "type": "literal",
+     "value": "Gatekeep",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "4",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   },
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "software": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+    },
+    "software_label": {
+     "type": "literal",
+     "value": "Ledgerline",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "12",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   },
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "software": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark"
+    },
+    "software_label": {
+     "type": "literal",
+     "value": "Quillmark",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "4",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   }
+  ]
+ },
+ "head": {
+  "vars": [
+   "year",
+   "software",
+   "software_label",
+   "procedures"
+  ]
+ },
+ "ran": "2026-12-04T18:48:25",
+ "endpoint": "kg/nf"
+}

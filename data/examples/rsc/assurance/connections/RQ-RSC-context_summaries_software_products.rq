@@ -1,0 +1,13 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?software (SAMPLE(?lbl) AS ?label) (SAMPLE(?own) AS ?owner)
+WHERE {
+  ?software a nf:SoftwareProduct .
+  OPTIONAL { ?software rdfs:label ?l . FILTER ( LANG(?l) = "en" ) }
+  BIND ( COALESCE(STR(?l), REPLACE(STR(?software), "^.*[#/]", "")) AS ?lbl )
+  OPTIONAL { ?software nf:hasOwner ?o . ?o rdfs:label ?own . }
+}
+GROUP BY ?software
+ORDER BY ?label

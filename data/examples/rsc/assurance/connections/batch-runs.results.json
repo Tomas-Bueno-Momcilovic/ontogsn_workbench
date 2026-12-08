@@ -1,0 +1,450 @@
+{
+ "ran": "2026-12-05T00:16:14",
+ "endpoint": "kg/operations",
+ "mechanisms": {
+  "loads": {
+   "results": {
+    "bindings": [
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_01"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-01-31T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-01: succeeded"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_02"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-02-28T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-02: succeeded"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_03"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-03-31T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "failed"
+      },
+      "ticket": {
+       "type": "literal",
+       "value": "INC-3112"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-03: failed, incident INC-3112"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_04"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-04-30T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-04: succeeded"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_05"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-05-31T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-05: succeeded"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_06"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-06-30T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-06: succeeded"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_07"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-07-31T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-07: succeeded"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_08"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-08-31T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "failed"
+      },
+      "ticket": {
+       "type": "literal",
+       "value": "INC-3398"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-08: failed, incident INC-3398"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_09"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-09-30T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-09: succeeded"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_10"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-10-31T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-10: succeeded"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_11"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-11-30T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-11: succeeded"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_12"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-12-31T23:30:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "status": {
+       "type": "literal",
+       "value": "succeeded"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Month-end close 2025-12: succeeded"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "run",
+     "date",
+     "status",
+     "ticket",
+     "label"
+    ]
+   }
+  },
+  "incident-closed": {
+   "results": {
+    "bindings": [
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_01"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-01"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_02"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-02"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_03"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-03"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_04"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-04"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_05"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-05"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_06"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-06"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_07"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-07"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_08"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-08"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_09"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-09"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_10"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-10"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_11"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-11"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "run": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_12"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Month-end close 2025-12"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "run",
+     "name",
+     "outcome"
+    ]
+   }
+  }
+ }
+}

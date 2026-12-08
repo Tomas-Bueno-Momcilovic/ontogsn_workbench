@@ -1,0 +1,22 @@
+PREFIX ops: <https://w3id.org/OntoGSN/example/n-financials/operations#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?run ?date ?status ?ticket ?label
+WHERE {
+  ?system a ops:System ;
+          rdfs:label ?systemLabel .
+  FILTER ( STR(?systemLabel) = "Ledgerline" )
+  ?job ops:jobOf ?system ;
+       rdfs:label ?jobLabel .
+  FILTER ( STR(?jobLabel) = "month-end close" )
+  ?run a ops:BatchRun ;
+       ops:runOf ?job ;
+       rdfs:label ?name ;
+       ops:runDate ?date ;
+       ops:status ?status .
+  FILTER ( YEAR(?date) = 2025 )
+  OPTIONAL { ?run ops:incident ?i . ?i rdfs:label ?ticket . }
+  BIND ( CONCAT(STR(?name), ": ", STR(?status),
+                COALESCE(CONCAT(", incident ", STR(?ticket)), "")) AS ?label )
+}
+ORDER BY ?date

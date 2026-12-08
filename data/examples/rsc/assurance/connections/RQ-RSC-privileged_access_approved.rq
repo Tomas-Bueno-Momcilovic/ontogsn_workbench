@@ -1,0 +1,14 @@
+PREFIX idm: <https://w3id.org/OntoGSN/example/n-financials/identity#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?account ?name ?outcome
+WHERE {
+  ?system a idm:System ;
+          rdfs:label ?systemLabel .
+  FILTER ( STR(?systemLabel) = "Gatekeep" )
+  ?account a idm:PrivilegedAccount ;
+           idm:onSystem ?system ;
+           rdfs:label ?name .
+  BIND ( EXISTS { ?account idm:listedIn ?list . ?list a idm:ApprovedList . } AS ?outcome )
+}
+ORDER BY ?outcome ?name

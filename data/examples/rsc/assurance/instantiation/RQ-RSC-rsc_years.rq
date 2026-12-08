@@ -1,0 +1,17 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+
+SELECT ?year ?audit ?audit_label (COUNT(DISTINCT ?procedure) AS ?procedures)
+WHERE {
+  ?statement a rdf:Statement ;
+             rdf:subject ?procedure ;
+             nf:hasYear ?year ;
+             nf:refersTo ?audit .
+  ?procedure a nf:Procedure .
+  ?audit a nf:Audit .
+  FILTER ( ?audit = nf:RSCAudit )
+  OPTIONAL { ?audit rdfs:label ?audit_label . }
+}
+GROUP BY ?year ?audit ?audit_label
+ORDER BY ?year

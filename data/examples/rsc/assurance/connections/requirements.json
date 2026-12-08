@@ -1,0 +1,19 @@
+{
+  "kind": "rule",
+  "about": "The requirements behind a control claim. The instantiation gives each control claim one data reference per regulation item that requires the internal policy the control answers (organization and audit ontology). This rule fetches the items of BAIT and MaRisk, with their text and the DORA items they link to, from the regulation ontology. It gives each such claim one context, C-REQ-<claim id>, that refers to one artefact part per item: the BAIT and MaRisk items, then the DORA items they link to. Each part carries the item's text as its snippet (the English text, then the German one where the ontology has both). Each part is part of its regulation (REQ-BAIT, REQ-MaRisk, REQ-DORA), and the regulation's hub:position orders the parts. The two ontologies never meet in a query: the assurance case joins them through the data references.",
+  "endpoint": "kg/regulation",
+  "prefixes": {
+    "reg": "https://w3id.org/OntoGSN/example/n-financials/regulation#"
+  },
+  "links": [
+    {
+      "from": "control",
+      "property": "reg:hasRefNum",
+      "to": "requirement",
+      "note": "the data reference of the control claim names the regulation item"
+    }
+  ],
+  "fetch": "RQ-RSC-requirements_fetch.rq",
+  "rule": "RL-RSC-requirements.rq",
+  "facts": "requirements.facts.ttl"
+}

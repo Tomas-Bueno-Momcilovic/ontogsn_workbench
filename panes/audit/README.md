@@ -36,7 +36,7 @@ The pane reads one file: `data/examples/rsc_assurance_case.json`. The file has f
 | `nodes` | One entry for each element, with its kind, its statement, its status and its relations. |
 | `pattern` | The audit pattern, with its own `meta`, `root` and `nodes`. |
 
-The builder of the Assurance Case Hub writes this file. The pane does not read the RDF store, so a change of the store does not change the map.
+The builder writes this file (`tools/builder/README.md`). The pane does not read the RDF store, so a change of the store does not change the map.
 
 ## Files
 

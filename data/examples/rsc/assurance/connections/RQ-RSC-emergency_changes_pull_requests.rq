@@ -1,0 +1,24 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?PullRequest ?label ?text
+WHERE {
+  ?PullRequest a ado:ADOPullRequest ;
+               ado:hasTag "emergency" ;
+               rdfs:label ?label ;
+               ado:targetBranch ado:Branch_ledgerline_main ;
+               ado:sourceBranch ?sourceIRI ;
+               ado:hasStatus ?status ;
+               ado:closedOn ?closedOn ;
+               ado:title ?title ;
+               ado:createdBy ?creatorIRI .
+  FILTER ( STR(?status) = "completed" && YEAR(?closedOn) = 2025 )
+  ?sourceIRI rdfs:label ?source .
+  ?creatorIRI rdfs:label ?creator .
+  BIND ( CONCAT(STR(?title),
+                "\nsourceBranch: ", STR(?source),
+                "\ncreatedBy: ", STR(?creator),
+                "\nclosedOn: ", STR(?closedOn))
+         AS ?text )
+}
+ORDER BY ?closedOn

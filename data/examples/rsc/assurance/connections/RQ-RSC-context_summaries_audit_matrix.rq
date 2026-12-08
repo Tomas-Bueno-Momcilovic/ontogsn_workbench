@@ -1,0 +1,25 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?cycle ?software (SAMPLE(?sw_lbl) AS ?software_label)
+       ?ctrl (SAMPLE(?cid) AS ?control)
+       (COUNT(DISTINCT ?procedure) AS ?procedures)
+       (COUNT(DISTINCT ?grounded) AS ?grounded)
+       (CONCAT(STR(COUNT(DISTINCT ?grounded)), "/", STR(COUNT(DISTINCT ?procedure))) AS ?completeness)
+WHERE {
+  ?ctrl a nf:Control ;
+        nf:implementedBy ?procedure .
+  ?procedure a nf:Procedure ;
+             nf:controls ?software .
+  ?statement a rdf:Statement ;
+             rdf:subject ?procedure ;
+             nf:refersTo nf:RSCAudit ;
+             nf:hasYear ?cycle .
+  OPTIONAL { ?software rdfs:label ?l . FILTER ( LANG(?l) = "en" ) }
+  BIND ( COALESCE(STR(?l), REPLACE(STR(?software), "^.*[#/]", "")) AS ?sw_lbl )
+  BIND ( REPLACE(STR(?ctrl), "^.*[#/]", "") AS ?cid )
+  OPTIONAL { ?procedure nf:groundedBy ?file . ?file a nf:File . BIND ( ?procedure AS ?grounded ) }
+}
+GROUP BY ?cycle ?software ?ctrl
+ORDER BY ?cycle ?software_label ?control

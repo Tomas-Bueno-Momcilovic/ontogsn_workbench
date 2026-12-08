@@ -1,0 +1,37 @@
+{
+ "results": {
+  "bindings": [
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "audit": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit"
+    },
+    "audit_label": {
+     "type": "literal",
+     "value": "Regulatory Software Controls",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "20",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   }
+  ]
+ },
+ "head": {
+  "vars": [
+   "year",
+   "audit",
+   "audit_label",
+   "procedures"
+  ]
+ },
+ "ran": "2026-12-04T18:48:25",
+ "endpoint": "kg/nf"
+}

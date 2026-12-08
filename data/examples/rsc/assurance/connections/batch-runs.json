@@ -1,0 +1,63 @@
+{
+  "kind": "evidence",
+  "about": "Control OPS-01 (Automated batch processing) on Ledgerline: the month-end closes of the contract ledger in 2025, from the job scheduler. They are the evidence of effectiveness (test of effectiveness): every failed run was handled through an incident ticket. Every run a check answers FALSE for raises a revise issue against the claim.",
+  "endpoint": "kg/operations",
+  "prefixes": {
+    "ops": "https://w3id.org/OntoGSN/example/n-financials/operations#"
+  },
+  "storage": {
+    "id": "Store-operations",
+    "label": "Job scheduler and ticket tool of N Financials (kg/operations, fictional)",
+    "url": ""
+  },
+  "mechanisms": {
+    "loads": {
+      "kind": "retrieval",
+      "label": "Selects the month-end closes of Ledgerline in 2025",
+      "about": "Every month-end close of Ledgerline in 2025, with its status and the incident ticket of a failed run.",
+      "query": "RQ-RSC-batch_runs_loads.rq",
+      "automated": true,
+      "instance": "run",
+      "label_var": "label"
+    },
+    "incident-closed": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each failed month-end close has a closed incident ticket",
+      "about": "A run that failed has an incident ticket that was closed; a run that succeeded passes.",
+      "query": "RQ-RSC-batch_runs_incident_closed.rq",
+      "automated": true,
+      "instance": "run",
+      "outcome": "outcome",
+      "label_var": "name",
+      "issue": "{label} failed without a closed incident ticket"
+    }
+  },
+  "targets": {
+    "effectiveness": {
+      "match": {
+        "control": "OPS-01",
+        "software": "Ledgerline"
+      },
+      "solution": {
+        "id": "RSC.2025.Sn1.1.Ledgerline.OPS01.JOB-ToE",
+        "statement": "Month-end closes of Ledgerline in 2025.",
+        "tag": "Test of Effectiveness"
+      },
+      "artefact": {
+        "id": "EvJOB.RSC-2025-Ledgerline-OPS01-ToE",
+        "label": "[Ledgerline 2025] Month-end closes (job scheduler export)",
+        "desc": "The month-end closes of Ledgerline, as the retrieval query returns them from the IT operations ontology."
+      },
+      "retrieval": [
+        "loads"
+      ],
+      "check": [
+        "incident-closed"
+      ]
+    }
+  },
+  "results": "batch-runs.results.json"
+}

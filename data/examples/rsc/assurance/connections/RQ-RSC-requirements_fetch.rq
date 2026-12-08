@@ -1,0 +1,37 @@
+PREFIX reg:  <https://w3id.org/OntoGSN/example/n-financials/regulation#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?ref a reg:Reference ;
+       reg:hasRefNum ?num ;
+       reg:fullText ?text ;
+       reg:hasSource ?src ;
+       reg:linksTo ?other .
+  ?src rdfs:label ?srcLabel ;
+       reg:fullName ?srcName .
+  ?other a reg:Reference ;
+         reg:hasRefNum ?otherNum ;
+         reg:fullText ?otherText ;
+         reg:hasSource ?otherSrc .
+  ?otherSrc rdfs:label ?otherSrcLabel ;
+            reg:fullName ?otherSrcName .
+}
+WHERE {
+  ?ref a reg:Reference ;
+       reg:hasRefNum ?num ;
+       reg:hasSource ?src ;
+       reg:fullText ?text .
+  ?src rdfs:label ?srcLabel .
+  FILTER ( STR(?srcLabel) IN ("BAIT", "MaRisk") )
+  OPTIONAL { ?src reg:fullName ?srcName . }
+  OPTIONAL {
+    ?ref reg:linksTo ?other .
+    ?other reg:hasRefNum ?otherNum .
+    OPTIONAL { ?other reg:fullText ?otherText . }
+    OPTIONAL {
+      ?other reg:hasSource ?otherSrc .
+      ?otherSrc rdfs:label ?otherSrcLabel .
+      OPTIONAL { ?otherSrc reg:fullName ?otherSrcName . }
+    }
+  }
+}

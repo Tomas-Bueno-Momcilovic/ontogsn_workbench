@@ -1,0 +1,76 @@
+{
+  "kind": "evidence",
+  "about": "Control IAM-02 (Accounts with privileged access) on Gatekeep: the privileged accounts of the identity platform, as of 1 December 2025, against the approved privileged access list. They are the evidence of effectiveness (test of effectiveness). Every account a check answers FALSE for raises a revise issue against the claim.",
+  "endpoint": "kg/identity",
+  "prefixes": {
+    "idm": "https://w3id.org/OntoGSN/example/n-financials/identity#"
+  },
+  "storage": {
+    "id": "Store-identity",
+    "label": "Identity platform of N Financials (kg/identity, fictional)",
+    "url": ""
+  },
+  "mechanisms": {
+    "accounts": {
+      "kind": "generation",
+      "label": "Selects the privileged accounts of Gatekeep",
+      "about": "Every privileged account on Gatekeep, one row each with its name, kind and owner. The rows are the artefact PrivilegedAccount_Export. The checks read every row, and each account a check answers FALSE for raises an issue of its own.",
+      "query": "RQ-RSC-privileged_access_accounts.rq",
+      "automated": true
+    },
+    "approved": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each privileged account is on the approved list",
+      "about": "The account is listed in the approved privileged access list of Gatekeep for 2025.",
+      "query": "RQ-RSC-privileged_access_approved.rq",
+      "automated": true,
+      "instance": "account",
+      "outcome": "outcome",
+      "label_var": "name",
+      "issue": "{instance} (privileged account {label}) is not on the approved list"
+    },
+    "named-owner": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each privileged account has a named owner",
+      "about": "A person answers for the account (idm:accountOwner).",
+      "query": "RQ-RSC-privileged_access_named_owner.rq",
+      "automated": true,
+      "instance": "account",
+      "outcome": "outcome",
+      "label_var": "name",
+      "issue": "{instance} (privileged account {label}) has no named owner"
+    }
+  },
+  "targets": {
+    "effectiveness": {
+      "match": {
+        "control": "IAM-02",
+        "software": "Gatekeep"
+      },
+      "solution": {
+        "id": "RSC.2025.Sn1.1.Gatekeep.IAM02.PAM-ToE",
+        "statement": "Privileged Gatekeep accounts as of December 2025.",
+        "tag": "Test of Effectiveness"
+      },
+      "artefact": {
+        "id": "PrivilegedAccount_Export",
+        "label": "PrivilegedAccount_Export",
+        "desc": "The export of the privileged accounts of Gatekeep as of December 2025: one row per account, as the query generates it from the identity platform ontology. The checks read every row."
+      },
+      "generation": [
+        "accounts"
+      ],
+      "check": [
+        "approved",
+        "named-owner"
+      ]
+    }
+  },
+  "results": "privileged-access.results.json"
+}

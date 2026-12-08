@@ -1,0 +1,53 @@
+@prefix ns1: <https://w3id.org/OntoGSN/example/n-financials/nf#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ns1:CHG-01_Ledgerline_DnI ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:CHG-01_Ledgerline_ToE ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:CHG-01_Quillmark_DnI ns1:hasResponsiblePerson ns1:TobiahRenner .
+
+ns1:CHG-01_Quillmark_ToE ns1:hasResponsiblePerson ns1:TobiahRenner .
+
+ns1:CHG-02_Ledgerline_DnI ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:CHG-02_Ledgerline_ToE ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:IAM-01_Gatekeep_DnI ns1:hasResponsiblePerson ns1:InesCarvalho .
+
+ns1:IAM-01_Gatekeep_ToE ns1:hasResponsiblePerson ns1:InesCarvalho .
+
+ns1:IAM-01_Ledgerline_DnI ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:IAM-01_Ledgerline_ToE ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:IAM-02_Gatekeep_DnI ns1:hasResponsiblePerson ns1:InesCarvalho .
+
+ns1:IAM-02_Gatekeep_ToE ns1:hasResponsiblePerson ns1:InesCarvalho .
+
+ns1:IAM-02_Ledgerline_DnI ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:IAM-02_Ledgerline_ToE ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:IAM-03_Ledgerline_DnI ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:IAM-03_Ledgerline_ToE ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:IAM-03_Quillmark_DnI ns1:hasResponsiblePerson ns1:TobiahRenner .
+
+ns1:IAM-03_Quillmark_ToE ns1:hasResponsiblePerson ns1:TobiahRenner .
+
+ns1:OPS-01_Ledgerline_DnI ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:OPS-01_Ledgerline_ToE ns1:hasResponsiblePerson ns1:MaraLindqvist .
+
+ns1:InesCarvalho a prov:Agent ;
+    rdfs:label "Ines Carvalho" .
+
+ns1:TobiahRenner a prov:Agent ;
+    rdfs:label "Tobiah Renner" .
+
+ns1:MaraLindqvist a prov:Agent ;
+    rdfs:label "Mara Lindqvist" .
+

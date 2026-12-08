@@ -1,0 +1,31 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?PullRequest ?title ?merge ?outcome
+WHERE {
+  ?Repo a ado:ADORepository ;
+        rdfs:label ?repoLabel .
+  FILTER ( STR(?repoLabel) = "ledgerline" )
+  ?Branch a ado:ADOBranch ;
+          ado:hasRepository ?Repo ;
+          rdfs:label ?branchLabel .
+  FILTER ( STR(?branchLabel) IN ("main", "master") )
+  ?PullRequest a ado:ADOPullRequest ;
+               ado:targetBranch ?Branch ;
+               ado:hasStatus ?status ;
+               ado:hasDate ?date .
+  FILTER ( STR(?status) = "completed" )
+  FILTER ( YEAR(?date) = 2025 )
+  OPTIONAL { ?PullRequest ado:title ?title . }
+  OPTIONAL { ?PullRequest ado:relatedToMerge ?m . ?m rdfs:label ?merge . }
+  BIND ( EXISTS {
+           ?PullRequest ado:relatedToMerge ?Merge .
+           ?Merge a ado:ADOMerge ;
+                  ado:hasStatus ?ms ;
+                  ado:mergeSourceCommit ?src ;
+                  ado:mergeTargetCommit ?tgt ;
+                  ado:resultingMergeCommit ?res .
+           FILTER ( STR(?ms) = "succeeded" )
+         } AS ?outcome )
+}
+ORDER BY ?outcome ?PullRequest

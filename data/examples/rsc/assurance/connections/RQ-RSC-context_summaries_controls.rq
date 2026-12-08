@@ -1,0 +1,14 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?ctrl_id (SAMPLE(?idv) AS ?id) (SAMPLE(?lbl) AS ?label) (SAMPLE(?alb) AS ?area)
+WHERE {
+  ?ctrl_id a nf:Control .
+  OPTIONAL { ?ctrl_id nf:hasRefNum ?ref . }
+  BIND ( COALESCE(STR(?ref), REPLACE(STR(?ctrl_id), "^.*[#/]", "")) AS ?idv )
+  OPTIONAL { ?ctrl_id rdfs:label ?lbl . FILTER ( LANG(?lbl) = "en" ) }
+  OPTIONAL { ?ctrl_id nf:facilitates ?a . ?a rdfs:label ?alb . }
+}
+GROUP BY ?ctrl_id
+ORDER BY ?id

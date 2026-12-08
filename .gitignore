@@ -3,3 +3,5 @@
 api.txt
 *.code-workspace
 __pycache__/
+.mypy_cache/
+.hub.lock*

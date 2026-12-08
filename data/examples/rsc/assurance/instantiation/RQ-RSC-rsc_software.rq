@@ -1,0 +1,16 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+
+SELECT ?year ?software ?software_label (COUNT(DISTINCT ?procedure) AS ?procedures)
+WHERE {
+  ?statement a rdf:Statement ;
+             rdf:subject ?procedure ;
+             nf:hasYear ?year ;
+             nf:refersTo nf:RSCAudit .
+  ?procedure a nf:Procedure ;
+             nf:controls ?software .
+  OPTIONAL { ?software rdfs:label ?software_label . FILTER ( LANG(?software_label) = "en" ) }
+}
+GROUP BY ?year ?software ?software_label
+ORDER BY ?year ?software

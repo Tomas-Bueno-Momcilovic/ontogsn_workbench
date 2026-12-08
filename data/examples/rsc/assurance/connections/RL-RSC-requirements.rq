@@ -1,0 +1,76 @@
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX hub:    <https://w3id.org/OntoGSN/hub#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX reg:    <https://w3id.org/OntoGSN/example/n-financials/regulation#>
+
+CONSTRUCT {
+  ?ctx a gsn:Context ;
+       schema:identifier ?cid ;
+       rdfs:label ?clabel ;
+       gsn:statement ?statement ;
+       schema:description ?desc ;
+       gsn:uninstantiated false ;
+       gsn:refersTo ?part .
+  ?goal gsn:inContextOf ?ctx .
+  ?part a gsn:Artefact , gsnaug:ArtefactPart ;
+        schema:identifier ?pid ;
+        rdfs:label ?plabel ;
+        schema:description ?ptext ;
+        hub:snippet ?snip ;
+        hub:dataItem ?item ;
+        gsnaug:partOf ?whole .
+  ?whole a gsn:Artefact ;
+         schema:identifier ?wid ;
+         rdfs:label ?wlabel ;
+         schema:description ?wname ;
+         hub:position ?pos .
+}
+WHERE {
+  ?idr a gsn:InstantiationDataReference ;
+       hub:placeholder "requirement" ;
+       hub:dataItem ?ref ;
+       gsn:attachedTo ?goal .
+  ?goal a gsn:Goal ;
+        schema:identifier ?gid .
+  FILTER NOT EXISTS { ?goal gsn:challenges ?any }
+  ?ref reg:hasRefNum ?num .
+  ?cref a gsn:InstantiationDataReference ;
+        hub:placeholder "control" ;
+        hub:dataItem ?control ;
+        gsn:attachedTo ?goal .
+  ?sref a gsn:InstantiationDataReference ;
+        hub:placeholder "software" ;
+        hub:dataItem ?software ;
+        gsn:attachedTo ?goal .
+  { ?ref reg:hasRefNum ?anyNum . BIND ( ?ref AS ?item ) }
+  UNION
+  { ?ref reg:linksTo ?item . }
+  ?item reg:hasRefNum ?inum ;
+        reg:hasSource ?src .
+  ?src rdfs:label ?srcLabel .
+  VALUES ( ?wlabel ?pos ) { ( "BAIT" 1 ) ( "MaRisk" 2 ) }
+  FILTER ( STR(?srcLabel) = ?wlabel )
+  OPTIONAL { ?src reg:fullName ?wname . FILTER ( LANG(?wname) = "" ) }
+  OPTIONAL { ?item reg:fullText ?en . FILTER ( LANG(?en) = "en" ) }
+  OPTIONAL { ?item reg:fullText ?de . FILTER ( LANG(?de) = "de" ) }
+  BIND ( COALESCE(?en, ?de) AS ?ptext )
+  BIND ( IF(BOUND(?en) && BOUND(?de), CONCAT(STR(?en), "\n\n", STR(?de)), STR(?ptext)) AS ?snip )
+
+  BIND ( REPLACE(STR(?control), "^.*[#/]", "") AS ?ctl )
+  BIND ( REPLACE(STR(?software), "^.*[#/]", "") AS ?sw )
+  BIND ( CONCAT("C-REQ-", ?gid) AS ?cid )
+  BIND ( IRI(CONCAT("https://w3id.org/OntoGSN/example/rsc#", REPLACE(?cid, "[^A-Za-z0-9_-]", "_"))) AS ?ctx )
+  BIND ( STRLANG(CONCAT("Requirements of ", ?ctl, " on ", ?sw), "en") AS ?clabel )
+  ?goal gsnaug:tag ?area .
+  BIND ( CONCAT("Items of BAIT, MaRisk & DORA regulation linked to ", IF(REGEX(STR(?area), "^[A-Z][A-Z]"), STR(?area),
+                   CONCAT(LCASE(SUBSTR(STR(?area), 1, 1)), SUBSTR(STR(?area), 2))), ".") AS ?statement )
+  BIND ( STRLANG("One artefact part per item. The BAIT and MaRisk items require the internal policy the control answers. The DORA items are the ones they link to in the regulation ontology.", "en") AS ?desc )
+
+  BIND ( CONCAT("REQ-", REPLACE(REPLACE(STR(?inum), "[^A-Za-z0-9.]+", "-"), "^-+|-+$", "")) AS ?pid )
+  BIND ( IRI(CONCAT("https://w3id.org/OntoGSN/example/rsc#", REPLACE(?pid, "[^A-Za-z0-9_-]", "_"))) AS ?part )
+  BIND ( STR(?inum) AS ?plabel )
+  BIND ( CONCAT("REQ-", ?wlabel) AS ?wid )
+  BIND ( IRI(CONCAT("https://w3id.org/OntoGSN/example/rsc#", ?wid)) AS ?whole )
+}

@@ -1,0 +1,368 @@
+{
+ "ran": "2026-12-05T00:16:16",
+ "endpoint": "kg/nf",
+ "mechanisms": {
+  "unchanged": {
+   "head": {
+    "vars": [
+     "Excerpt",
+     "label",
+     "file",
+     "outcome",
+     "reason"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_2"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#1.2"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "outcome": {
+       "type": "literal",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+       "value": "true"
+      },
+      "reason": {
+       "type": "literal",
+       "value": "found word for word"
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_3"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#1.3"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "outcome": {
+       "type": "literal",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+       "value": "true"
+      },
+      "reason": {
+       "type": "literal",
+       "value": "found word for word"
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_4"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#1.4"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "outcome": {
+       "type": "literal",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+       "value": "true"
+      },
+      "reason": {
+       "type": "literal",
+       "value": "found word for word"
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_2_1"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#2.1"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "outcome": {
+       "type": "literal",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+       "value": "true"
+      },
+      "reason": {
+       "type": "literal",
+       "value": "found word for word"
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_4_1"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#4.1"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "outcome": {
+       "type": "literal",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+       "value": "true"
+      },
+      "reason": {
+       "type": "literal",
+       "value": "found word for word"
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_4_2"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#4.2"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "outcome": {
+       "type": "literal",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+       "value": "true"
+      },
+      "reason": {
+       "type": "literal",
+       "value": "found word for word"
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_7_1"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#7.1"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "outcome": {
+       "type": "literal",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+       "value": "true"
+      },
+      "reason": {
+       "type": "literal",
+       "value": "found word for word"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parts": {
+  "design": {
+   "results": {
+    "bindings": [
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_2_1"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#2.1"
+      },
+      "checksum": {
+       "type": "literal",
+       "value": "13204b9b5f8a8f51c237b88f177f07a0136e435092862a76e6e0f93681b6f13f"
+      },
+      "text": {
+       "type": "literal",
+       "value": "All code changes must be traceable. For every change, there needs to be a change request that contains the relevant requirements in sufficient detail. Business-functional requirements must include test and acceptance criteria. Different rules apply to emergency changes (see below)."
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_7_1"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#7.1"
+      },
+      "checksum": {
+       "type": "literal",
+       "value": "237727e84bfff02592f2c14fe4db9ff7f8eda5fdd010e57f021420053dc9919b"
+      },
+      "text": {
+       "type": "literal",
+       "value": "Emergency changes are implemented outside regular processes. However, there needs to be an indication that this is an \"emergency change\", its implementation is logged, and they are subsequently approved by an independent person who is automatically notified of the change."
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Excerpt",
+     "label",
+     "file",
+     "checksum",
+     "text"
+    ]
+   }
+  },
+  "design-chg01": {
+   "results": {
+    "bindings": [
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_2"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#1.2"
+      },
+      "checksum": {
+       "type": "literal",
+       "value": "5a9b599ffa559308899e4d042c3a023e7c78dcdbdccd5ed359b771f283460661"
+      },
+      "text": {
+       "type": "literal",
+       "value": "A change to an IT system occurs when changes are made to its basic configuration (hardware and software)."
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_3"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#1.3"
+      },
+      "checksum": {
+       "type": "literal",
+       "value": "001ac80f8edb5aa91d016d733e3900ce0ae294e45acaffd133de616b660e2c1e"
+      },
+      "text": {
+       "type": "literal",
+       "value": "Technical changes are changes that are purely technological in nature but have no impact on the business processes depicted."
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_4"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#1.4"
+      },
+      "checksum": {
+       "type": "literal",
+       "value": "af53a51dcd6ca60d5cc6219ef3c1999cdb5e77c3614ac8f340c7c39354e0eeca"
+      },
+      "text": {
+       "type": "literal",
+       "value": "Business requirements are requirements for the software product itself. Business requirements include both functional and non-functional requirements."
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_4_1"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#4.1"
+      },
+      "checksum": {
+       "type": "literal",
+       "value": "56303d3664b4fda5fa031fb44976ec05483e62f51965bac280119db16dffd875"
+      },
+      "text": {
+       "type": "literal",
+       "value": "Business-functional changes must be approved by a person qualified in the subject matter, usually from the requesting team."
+      }
+     },
+     {
+      "Excerpt": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_4_2"
+      },
+      "file": {
+       "type": "literal",
+       "value": "software-development-policy.md"
+      },
+      "label": {
+       "type": "literal",
+       "value": "software-development-policy.md#4.2"
+      },
+      "checksum": {
+       "type": "literal",
+       "value": "c87cb6482bab77ed65fe90d061efabf01a8b840d20247fe7c5d93c1f24dbfefe"
+      },
+      "text": {
+       "type": "literal",
+       "value": "Purely technical changes can be accepted without consulting the requestor, but this must be confirmed by an independent person at the company (\"four eyes\" principle)."
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Excerpt",
+     "label",
+     "file",
+     "checksum",
+     "text"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,21 @@
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX hub:    <https://w3id.org/OntoGSN/hub#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+
+CONSTRUCT {
+  ?goal gsnaug:ownedBy ?person .
+  ?person a prov:Agent ;
+          rdfs:label ?name .
+}
+WHERE {
+  ?idr a gsn:InstantiationDataReference ;
+       hub:placeholder "procedure" ;
+       hub:dataItem ?procedure ;
+       gsn:attachedTo ?goal .
+  ?goal a gsn:Goal .
+  ?procedure nf:hasResponsiblePerson ?person .
+  OPTIONAL { ?person rdfs:label ?name . }
+}

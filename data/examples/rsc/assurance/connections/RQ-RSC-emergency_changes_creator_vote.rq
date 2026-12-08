@@ -1,0 +1,11 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?Policy ?outcome
+WHERE {
+  ?Policy a ado:ADOPolicy ;
+          ado:hasType ado:PolicyType_MinimumNumberOfReviewers ;
+          ado:implementedIn ado:Branch_ledgerline_main ;
+          ado:creatorVoteCounts ?creatorVoteCounts .
+  BIND ( !?creatorVoteCounts AS ?outcome )
+}

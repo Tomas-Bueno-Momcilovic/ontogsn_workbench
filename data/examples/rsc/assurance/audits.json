@@ -1,0 +1,52 @@
+[
+ {
+  "ts": "2026-11-10T10:50:50",
+  "by": "Clara Engström",
+  "note": "RSC audit 2025: the reviews of the manual mechanisms by the compliance officers and the software owners (Ledgerline, Quillmark and Gatekeep)",
+  "mechanisms": {},
+  "reviews": {
+   "M-manual-policy-read": {
+    "verdict": "ok",
+    "note": "Each policy describes its control: who approves, who carries out, what is recorded.",
+    "by": "Mateo Ruiz",
+    "ts": "2026-11-10T10:50:50"
+   },
+   "M-manual-access-sample": {
+    "verdict": "ok",
+    "note": "Sample of 25 entries per export; each traced to its approval.",
+    "by": "Samuel Achterberg",
+    "ts": "2026-11-10T10:50:50"
+   },
+   "M-manual-recert-ledgerline": {
+    "verdict": "ok",
+    "note": "Every department signed the second-half recertification; the accounts it found were removed.",
+    "by": "Mara Lindqvist",
+    "ts": "2026-11-10T10:50:51"
+   },
+   "M-manual-recert-quillmark": {
+    "verdict": "ok",
+    "note": "Every department signed; the claims and collections sign-offs were added after issue I-1, and two stale accounts were removed.",
+    "by": "Tobiah Renner",
+    "ts": "2026-11-10T10:50:51"
+   },
+   "M-manual-change-records": {
+    "verdict": "ok",
+    "note": "Sample of 20 records; each traced to its request, test, approval and release, or to its incident.",
+    "by": "Ada Novak",
+    "ts": "2026-11-10T10:50:52"
+   },
+   "M-manual-issue-review": {
+    "verdict": "ok",
+    "note": "Issues I-1 to I-3 are answered in full by responses R-1 to R-3.",
+    "by": "Clara Engström",
+    "ts": "2026-11-10T10:50:52"
+   },
+   "M-manual-config-review": {
+    "verdict": "ok",
+    "note": "Each file does what its policy requires: the role concept keeps segregation of duties, the branch policies need a second reviewer, the workflows need approvals, the jobs open an incident on failure.",
+    "by": "Samuel Achterberg",
+    "ts": "2026-11-10T10:50:52"
+   }
+  }
+ }
+]

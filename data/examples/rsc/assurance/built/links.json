@@ -1,0 +1,3686 @@
+{
+ "generated": "2026-12-05T00:16:39",
+ "default": "RSC.2025.G1.1.Gatekeep.IAM01",
+ "sibling_var": "issue",
+ "hidden": [
+  "area",
+  "procedure",
+  "requirement",
+  "test"
+ ],
+ "chain": [
+  {
+   "from": "control",
+   "property": "nf:implementedBy",
+   "to": "procedure",
+   "property_iri": "https://w3id.org/OntoGSN/example/n-financials/nf#implementedBy",
+   "spec": "rsc"
+  },
+  {
+   "from": "control",
+   "property": "nf:facilitates",
+   "to": "area",
+   "property_iri": "https://w3id.org/OntoGSN/example/n-financials/nf#facilitates",
+   "spec": "rsc"
+  },
+  {
+   "from": "procedure",
+   "property": "nf:facilitates",
+   "to": "test",
+   "property_iri": "https://w3id.org/OntoGSN/example/n-financials/nf#facilitates",
+   "spec": "rsc"
+  },
+  {
+   "from": "procedure",
+   "property": "nf:controls",
+   "to": "software",
+   "property_iri": "https://w3id.org/OntoGSN/example/n-financials/nf#controls",
+   "spec": "rsc"
+  },
+  {
+   "from": "cycle",
+   "property": "rdf:subject",
+   "to": "procedure",
+   "note": "the rdf:Statement whose nf:hasYear is the year",
+   "property_iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+   "spec": "rsc"
+  },
+  {
+   "from": "procedure",
+   "property": "nf:groundedBy",
+   "to": "evidence",
+   "property_iri": "https://w3id.org/OntoGSN/example/n-financials/nf#groundedBy",
+   "spec": "rsc"
+  },
+  {
+   "from": "control",
+   "property": "nf:requiredBy",
+   "to": "requirement",
+   "note": "through the internal policy (nf:Policy) the control answers",
+   "property_iri": "https://w3id.org/OntoGSN/example/n-financials/nf#requiredBy",
+   "spec": "rsc"
+  },
+  {
+   "from": "issue",
+   "property": "nf:raisedAgainst",
+   "to": "procedure",
+   "property_iri": "https://w3id.org/OntoGSN/example/n-financials/nf#raisedAgainst",
+   "spec": "rsc"
+  },
+  {
+   "from": "response",
+   "property": "nf:responds",
+   "to": "issue",
+   "property_iri": "https://w3id.org/OntoGSN/example/n-financials/nf#responds",
+   "spec": "rsc"
+  }
+ ],
+ "rule_links": [
+  {
+   "from": "procedure",
+   "property": "nf:hasResponsiblePerson",
+   "to": "owner",
+   "spec": "ownership"
+  },
+  {
+   "from": "control",
+   "property": "reg:hasRefNum",
+   "to": "requirement",
+   "note": "the data reference of the control claim names the regulation item",
+   "spec": "requirements"
+  }
+ ],
+ "evidence_links": [
+  {
+   "from": "pull-requests",
+   "property": "ado:targetBranch",
+   "to": "branch-policies",
+   "note": "a pull request targets the branch whose policies the design side retrieves",
+   "spec": "four-eyes-ledgerline"
+  }
+ ],
+ "goals": {
+  "RSC.2025.G1.1.Gatekeep.IAM01": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Gatekeep",
+    "RSC.2025.S1.1.Gatekeep",
+    "RSC.2025.G1.1.Gatekeep.IAM01"
+   ],
+   "binding": {
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01",
+     "literal": false,
+     "label": "IAM-01",
+     "name": "Granting accounts and access rights",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep.IAM01",
+     "hidden": false
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Gatekeep",
+     "literal": false,
+     "label": "Gatekeep",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep",
+     "hidden": false
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.4",
+     "literal": false,
+     "label": "BAIT_II.6.4",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep.IAM01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.4",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.6"
+     ]
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01_Gatekeep_DnI",
+     "literal": false,
+     "label": "IAM-01_Gatekeep_DnI",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep.IAM01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01_Gatekeep_DnI",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01_Gatekeep_ToE"
+     ]
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#AccessToProgramsAndData",
+     "literal": false,
+     "label": "Access to programs and data",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep.IAM01",
+     "hidden": true
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#InesCarvalho",
+     "label": "Ines Carvalho"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Gatekeep.IAM01.0cc84623-DnI",
+    "RSC.2025.Sn1.1.Gatekeep.IAM01.f706bcd2-DnI",
+    "RSC.2025.Sn1.1.Gatekeep.IAM01.f3225c62-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Gatekeep.IAM02": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Gatekeep",
+    "RSC.2025.S1.1.Gatekeep",
+    "RSC.2025.G1.1.Gatekeep.IAM02"
+   ],
+   "binding": {
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02_Gatekeep_ToE",
+     "literal": false,
+     "label": "IAM-02_Gatekeep_ToE",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep.IAM02",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02_Gatekeep_ToE",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02_Gatekeep_DnI"
+     ]
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Gatekeep",
+     "literal": false,
+     "label": "Gatekeep",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep",
+     "hidden": false
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.2",
+     "literal": false,
+     "label": "BAIT_II.6.2",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep.IAM02",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.2",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.7"
+     ]
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#AccessToProgramsAndData",
+     "literal": false,
+     "label": "Access to programs and data",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep.IAM02",
+     "hidden": true
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02",
+     "literal": false,
+     "label": "IAM-02",
+     "name": "Accounts with privileged access",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Gatekeep.IAM02",
+     "hidden": false
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#InesCarvalho",
+     "label": "Ines Carvalho"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Gatekeep.IAM02.736f3c74-DnI",
+    "RSC.2025.Sn1.1.Gatekeep.IAM02.c7e40a84-DnI",
+    "RSC.2025.Sn1.1.Gatekeep.IAM02.PAM-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Ledgerline.CHG01": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Ledgerline",
+    "RSC.2025.S1.1.Ledgerline",
+    "RSC.2025.G1.1.Ledgerline.CHG01"
+   ],
+   "binding": {
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01_Ledgerline_DnI",
+     "literal": false,
+     "label": "CHG-01_Ledgerline_DnI",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01_Ledgerline_DnI",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01_Ledgerline_ToE"
+     ]
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline",
+     "literal": false,
+     "label": "Ledgerline",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#ChangeManagement",
+     "literal": false,
+     "label": "Change management",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01",
+     "hidden": true
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.7.9",
+     "literal": false,
+     "label": "BAIT_II.7.9",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.7.9",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.5",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#MaRisk_AT.7.2.0.3"
+     ]
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01",
+     "literal": false,
+     "label": "CHG-01",
+     "name": "Building, testing and approving changes",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01",
+     "hidden": false
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#MaraLindqvist",
+     "label": "Mara Lindqvist"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Ledgerline.CHG01.678c4cbe-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.CHG01.c82dc2f4-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.CHG01.ADO-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Ledgerline.CHG01_I2.R2": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.0",
+    "RSC.2025.G1.1.Ledgerline.CHG01_I2.R2"
+   ],
+   "binding": {
+    "issue": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Issue_I2",
+     "literal": false,
+     "label": "Issue I-2 (a Ledgerline pull request approved only by its creator)",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Issue",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01_I2.R2",
+     "hidden": false
+    },
+    "response": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Response_R2",
+     "literal": false,
+     "label": "Response R-2 (an independent review, and a branch policy that ignores the creator's vote)",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Response",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01_I2.R2",
+     "hidden": false
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline",
+     "literal": false,
+     "label": "Ledgerline",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01_I2.R2",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#ChangeManagement",
+     "literal": false,
+     "label": "Change management",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01_I2.R2",
+     "hidden": true
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.7.9",
+     "literal": false,
+     "label": "BAIT_II.7.9",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01_I2.R2",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.7.9",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.5",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#MaRisk_AT.7.2.0.3"
+     ]
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01",
+     "literal": false,
+     "label": "CHG-01",
+     "name": "Building, testing and approving changes",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01_I2.R2",
+     "hidden": false
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    },
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01_Ledgerline_ToE",
+     "literal": false,
+     "label": "CHG-01_Ledgerline_ToE",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG01_I2.R2",
+     "hidden": true
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#MaraLindqvist",
+     "label": "Mara Lindqvist"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Ledgerline.CHG01_I2.R2"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>_<i>.<r>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Ledgerline.CHG02": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Ledgerline",
+    "RSC.2025.S1.1.Ledgerline",
+    "RSC.2025.G1.1.Ledgerline.CHG02"
+   ],
+   "binding": {
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-02_Ledgerline_ToE",
+     "literal": false,
+     "label": "CHG-02_Ledgerline_ToE",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG02",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-02_Ledgerline_ToE",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-02_Ledgerline_DnI"
+     ]
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-02",
+     "literal": false,
+     "label": "CHG-02",
+     "name": "Emergency changes",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG02",
+     "hidden": false
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline",
+     "literal": false,
+     "label": "Ledgerline",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#ChangeManagement",
+     "literal": false,
+     "label": "Change management",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG02",
+     "hidden": true
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.5",
+     "literal": false,
+     "label": "BAIT_II.8.5",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.CHG02",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.5",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.4"
+     ]
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#MaraLindqvist",
+     "label": "Mara Lindqvist"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Ledgerline.CHG02.678c4cbe-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.CHG02.e62e22fd-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.CHG02.dd8df5f7-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Ledgerline.IAM01": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Ledgerline",
+    "RSC.2025.S1.1.Ledgerline",
+    "RSC.2025.G1.1.Ledgerline.IAM01"
+   ],
+   "binding": {
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01",
+     "literal": false,
+     "label": "IAM-01",
+     "name": "Granting accounts and access rights",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM01",
+     "hidden": false
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.4",
+     "literal": false,
+     "label": "BAIT_II.6.4",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.4",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.6"
+     ]
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline",
+     "literal": false,
+     "label": "Ledgerline",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline",
+     "hidden": false
+    },
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01_Ledgerline_DnI",
+     "literal": false,
+     "label": "IAM-01_Ledgerline_DnI",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01_Ledgerline_DnI",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01_Ledgerline_ToE"
+     ]
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#AccessToProgramsAndData",
+     "literal": false,
+     "label": "Access to programs and data",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM01",
+     "hidden": true
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#MaraLindqvist",
+     "label": "Mara Lindqvist"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Ledgerline.IAM01.0cc84623-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.IAM01.9886304e-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.IAM01.2acd740c-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Ledgerline.IAM02": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Ledgerline",
+    "RSC.2025.S1.1.Ledgerline",
+    "RSC.2025.G1.1.Ledgerline.IAM02"
+   ],
+   "binding": {
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline",
+     "literal": false,
+     "label": "Ledgerline",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline",
+     "hidden": false
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.2",
+     "literal": false,
+     "label": "BAIT_II.6.2",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM02",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.2",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.7"
+     ]
+    },
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02_Ledgerline_DnI",
+     "literal": false,
+     "label": "IAM-02_Ledgerline_DnI",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM02",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02_Ledgerline_DnI",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02_Ledgerline_ToE"
+     ]
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#AccessToProgramsAndData",
+     "literal": false,
+     "label": "Access to programs and data",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM02",
+     "hidden": true
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02",
+     "literal": false,
+     "label": "IAM-02",
+     "name": "Accounts with privileged access",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM02",
+     "hidden": false
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#MaraLindqvist",
+     "label": "Mara Lindqvist"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Ledgerline.IAM02.0cc84623-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.IAM02.736f3c74-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.IAM02.b91b9fe9-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Ledgerline.IAM03": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Ledgerline",
+    "RSC.2025.S1.1.Ledgerline",
+    "RSC.2025.G1.1.Ledgerline.IAM03"
+   ],
+   "binding": {
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03_Ledgerline_DnI",
+     "literal": false,
+     "label": "IAM-03_Ledgerline_DnI",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM03",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03_Ledgerline_DnI",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03_Ledgerline_ToE"
+     ]
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline",
+     "literal": false,
+     "label": "Ledgerline",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline",
+     "hidden": false
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.5",
+     "literal": false,
+     "label": "BAIT_II.6.5",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM03",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.5",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.6"
+     ]
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03",
+     "literal": false,
+     "label": "IAM-03",
+     "name": "Periodic recertification of accounts and rights",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM03",
+     "hidden": false
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#AccessToProgramsAndData",
+     "literal": false,
+     "label": "Access to programs and data",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.IAM03",
+     "hidden": true
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#MaraLindqvist",
+     "label": "Mara Lindqvist"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Ledgerline.IAM03.0cc84623-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.IAM03.7b1d4070-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.IAM03.8a44822f-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.IAM03.f9872f79-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Ledgerline.OPS01": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Ledgerline",
+    "RSC.2025.S1.1.Ledgerline",
+    "RSC.2025.G1.1.Ledgerline.OPS01"
+   ],
+   "binding": {
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline",
+     "literal": false,
+     "label": "Ledgerline",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#ITOperations",
+     "literal": false,
+     "label": "IT operations",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01",
+     "hidden": true
+    },
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01_Ledgerline_ToE",
+     "literal": false,
+     "label": "OPS-01_Ledgerline_ToE",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01_Ledgerline_ToE",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01_Ledgerline_DnI"
+     ]
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.6",
+     "literal": false,
+     "label": "BAIT_II.8.6",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.6",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.1"
+     ]
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01",
+     "literal": false,
+     "label": "OPS-01",
+     "name": "Automated batch processing",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01",
+     "hidden": false
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#MaraLindqvist",
+     "label": "Mara Lindqvist"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Ledgerline.OPS01.58ddbf30-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.OPS01.73bcf02b-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.OPS01.b0b2ae19-DnI",
+    "RSC.2025.Sn1.1.Ledgerline.OPS01.4fff9ec7-ToE",
+    "RSC.2025.Sn1.1.Ledgerline.OPS01.6eb89275-ToE",
+    "RSC.2025.Sn1.1.Ledgerline.OPS01.JOB-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Ledgerline.OPS01_I3.R3": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.0",
+    "RSC.2025.G1.1.Ledgerline.OPS01_I3.R3"
+   ],
+   "binding": {
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline",
+     "literal": false,
+     "label": "Ledgerline",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01_I3.R3",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#ITOperations",
+     "literal": false,
+     "label": "IT operations",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01_I3.R3",
+     "hidden": true
+    },
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01_Ledgerline_ToE",
+     "literal": false,
+     "label": "OPS-01_Ledgerline_ToE",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01_I3.R3",
+     "hidden": true
+    },
+    "response": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Response_R3",
+     "literal": false,
+     "label": "Response R-3 (the export run again for the whole of 2025)",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Response",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01_I3.R3",
+     "hidden": false
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.6",
+     "literal": false,
+     "label": "BAIT_II.8.6",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01_I3.R3",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.6",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.1"
+     ]
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01",
+     "literal": false,
+     "label": "OPS-01",
+     "name": "Automated batch processing",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01_I3.R3",
+     "hidden": false
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    },
+    "issue": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Issue_I3",
+     "literal": false,
+     "label": "Issue I-3 (a Ledgerline batch-run export that covered only part of 2025)",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Issue",
+     "property": "",
+     "via": "RSC.2025.G1.1.Ledgerline.OPS01_I3.R3",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#MaraLindqvist",
+     "label": "Mara Lindqvist"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Ledgerline.OPS01_I3.R3"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>_<i>.<r>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Quillmark.CHG01": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Quillmark",
+    "RSC.2025.S1.1.Quillmark",
+    "RSC.2025.G1.1.Quillmark.CHG01"
+   ],
+   "binding": {
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#ChangeManagement",
+     "literal": false,
+     "label": "Change management",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.CHG01",
+     "hidden": true
+    },
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01_Quillmark_DnI",
+     "literal": false,
+     "label": "CHG-01_Quillmark_DnI",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.CHG01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01_Quillmark_DnI",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01_Quillmark_ToE"
+     ]
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.7.9",
+     "literal": false,
+     "label": "BAIT_II.7.9",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.CHG01",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.7.9",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.5",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#MaRisk_AT.7.2.0.3"
+     ]
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01",
+     "literal": false,
+     "label": "CHG-01",
+     "name": "Building, testing and approving changes",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.CHG01",
+     "hidden": false
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark",
+     "literal": false,
+     "label": "Quillmark",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark",
+     "hidden": false
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#TobiahRenner",
+     "label": "Tobiah Renner"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Quillmark.CHG01.678c4cbe-DnI",
+    "RSC.2025.Sn1.1.Quillmark.CHG01.a4be6ec7-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Quillmark.IAM03": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.Quillmark",
+    "RSC.2025.S1.1.Quillmark",
+    "RSC.2025.G1.1.Quillmark.IAM03"
+   ],
+   "binding": {
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.5",
+     "literal": false,
+     "label": "BAIT_II.6.5",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.5",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.6"
+     ]
+    },
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03_Quillmark_DnI",
+     "literal": false,
+     "label": "IAM-03_Quillmark_DnI",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03_Quillmark_DnI",
+      "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03_Quillmark_ToE"
+     ]
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03",
+     "literal": false,
+     "label": "IAM-03",
+     "name": "Periodic recertification of accounts and rights",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03",
+     "hidden": false
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark",
+     "literal": false,
+     "label": "Quillmark",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#AccessToProgramsAndData",
+     "literal": false,
+     "label": "Access to programs and data",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03",
+     "hidden": true
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#TobiahRenner",
+     "label": "Tobiah Renner"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Quillmark.IAM03.7b1d4070-DnI",
+    "RSC.2025.Sn1.1.Quillmark.IAM03.8a44822f-DnI",
+    "RSC.2025.Sn1.1.Quillmark.IAM03.25f90cdc-ToE"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>",
+   "siblings": {
+    "issue": {}
+   }
+  },
+  "RSC.2025.G1.1.Quillmark.IAM03_I1.R1": {
+   "branch": [
+    "G0",
+    "S0",
+    "RSC.G1",
+    "RSC.S1",
+    "RSC.2025.G1.1",
+    "RSC.2025.G1.1.0",
+    "RSC.2025.G1.1.Quillmark.IAM03_I1.R1"
+   ],
+   "binding": {
+    "response": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Response_R1",
+     "literal": false,
+     "label": "Response R-1 (both departments signed the recertification)",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Response",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03_I1.R1",
+     "hidden": false
+    },
+    "requirement": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.5",
+     "literal": false,
+     "label": "BAIT_II.6.5",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/regulation#Reference",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03_I1.R1",
+     "hidden": true,
+     "items": [
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.5",
+      "https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.6"
+     ]
+    },
+    "control": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03",
+     "literal": false,
+     "label": "IAM-03",
+     "name": "Periodic recertification of accounts and rights",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Control",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03_I1.R1",
+     "hidden": false
+    },
+    "cycle": {
+     "item": "2025",
+     "literal": true,
+     "label": "2025",
+     "name": "",
+     "class": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+     "property": "https://w3id.org/OntoGSN/example/n-financials/nf#hasYear",
+     "via": "RSC.2025.G1.1",
+     "hidden": false
+    },
+    "software": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark",
+     "literal": false,
+     "label": "Quillmark",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#SoftwareProduct",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03_I1.R1",
+     "hidden": false
+    },
+    "area": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#AccessToProgramsAndData",
+     "literal": false,
+     "label": "Access to programs and data",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#auditArea",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03_I1.R1",
+     "hidden": true
+    },
+    "issue": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Issue_I1",
+     "literal": false,
+     "label": "Issue I-1 (missing department sign-offs on the Quillmark recertification)",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Issue",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03_I1.R1",
+     "hidden": false
+    },
+    "audit": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#RSCAudit",
+     "literal": false,
+     "label": "RSC audit",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Audit",
+     "property": "",
+     "via": "RSC.G1",
+     "hidden": false
+    },
+    "procedure": {
+     "item": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03_Quillmark_ToE",
+     "literal": false,
+     "label": "IAM-03_Quillmark_ToE",
+     "name": "",
+     "class": "https://w3id.org/OntoGSN/example/n-financials/nf#Procedure",
+     "property": "",
+     "via": "RSC.2025.G1.1.Quillmark.IAM03_I1.R1",
+     "hidden": true
+    }
+   },
+   "owners": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#TobiahRenner",
+     "label": "Tobiah Renner"
+    }
+   ],
+   "solutions": [
+    "RSC.2025.Sn1.1.Quillmark.IAM03_I1.R1"
+   ],
+   "issues": [],
+   "template": "<a>.<cy>.G1.1.<s>.<ct>_<i>.<r>",
+   "siblings": {
+    "issue": {}
+   }
+  }
+ },
+ "artefacts": {
+  "Ev.0cc84623": {
+   "id": "Ev.0cc84623",
+   "label": "access-rights-policy-v3.md",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_0cc84623",
+   "locations": [
+    "files/policies/access-rights-policy-v3.md"
+   ],
+   "created": "2025-02-03T09:12:00",
+   "sha256": "140ebb3690f9952965ee47044ce12b0fb57cfd84848720c608a827898be6b429",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Ines Carvalho",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-policy-read"
+    }
+   ],
+   "items": []
+  },
+  "Ev.f706bcd2": {
+   "id": "Ev.f706bcd2",
+   "label": "provisioning-workflow.yaml",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_f706bcd2",
+   "locations": [
+    "files/repos/gatekeep-config/provisioning-workflow.yaml"
+   ],
+   "created": "2025-02-20T11:30:00",
+   "sha256": "d7a6121eae21f1ad07f82d18475b593e6b8c3a13754617f21fcf2ad10c929df3",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_gatekeep_config",
+    "label": "Azure DevOps repository gatekeep-config (project Core Systems)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Elif Demir",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-config-review"
+    }
+   ],
+   "items": []
+  },
+  "Ev.f3225c62": {
+   "id": "Ev.f3225c62",
+   "label": "gatekeep-access-requests-2025.zip",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_f3225c62",
+   "locations": [
+    "sites/rsc-audit-2025/Gatekeep/IAM-01/ToE/gatekeep-access-requests-2025.zip"
+   ],
+   "created": "2025-10-09T15:45:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Elif Demir",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-access-sample"
+    }
+   ],
+   "items": []
+  },
+  "Ev.736f3c74": {
+   "id": "Ev.736f3c74",
+   "label": "privileged-access-standard.md",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_736f3c74",
+   "locations": [
+    "files/policies/privileged-access-standard.md"
+   ],
+   "created": "2025-02-10T14:30:00",
+   "sha256": "cc327dbf7d315c70e96b959ad3f0aa56afd5d57c32de43588571c1774ab689d1",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Ines Carvalho",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-policy-read"
+    }
+   ],
+   "items": []
+  },
+  "Ev.c7e40a84": {
+   "id": "Ev.c7e40a84",
+   "label": "privileged-roles.yaml",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_c7e40a84",
+   "locations": [
+    "files/repos/gatekeep-config/privileged-roles.yaml"
+   ],
+   "created": "2025-02-12T16:45:00",
+   "sha256": "ac48b31267d835c48fc467370b0979e0f42929f406612473d1e96755be8a7e14",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_gatekeep_config",
+    "label": "Azure DevOps repository gatekeep-config (project Core Systems)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Elif Demir",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-config-review"
+    }
+   ],
+   "items": []
+  },
+  "PrivilegedAccount_Export": {
+   "id": "PrivilegedAccount_Export",
+   "label": "PrivilegedAccount_Export",
+   "desc": "The export of the privileged accounts of Gatekeep as of December 2025: one row per account, as the query generates it from the identity platform ontology. The checks read every row.",
+   "snippet": "account                  | name             | kind              | owner\n-------------------------+------------------+-------------------+--------------\nAccount_gk_admin_01      | gk-admin-01      | Administrator     | Ines Carvalho\nAccount_gk_admin_02      | gk-admin-02      | Administrator     | Elif Demir\nAccount_gk_breakglass    | gk-breakglass    | Emergency account | Ines Carvalho\nAccount_svc_provisioning | svc-provisioning | System account    | Noor Haddad",
+   "table": {
+    "columns": [
+     "account",
+     "name",
+     "kind",
+     "owner"
+    ],
+    "rows": [
+     [
+      "Account_gk_admin_01",
+      "gk-admin-01",
+      "Administrator",
+      "Ines Carvalho"
+     ],
+     [
+      "Account_gk_admin_02",
+      "gk-admin-02",
+      "Administrator",
+      "Elif Demir"
+     ],
+     [
+      "Account_gk_breakglass",
+      "gk-breakglass",
+      "Emergency account",
+      "Ines Carvalho"
+     ],
+     [
+      "Account_svc_provisioning",
+      "svc-provisioning",
+      "System account",
+      "Noor Haddad"
+     ]
+    ],
+    "more": 0
+   },
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-identity",
+    "label": "Identity platform of N Financials (kg/identity, fictional)",
+    "url": "kg/identity",
+    "desc": ""
+   },
+   "mechanisms": [
+    {
+     "role": "generation",
+     "id": "M-privileged-access-accounts"
+    },
+    {
+     "role": "check",
+     "id": "M-privileged-access-approved"
+    },
+    {
+     "role": "check",
+     "id": "M-privileged-access-named-owner"
+    }
+   ],
+   "items": []
+  },
+  "Ev.678c4cbe": {
+   "id": "Ev.678c4cbe",
+   "label": "software-development-policy.md",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_678c4cbe",
+   "locations": [
+    "files/policies/software-development-policy.md"
+   ],
+   "created": "2025-01-20T11:40:00",
+   "sha256": "a5f1b0e9015663d28f94cb8c2a6c6041d1d17854e6a9da135079516b222d1c36",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Mara Lindqvist",
+   "parts": 7,
+   "part_list": [
+    {
+     "id": "Excerpt_678c4cbe_1_2",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_2",
+     "label": "software-development-policy.md#1.2"
+    },
+    {
+     "id": "Excerpt_678c4cbe_1_3",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_3",
+     "label": "software-development-policy.md#1.3"
+    },
+    {
+     "id": "Excerpt_678c4cbe_1_4",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_4",
+     "label": "software-development-policy.md#1.4"
+    },
+    {
+     "id": "Excerpt_678c4cbe_2_1",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_2_1",
+     "label": "software-development-policy.md#2.1"
+    },
+    {
+     "id": "Excerpt_678c4cbe_4_1",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_4_1",
+     "label": "software-development-policy.md#4.1"
+    },
+    {
+     "id": "Excerpt_678c4cbe_4_2",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_4_2",
+     "label": "software-development-policy.md#4.2"
+    },
+    {
+     "id": "Excerpt_678c4cbe_7_1",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_7_1",
+     "label": "software-development-policy.md#7.1"
+    }
+   ],
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-policy-read"
+    },
+    {
+     "role": "check",
+     "id": "M-policy-excerpts-unchanged"
+    }
+   ],
+   "items": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_2",
+     "label": "software-development-policy.md#1.2"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_3",
+     "label": "software-development-policy.md#1.3"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_4",
+     "label": "software-development-policy.md#1.4"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_2_1",
+     "label": "software-development-policy.md#2.1"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_4_1",
+     "label": "software-development-policy.md#4.1"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_4_2",
+     "label": "software-development-policy.md#4.2"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_7_1",
+     "label": "software-development-policy.md#7.1"
+    }
+   ]
+  },
+  "Ev.c82dc2f4": {
+   "id": "Ev.c82dc2f4",
+   "label": "branch-policies.json",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_c82dc2f4",
+   "locations": [
+    "files/repos/ledgerline/.azuredevops/branch-policies.json"
+   ],
+   "created": "2025-11-12T09:40:00",
+   "sha256": "442209ca8202222960430a9219b14cc5bd6d83c4cc66cc918fe9df808a0f0d73",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_ledgerline",
+    "label": "Azure DevOps repository ledgerline (project Core Systems)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Jonas Weir",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-config-review"
+    }
+   ],
+   "items": []
+  },
+  "EvADO.RSC-2025-Ledgerline-CHG01-DnI": {
+   "id": "EvADO.RSC-2025-Ledgerline-CHG01-DnI",
+   "label": "[ledgerline main] Branch policies (Azure DevOps)",
+   "desc": "The branch policies the export wrote into the Azure DevOps ontology for ledgerline/main.",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-ado",
+    "label": "Azure DevOps of N Financials (kg/ado, fictional)",
+    "url": "kg/ado",
+    "desc": ""
+   },
+   "parts": 1,
+   "part_list": [
+    {
+     "id": "Branch_ledgerline_main",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#Branch_ledgerline_main",
+     "label": "Core Systems/ledgerline/main"
+    }
+   ],
+   "mechanisms": [
+    {
+     "role": "retrieval",
+     "id": "M-four-eyes-ledgerline-branch-policies"
+    },
+    {
+     "role": "retrieval",
+     "id": "M-four-eyes-ledgerline-export"
+    },
+    {
+     "role": "check",
+     "id": "M-four-eyes-ledgerline-build-policy"
+    },
+    {
+     "role": "check",
+     "id": "M-four-eyes-ledgerline-reviewer-policy"
+    },
+    {
+     "role": "check",
+     "id": "M-four-eyes-ledgerline-vote-reset"
+    }
+   ],
+   "items": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#Branch_ledgerline_main",
+     "label": "Core Systems/ledgerline/main"
+    }
+   ]
+  },
+  "PullRequest_Export": {
+   "id": "PullRequest_Export",
+   "label": "PullRequest_Export",
+   "desc": "The export of the completed pull requests into ledgerline/main in 2025: one row per pull request, as the query generates it from the Azure DevOps ontology. The checks read every row.",
+   "snippet": "PullRequest      | number | title                                      | date                      | creator         | numReviewers\n-----------------+--------+--------------------------------------------+---------------------------+-----------------+-------------\nPullRequest_1412 | 1412   | Add the rounding rule for quarterly insta… | 2025-02-11T10:15:00+00:00 | Jonas Weir      | 2\nPullRequest_1427 | 1427   | Fix the VAT code mapping for service fees  | 2025-03-26T15:40:00+00:00 | Priya Natarajan | 1\nPullRequest_1435 | 1435   | Show the open balance on the contract sum… | 2025-04-14T08:50:00+00:00 | Noor Haddad     | 1\nPullRequest_1440 | 1440   | Upgrade the posting service to the new ru… | 2025-05-07T09:05:00+00:00 | Leo Brandt      | 2\nPullRequest_1449 | 1449   | Validate the IBAN before a direct debit i… | 2025-06-02T14:12:00+00:00 | Kenji Arai      | 1\nPullRequest_1458 | 1458   | Block contract edits after the month-end … | 2025-06-19T13:30:00+00:00 | Sofia Marchetti | 1\nPullRequest_1463 | 1463   | Hotfix: duplicate instalment on contract … | 2025-07-02T18:20:00+00:00 | Jonas Weir      | 2\nPullRequest_1470 | 1470   | Log every change of a contract's payment … | 2025-08-05T10:40:00+00:00 | Elif Demir      | 2\nPullRequest_1481 | 1481   | Export the audit trail of contract changes | 2025-09-15T11:00:00+00:00 | Elif Demir      | 2\nPullRequest_1489 | 1489   | Raise the timeout of the month-end postin… | 2025-10-21T09:25:00+00:00 | Priya Natarajan | 1",
+   "table": {
+    "columns": [
+     "PullRequest",
+     "number",
+     "title",
+     "date",
+     "creator",
+     "numReviewers"
+    ],
+    "rows": [
+     [
+      "PullRequest_1412",
+      "1412",
+      "Add the rounding rule for quarterly instalments",
+      "2025-02-11T10:15:00+00:00",
+      "Jonas Weir",
+      "2"
+     ],
+     [
+      "PullRequest_1427",
+      "1427",
+      "Fix the VAT code mapping for service fees",
+      "2025-03-26T15:40:00+00:00",
+      "Priya Natarajan",
+      "1"
+     ],
+     [
+      "PullRequest_1435",
+      "1435",
+      "Show the open balance on the contract summary",
+      "2025-04-14T08:50:00+00:00",
+      "Noor Haddad",
+      "1"
+     ],
+     [
+      "PullRequest_1440",
+      "1440",
+      "Upgrade the posting service to the new runtime",
+      "2025-05-07T09:05:00+00:00",
+      "Leo Brandt",
+      "2"
+     ],
+     [
+      "PullRequest_1449",
+      "1449",
+      "Validate the IBAN before a direct debit is set up",
+      "2025-06-02T14:12:00+00:00",
+      "Kenji Arai",
+      "1"
+     ],
+     [
+      "PullRequest_1458",
+      "1458",
+      "Block contract edits after the month-end close",
+      "2025-06-19T13:30:00+00:00",
+      "Sofia Marchetti",
+      "1"
+     ],
+     [
+      "PullRequest_1463",
+      "1463",
+      "Hotfix: duplicate instalment on contract renewal",
+      "2025-07-02T18:20:00+00:00",
+      "Jonas Weir",
+      "2"
+     ],
+     [
+      "PullRequest_1470",
+      "1470",
+      "Log every change of a contract's payment plan",
+      "2025-08-05T10:40:00+00:00",
+      "Elif Demir",
+      "2"
+     ],
+     [
+      "PullRequest_1481",
+      "1481",
+      "Export the audit trail of contract changes",
+      "2025-09-15T11:00:00+00:00",
+      "Elif Demir",
+      "2"
+     ],
+     [
+      "PullRequest_1489",
+      "1489",
+      "Raise the timeout of the month-end posting batch",
+      "2025-10-21T09:25:00+00:00",
+      "Priya Natarajan",
+      "1"
+     ]
+    ],
+    "more": 0
+   },
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-ado",
+    "label": "Azure DevOps of N Financials (kg/ado, fictional)",
+    "url": "kg/ado",
+    "desc": ""
+   },
+   "mechanisms": [
+    {
+     "role": "generation",
+     "id": "M-four-eyes-ledgerline-pull-requests"
+    },
+    {
+     "role": "retrieval",
+     "id": "M-four-eyes-ledgerline-export"
+    },
+    {
+     "role": "check",
+     "id": "M-four-eyes-ledgerline-has-reviewer"
+    },
+    {
+     "role": "check",
+     "id": "M-four-eyes-ledgerline-merged"
+    },
+    {
+     "role": "check",
+     "id": "M-four-eyes-ledgerline-other-reviewer"
+    },
+    {
+     "role": "check",
+     "id": "M-four-eyes-ledgerline-required-vote"
+    },
+    {
+     "role": "check",
+     "id": "M-four-eyes-ledgerline-work-item"
+    }
+   ],
+   "items": []
+  },
+  "Ev.R2": {
+   "id": "Ev.R2",
+   "label": "R-2-ledgerline-review.pdf",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Response_R2",
+   "locations": [
+    "grc/rsc-2025/responses/R-2-ledgerline-review.pdf"
+   ],
+   "created": "2025-11-10T14:45:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-rsc-grc",
+    "label": "GRC tool of N Financials (fictional)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Samuel Achterberg",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-issue-review"
+    }
+   ],
+   "items": []
+  },
+  "EvADO.RSC-2025-Ledgerline-CHG02-DnI": {
+   "id": "EvADO.RSC-2025-Ledgerline-CHG02-DnI",
+   "label": "[ledgerline main] Branch policies behind emergency changes (Azure DevOps)",
+   "desc": "The branch policies of ledgerline/main that the emergency change control rests on, as the export wrote them into the Azure DevOps ontology. Each policy is one part.",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-ado",
+    "label": "Azure DevOps of N Financials (kg/ado, fictional)",
+    "url": "kg/ado",
+    "desc": ""
+   },
+   "parts": 3,
+   "part_list": [
+    {
+     "id": "Policy_101",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_101",
+     "label": "ledgerline/main: Minimum number of reviewers"
+    },
+    {
+     "id": "Policy_102",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_102",
+     "label": "ledgerline/main: Required reviewers"
+    },
+    {
+     "id": "Policy_104",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_104",
+     "label": "ledgerline/main: Work item linking"
+    }
+   ],
+   "mechanisms": [
+    {
+     "role": "retrieval",
+     "id": "M-emergency-changes-branch-policies"
+    },
+    {
+     "role": "retrieval",
+     "id": "M-emergency-changes-export-policies"
+    },
+    {
+     "role": "check",
+     "id": "M-emergency-changes-creator-vote"
+    },
+    {
+     "role": "check",
+     "id": "M-emergency-changes-min-approvers"
+    },
+    {
+     "role": "check",
+     "id": "M-emergency-changes-required-reviewer"
+    },
+    {
+     "role": "check",
+     "id": "M-emergency-changes-work-item-linking"
+    }
+   ],
+   "items": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_101",
+     "label": "ledgerline/main: Minimum number of reviewers"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_102",
+     "label": "ledgerline/main: Required reviewers"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_104",
+     "label": "ledgerline/main: Work item linking"
+    }
+   ]
+  },
+  "Ev.dd8df5f7": {
+   "id": "Ev.dd8df5f7",
+   "label": "ledgerline-emergency-changes-2025.xlsx",
+   "snippet": "pullRequest | title                                      | closed     | workItem | approvedBy     | approved\n------------+--------------------------------------------+------------+----------+----------------+-----------\n1427        | Fix the VAT code mapping for service fees  | 2025-03-27 | 2318     | Mara Lindqvist | 2025-03-28\n1463        | Hotfix: duplicate instalment on contract … | 2025-07-02 | 2349     | Mara Lindqvist | 2025-07-04\n1489        | Raise the timeout of the month-end postin… | 2025-10-21 | 2370     | Asha Okonkwo   | 2025-10-22",
+   "table": {
+    "columns": [
+     "pullRequest",
+     "title",
+     "closed",
+     "workItem",
+     "approvedBy",
+     "approved"
+    ],
+    "rows": [
+     [
+      "1427",
+      "Fix the VAT code mapping for service fees",
+      "2025-03-27",
+      "2318",
+      "Mara Lindqvist",
+      "2025-03-28"
+     ],
+     [
+      "1463",
+      "Hotfix: duplicate instalment on contract renewal",
+      "2025-07-02",
+      "2349",
+      "Mara Lindqvist",
+      "2025-07-04"
+     ],
+     [
+      "1489",
+      "Raise the timeout of the month-end posting batch",
+      "2025-10-21",
+      "2370",
+      "Asha Okonkwo",
+      "2025-10-22"
+     ]
+    ],
+    "more": 0
+   },
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_dd8df5f7",
+   "locations": [
+    "sites/rsc-audit-2025/Ledgerline/CHG-02/ToE/ledgerline-emergency-changes-2025.xlsx"
+   ],
+   "created": "2025-10-23T13:20:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Leo Brandt",
+   "mechanisms": [
+    {
+     "role": "generation",
+     "id": "M-emergency-changes-emergency-list"
+    },
+    {
+     "role": "check",
+     "id": "M-manual-change-records"
+    }
+   ],
+   "items": []
+  },
+  "EvADO.RSC-2025-Ledgerline-CHG02-ToE": {
+   "id": "EvADO.RSC-2025-Ledgerline-CHG02-ToE",
+   "label": "[ledgerline main] Emergency pull requests completed in 2025 (Azure DevOps)",
+   "desc": "The pull requests with the tag \"emergency\" that were completed into ledgerline/main in 2025, as the export wrote them into the Azure DevOps ontology. Each pull request is one part.",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-ado",
+    "label": "Azure DevOps of N Financials (kg/ado, fictional)",
+    "url": "kg/ado",
+    "desc": ""
+   },
+   "parts": 3,
+   "part_list": [
+    {
+     "id": "PullRequest_1427",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427",
+     "label": "Pull Request 1427"
+    },
+    {
+     "id": "PullRequest_1463",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463",
+     "label": "Pull Request 1463"
+    },
+    {
+     "id": "PullRequest_1489",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489",
+     "label": "Pull Request 1489"
+    }
+   ],
+   "mechanisms": [
+    {
+     "role": "retrieval",
+     "id": "M-emergency-changes-export-pull-requests"
+    },
+    {
+     "role": "retrieval",
+     "id": "M-emergency-changes-pull-requests"
+    },
+    {
+     "role": "check",
+     "id": "M-emergency-changes-approved-afterwards"
+    },
+    {
+     "role": "check",
+     "id": "M-emergency-changes-enough-approvals"
+    },
+    {
+     "role": "check",
+     "id": "M-emergency-changes-second-person"
+    },
+    {
+     "role": "check",
+     "id": "M-emergency-changes-work-item"
+    }
+   ],
+   "items": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427",
+     "label": "Pull Request 1427"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463",
+     "label": "Pull Request 1463"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489",
+     "label": "Pull Request 1489"
+    }
+   ]
+  },
+  "Ev.9886304e": {
+   "id": "Ev.9886304e",
+   "label": "roles.py",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_9886304e",
+   "locations": [
+    "files/repos/ledgerline/src/ledgerline/access/roles.py"
+   ],
+   "created": "2025-03-12T10:20:00",
+   "sha256": "52f271ddb691ed7e0b9e5b39544735c7113941aa4bd442bd42b8472d2bef19d7",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_ledgerline",
+    "label": "Azure DevOps repository ledgerline (project Core Systems)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Priya Natarajan",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-config-review"
+    }
+   ],
+   "items": []
+  },
+  "Ev.2acd740c": {
+   "id": "Ev.2acd740c",
+   "label": "ledgerline-new-accounts-2025.xlsx",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_2acd740c",
+   "locations": [
+    "sites/rsc-audit-2025/Ledgerline/IAM-01/ToE/ledgerline-new-accounts-2025.xlsx"
+   ],
+   "created": "2025-10-08T09:30:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Priya Natarajan",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-access-sample"
+    }
+   ],
+   "items": []
+  },
+  "Ev.b91b9fe9": {
+   "id": "Ev.b91b9fe9",
+   "label": "ledgerline-admin-accounts-2025-10.xlsx",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_b91b9fe9",
+   "locations": [
+    "sites/rsc-audit-2025/Ledgerline/IAM-02/ToE/ledgerline-admin-accounts-2025-10.xlsx"
+   ],
+   "created": "2025-10-15T10:10:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Leo Brandt",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-access-sample"
+    }
+   ],
+   "items": []
+  },
+  "Ev.7b1d4070": {
+   "id": "Ev.7b1d4070",
+   "label": "recertification-procedure.md",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_7b1d4070",
+   "locations": [
+    "files/policies/recertification-procedure.md"
+   ],
+   "created": "2025-03-04T10:05:00",
+   "sha256": "09a3fa38597c8ae774ccd1e50745343de6b4a06d142650efac5b0069a4e83f3b",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Tobiah Renner",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-policy-read"
+    }
+   ],
+   "items": []
+  },
+  "Ev.8a44822f": {
+   "id": "Ev.8a44822f",
+   "label": "recertification-campaigns.yaml",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_8a44822f",
+   "locations": [
+    "files/repos/gatekeep-config/recertification-campaigns.yaml"
+   ],
+   "created": "2025-06-30T13:10:00",
+   "sha256": "ae1294139029c6e5408faca0b301a72298cae966794d9984844765ce7b9e21d1",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_gatekeep_config",
+    "label": "Azure DevOps repository gatekeep-config (project Core Systems)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Noor Haddad",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-config-review"
+    }
+   ],
+   "items": []
+  },
+  "Ev.f9872f79": {
+   "id": "Ev.f9872f79",
+   "label": "ledgerline-recertification-h2-2025.pdf",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_f9872f79",
+   "locations": [
+    "sites/rsc-audit-2025/Ledgerline/IAM-03/ToE/ledgerline-recertification-h2-2025.pdf"
+   ],
+   "created": "2025-11-03T14:00:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Sofia Marchetti",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-recert-ledgerline"
+    }
+   ],
+   "items": []
+  },
+  "Ev.58ddbf30": {
+   "id": "Ev.58ddbf30",
+   "label": "month-end-close.yaml",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_58ddbf30",
+   "locations": [
+    "files/repos/ledgerline/jobs/month-end-close.yaml"
+   ],
+   "created": "2025-03-20T08:25:00",
+   "sha256": "e549f7b306539c997b8ce8c1699344f40115835d0dfaeae518c8e2c598bb84b8",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_ledgerline",
+    "label": "Azure DevOps repository ledgerline (project Core Systems)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Kenji Arai",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-config-review"
+    }
+   ],
+   "items": []
+  },
+  "Ev.73bcf02b": {
+   "id": "Ev.73bcf02b",
+   "label": "nightly-posting.yaml",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_73bcf02b",
+   "locations": [
+    "files/repos/ledgerline/jobs/nightly-posting.yaml"
+   ],
+   "created": "2025-04-02T15:05:00",
+   "sha256": "8cab30171bda0b7acbd7ccca2ffa47948d418ba3b5d88f4a042371f11b80de46",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_ledgerline",
+    "label": "Azure DevOps repository ledgerline (project Core Systems)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Kenji Arai",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-config-review"
+    }
+   ],
+   "items": []
+  },
+  "Ev.b0b2ae19": {
+   "id": "Ev.b0b2ae19",
+   "label": "batch-operations-handbook.md",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_b0b2ae19",
+   "locations": [
+    "files/policies/batch-operations-handbook.md"
+   ],
+   "created": "2025-03-18T08:55:00",
+   "sha256": "75ec241a4e45dd3080db4b09d259b9b9fdb125f3cdd9847b3f8de6e034cf479e",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Felix Haldane",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-policy-read"
+    }
+   ],
+   "items": []
+  },
+  "Ev.4fff9ec7": {
+   "id": "Ev.4fff9ec7",
+   "label": "ledgerline-batch-runs-2025.csv",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_4fff9ec7",
+   "locations": [
+    "sites/rsc-audit-2025/Ledgerline/OPS-01/ToE/ledgerline-batch-runs-2025.csv"
+   ],
+   "created": "2025-10-28T17:30:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Kenji Arai",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-change-records"
+    }
+   ],
+   "items": []
+  },
+  "Ev.6eb89275": {
+   "id": "Ev.6eb89275",
+   "label": "ledgerline-job-monitor-2025.png",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_6eb89275",
+   "locations": [
+    "sites/rsc-audit-2025/Ledgerline/OPS-01/ToE/ledgerline-job-monitor-2025.png"
+   ],
+   "created": "2025-10-27T09:05:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Priya Natarajan",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-change-records"
+    }
+   ],
+   "items": []
+  },
+  "EvJOB.RSC-2025-Ledgerline-OPS01-ToE": {
+   "id": "EvJOB.RSC-2025-Ledgerline-OPS01-ToE",
+   "label": "[Ledgerline 2025] Month-end closes (job scheduler export)",
+   "desc": "The month-end closes of Ledgerline, as the retrieval query returns them from the IT operations ontology.",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-operations",
+    "label": "Job scheduler and ticket tool of N Financials (kg/operations, fictional)",
+    "url": "kg/operations",
+    "desc": ""
+   },
+   "parts": 12,
+   "part_list": [
+    {
+     "id": "Run_2025_01",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_01",
+     "label": "Month-end close 2025-01: succeeded"
+    },
+    {
+     "id": "Run_2025_02",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_02",
+     "label": "Month-end close 2025-02: succeeded"
+    },
+    {
+     "id": "Run_2025_03",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_03",
+     "label": "Month-end close 2025-03: failed, incident INC-3112"
+    },
+    {
+     "id": "Run_2025_04",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_04",
+     "label": "Month-end close 2025-04: succeeded"
+    },
+    {
+     "id": "Run_2025_05",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_05",
+     "label": "Month-end close 2025-05: succeeded"
+    },
+    {
+     "id": "Run_2025_06",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_06",
+     "label": "Month-end close 2025-06: succeeded"
+    },
+    {
+     "id": "Run_2025_07",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_07",
+     "label": "Month-end close 2025-07: succeeded"
+    },
+    {
+     "id": "Run_2025_08",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_08",
+     "label": "Month-end close 2025-08: failed, incident INC-3398"
+    },
+    {
+     "id": "Run_2025_09",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_09",
+     "label": "Month-end close 2025-09: succeeded"
+    },
+    {
+     "id": "Run_2025_10",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_10",
+     "label": "Month-end close 2025-10: succeeded"
+    },
+    {
+     "id": "Run_2025_11",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_11",
+     "label": "Month-end close 2025-11: succeeded"
+    },
+    {
+     "id": "Run_2025_12",
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_12",
+     "label": "Month-end close 2025-12: succeeded"
+    }
+   ],
+   "mechanisms": [
+    {
+     "role": "retrieval",
+     "id": "M-batch-runs-loads"
+    },
+    {
+     "role": "check",
+     "id": "M-batch-runs-incident-closed"
+    }
+   ],
+   "items": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_01",
+     "label": "Month-end close 2025-01: succeeded"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_02",
+     "label": "Month-end close 2025-02: succeeded"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_03",
+     "label": "Month-end close 2025-03: failed, incident INC-3112"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_04",
+     "label": "Month-end close 2025-04: succeeded"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_05",
+     "label": "Month-end close 2025-05: succeeded"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_06",
+     "label": "Month-end close 2025-06: succeeded"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_07",
+     "label": "Month-end close 2025-07: succeeded"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_08",
+     "label": "Month-end close 2025-08: failed, incident INC-3398"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_09",
+     "label": "Month-end close 2025-09: succeeded"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_10",
+     "label": "Month-end close 2025-10: succeeded"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_11",
+     "label": "Month-end close 2025-11: succeeded"
+    },
+    {
+     "iri": "https://w3id.org/OntoGSN/example/n-financials/operations#Run_2025_12",
+     "label": "Month-end close 2025-12: succeeded"
+    }
+   ]
+  },
+  "Ev.R3": {
+   "id": "Ev.R3",
+   "label": "R-3-ledgerline-full-year.csv",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Response_R3",
+   "locations": [
+    "grc/rsc-2025/responses/R-3-ledgerline-full-year.csv"
+   ],
+   "created": "2025-11-14T09:15:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-rsc-grc",
+    "label": "GRC tool of N Financials (fictional)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Kenji Arai",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-issue-review"
+    }
+   ],
+   "items": []
+  },
+  "Ev.a4be6ec7": {
+   "id": "Ev.a4be6ec7",
+   "label": "quillmark-change-tickets-2025.xlsx",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_a4be6ec7",
+   "locations": [
+    "sites/rsc-audit-2025/Quillmark/CHG-01/ToE/quillmark-change-tickets-2025.xlsx"
+   ],
+   "created": "2025-10-21T16:05:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Jonas Weir",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-change-records"
+    }
+   ],
+   "items": []
+  },
+  "Ev.25f90cdc": {
+   "id": "Ev.25f90cdc",
+   "label": "quillmark-recertification-2025.xlsx",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#File_25f90cdc",
+   "locations": [
+    "sites/rsc-audit-2025/Quillmark/IAM-03/ToE/quillmark-recertification-2025.xlsx"
+   ],
+   "created": "2025-11-04T09:50:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+    "label": "Audit file exchange of N Financials, RSC 2025",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Noor Haddad",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-recert-quillmark"
+    }
+   ],
+   "items": []
+  },
+  "Ev.R1": {
+   "id": "Ev.R1",
+   "label": "R-1-quillmark-signoffs.pdf",
+   "item": "https://w3id.org/OntoGSN/example/n-financials/nf#Response_R1",
+   "locations": [
+    "grc/rsc-2025/responses/R-1-quillmark-signoffs.pdf"
+   ],
+   "created": "2025-11-26T11:30:00",
+   "storage": {
+    "iri": "https://w3id.org/OntoGSN/example/rsc#Store-rsc-grc",
+    "label": "GRC tool of N Financials (fictional)",
+    "url": "",
+    "desc": ""
+   },
+   "generated_by": "Sofia Marchetti",
+   "mechanisms": [
+    {
+     "role": "check",
+     "id": "M-manual-issue-review"
+    }
+   ],
+   "items": []
+  }
+ },
+ "mechanisms": {
+  "M-manual-policy-read": {
+   "id": "M-manual-policy-read",
+   "kind": "check",
+   "label": "Manual review of the policy text against the control",
+   "desc": "A compliance officer reads each policy, procedure and concept behind a control's design and implementation, and decides whether it describes the control as the requirement asks: who approves, who carries out, what is recorded.",
+   "automated": false,
+   "decides": [
+    "truth"
+   ],
+   "ran": "2026-11-10T10:50:50",
+   "reviewed_by": "Mateo Ruiz",
+   "requires": []
+  },
+  "M-manual-config-review": {
+   "id": "M-manual-config-review",
+   "kind": "check",
+   "label": "Manual review of the code and configuration against the policy",
+   "desc": "A compliance officer reads each code and configuration file behind a control's design and implementation (the role concept, the branch policies, the approval and recertification workflows, the job definitions) and decides whether it does what the policy requires. The file's checksum records the version reviewed.",
+   "automated": false,
+   "decides": [
+    "truth"
+   ],
+   "ran": "2026-11-10T10:50:52",
+   "reviewed_by": "Samuel Achterberg",
+   "requires": []
+  },
+  "M-manual-access-sample": {
+   "id": "M-manual-access-sample",
+   "kind": "check",
+   "label": "Manual review of samples of the account and access records",
+   "desc": "A compliance officer draws a sample from each export of new accounts, access requests and privileged users, and traces every sampled entry to its approval.",
+   "automated": false,
+   "decides": [
+    "truth"
+   ],
+   "ran": "2026-11-10T10:50:50",
+   "reviewed_by": "Samuel Achterberg",
+   "requires": []
+  },
+  "M-manual-recert-ledgerline": {
+   "id": "M-manual-recert-ledgerline",
+   "kind": "check",
+   "label": "Manual check of the recertification sign-offs of Ledgerline",
+   "desc": "The owner of Ledgerline checks that every department signed its part of the recertification, and that the accounts it found were removed or corrected.",
+   "automated": false,
+   "decides": [
+    "truth"
+   ],
+   "ran": "2026-11-10T10:50:51",
+   "reviewed_by": "Mara Lindqvist",
+   "requires": []
+  },
+  "M-manual-recert-quillmark": {
+   "id": "M-manual-recert-quillmark",
+   "kind": "check",
+   "label": "Manual check of the recertification sign-offs of Quillmark",
+   "desc": "The owner of Quillmark checks that every department signed its part of the recertification, and that the accounts it found were removed or corrected.",
+   "automated": false,
+   "decides": [
+    "truth"
+   ],
+   "ran": "2026-11-10T10:50:51",
+   "reviewed_by": "Tobiah Renner",
+   "requires": []
+  },
+  "M-manual-change-records": {
+   "id": "M-manual-change-records",
+   "kind": "check",
+   "label": "Manual review of samples of the change, emergency-change and job records",
+   "desc": "A compliance officer draws a sample from each change, emergency-change and job record, and traces every sampled entry to its request, test, approval and release, or to the handling of its error. For the emergency changes, the sample is drawn from the rows of the query that lists them.",
+   "automated": false,
+   "decides": [
+    "truth"
+   ],
+   "ran": "2026-11-10T10:50:52",
+   "reviewed_by": "Ada Novak",
+   "requires": [
+    {
+     "iri": "https://w3id.org/OntoGSN/example/rsc#M-emergency-changes-emergency-list",
+     "label": "Lists the emergency changes of Ledgerline in 2025 with their approvals afterwards"
+    }
+   ]
+  },
+  "M-manual-issue-review": {
+   "id": "M-manual-issue-review",
+   "kind": "check",
+   "label": "Manual review of each issue and its response",
+   "desc": "A compliance officer reads each issue raised in the audit and the response to it, and accepts the response when it answers the issue in full.",
+   "automated": false,
+   "decides": [
+    "truth"
+   ],
+   "ran": "2026-11-10T10:50:52",
+   "reviewed_by": "Clara Engström",
+   "requires": []
+  },
+  "M-rsc-controls": {
+   "id": "M-rsc-controls",
+   "kind": "generation",
+   "label": "Selects the controls of each year",
+   "desc": "Selects, per audited year, every nf:Control implemented by a procedure with an RSC audit statement: the controls <a>.<cy>.S1.1.<s> argues over.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\n\nSELECT ?year ?control ?control_name (COUNT(DISTINCT ?procedure) AS ?procedures)\nWHERE {\n  ?statement a rdf:Statement ;\n             rdf:subject ?procedure ;\n             nf:hasYear ?year ;\n             nf:refersTo nf:RSCAudit .\n  ?procedure a nf:Procedure .\n  ?control a nf:Control ;\n           nf:implementedBy ?procedure .\n  OPTIONAL { ?control rdfs:label ?control_name . FILTER ( LANG(?control_name) = \"en\" ) }\n}\nGROUP BY ?year ?control ?control_name\nORDER BY ?year ?control\n",
+   "query_file": "instantiation/RQ-RSC-rsc_controls.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-04T18:48:25",
+   "rows": 6,
+   "requires": []
+  },
+  "M-rsc-cycles": {
+   "id": "M-rsc-cycles",
+   "kind": "generation",
+   "label": "Selects the audited years",
+   "desc": "Selects every year an audit statement about a procedure refers to nf:RSCAudit for: the cycles <a>.S1 argues over.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\n\nSELECT ?year ?audit ?audit_label (COUNT(DISTINCT ?procedure) AS ?procedures)\nWHERE {\n  ?statement a rdf:Statement ;\n             rdf:subject ?procedure ;\n             nf:hasYear ?year ;\n             nf:refersTo ?audit .\n  ?procedure a nf:Procedure .\n  ?audit a nf:Audit .\n  FILTER ( ?audit = nf:RSCAudit )\n  OPTIONAL { ?audit rdfs:label ?audit_label . }\n}\nGROUP BY ?year ?audit ?audit_label\nORDER BY ?year\n",
+   "query_file": "instantiation/RQ-RSC-rsc_years.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-04T18:48:25",
+   "rows": 1,
+   "requires": []
+  },
+  "M-rsc-software": {
+   "id": "M-rsc-software",
+   "kind": "generation",
+   "label": "Selects the audited software of each year",
+   "desc": "Selects, per audited year, every system a procedure with an RSC audit statement controls: the software a cycle claim is supported by.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\n\nSELECT ?year ?software ?software_label (COUNT(DISTINCT ?procedure) AS ?procedures)\nWHERE {\n  ?statement a rdf:Statement ;\n             rdf:subject ?procedure ;\n             nf:hasYear ?year ;\n             nf:refersTo nf:RSCAudit .\n  ?procedure a nf:Procedure ;\n             nf:controls ?software .\n  OPTIONAL { ?software rdfs:label ?software_label . FILTER ( LANG(?software_label) = \"en\" ) }\n}\nGROUP BY ?year ?software ?software_label\nORDER BY ?year ?software\n",
+   "query_file": "instantiation/RQ-RSC-rsc_software.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-04T18:48:25",
+   "rows": 3,
+   "requires": []
+  },
+  "M-batch-runs-loads": {
+   "id": "M-batch-runs-loads",
+   "kind": "retrieval",
+   "label": "Selects the month-end closes of Ledgerline in 2025",
+   "desc": "Every month-end close of Ledgerline in 2025, with its status and the incident ticket of a failed run.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX ops: <https://w3id.org/OntoGSN/example/n-financials/operations#>\nPREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?run ?date ?status ?ticket ?label\nWHERE {\n  ?system a ops:System ;\n          rdfs:label ?systemLabel .\n  FILTER ( STR(?systemLabel) = \"Ledgerline\" )\n  ?job ops:jobOf ?system ;\n       rdfs:label ?jobLabel .\n  FILTER ( STR(?jobLabel) = \"month-end close\" )\n  ?run a ops:BatchRun ;\n       ops:runOf ?job ;\n       rdfs:label ?name ;\n       ops:runDate ?date ;\n       ops:status ?status .\n  FILTER ( YEAR(?date) = 2025 )\n  OPTIONAL { ?run ops:incident ?i . ?i rdfs:label ?ticket . }\n  BIND ( CONCAT(STR(?name), \": \", STR(?status),\n                COALESCE(CONCAT(\", incident \", STR(?ticket)), \"\")) AS ?label )\n}\nORDER BY ?date\n",
+   "query_file": "connections/RQ-RSC-batch_runs_loads.rq",
+   "endpoint": "kg/operations",
+   "ran": "2026-12-05T00:16:14",
+   "rows": 12,
+   "requires": []
+  },
+  "M-batch-runs-incident-closed": {
+   "id": "M-batch-runs-incident-closed",
+   "kind": "check",
+   "label": "Each failed month-end close has a closed incident ticket",
+   "desc": "A run that failed has an incident ticket that was closed; a run that succeeded passes.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ops: <https://w3id.org/OntoGSN/example/n-financials/operations#>\nPREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?run ?name ?outcome\nWHERE {\n  ?system a ops:System ;\n          rdfs:label ?systemLabel .\n  FILTER ( STR(?systemLabel) = \"Ledgerline\" )\n  ?job ops:jobOf ?system ;\n       rdfs:label ?jobLabel .\n  FILTER ( STR(?jobLabel) = \"month-end close\" )\n  ?run a ops:BatchRun ;\n       ops:runOf ?job ;\n       rdfs:label ?name ;\n       ops:runDate ?date ;\n       ops:status ?status .\n  FILTER ( YEAR(?date) = 2025 )\n  BIND ( STR(?status) != \"failed\"\n         || EXISTS { ?run ops:incident ?i . ?i a ops:Incident ; ops:closedOn ?closed . }\n         AS ?outcome )\n}\nORDER BY ?outcome ?date\n",
+   "query_file": "connections/RQ-RSC-batch_runs_incident_closed.rq",
+   "endpoint": "kg/operations",
+   "ran": "2026-12-05T00:16:14",
+   "rows": 12,
+   "true": 12,
+   "false": 0,
+   "requires": []
+  },
+  "M-context-summaries-software-products": {
+   "id": "M-context-summaries-software-products",
+   "kind": "generation",
+   "label": "Lists every software product with its owner",
+   "desc": "Every nf:SoftwareProduct in the knowledge graph, with its label and its owner.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?software (SAMPLE(?lbl) AS ?label) (SAMPLE(?own) AS ?owner)\nWHERE {\n  ?software a nf:SoftwareProduct .\n  OPTIONAL { ?software rdfs:label ?l . FILTER ( LANG(?l) = \"en\" ) }\n  BIND ( COALESCE(STR(?l), REPLACE(STR(?software), \"^.*[#/]\", \"\")) AS ?lbl )\n  OPTIONAL { ?software nf:hasOwner ?o . ?o rdfs:label ?own . }\n}\nGROUP BY ?software\nORDER BY ?label\n",
+   "query_file": "connections/RQ-RSC-context_summaries_software_products.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "requires": []
+  },
+  "M-context-summaries-controls": {
+   "id": "M-context-summaries-controls",
+   "kind": "generation",
+   "label": "Lists every control with its id, title and area",
+   "desc": "Every nf:Control in the knowledge graph, with its id, title and area.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?ctrl_id (SAMPLE(?idv) AS ?id) (SAMPLE(?lbl) AS ?label) (SAMPLE(?alb) AS ?area)\nWHERE {\n  ?ctrl_id a nf:Control .\n  OPTIONAL { ?ctrl_id nf:hasRefNum ?ref . }\n  BIND ( COALESCE(STR(?ref), REPLACE(STR(?ctrl_id), \"^.*[#/]\", \"\")) AS ?idv )\n  OPTIONAL { ?ctrl_id rdfs:label ?lbl . FILTER ( LANG(?lbl) = \"en\" ) }\n  OPTIONAL { ?ctrl_id nf:facilitates ?a . ?a rdfs:label ?alb . }\n}\nGROUP BY ?ctrl_id\nORDER BY ?id\n",
+   "query_file": "connections/RQ-RSC-context_summaries_controls.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 6,
+   "requires": []
+  },
+  "M-context-summaries-audits": {
+   "id": "M-context-summaries-audits",
+   "kind": "generation",
+   "label": "Lists the RSC audit statements per year and status, with their reviewers and procedures",
+   "desc": "The RSC audit statements per year, status and Compliance Officer who reviewed them in the GRC tool before the audit, with the procedures they cover, and the external auditors of the audit.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?year ?status ?reviewer\n       (COUNT(DISTINCT ?statement) AS ?statements)\n       (COUNT(DISTINCT ?procedure) AS ?procedures)\n       (GROUP_CONCAT(DISTINCT ?auditor; SEPARATOR=\", \") AS ?auditors)\nWHERE {\n  ?statement a rdf:Statement ;\n             nf:refersTo nf:RSCAudit ;\n             nf:hasYear ?year ;\n             rdf:subject ?procedure .\n  OPTIONAL { ?statement nf:Status ?st . }\n  BIND ( COALESCE(STR(?st), \"(no status)\") AS ?status )\n  OPTIONAL { ?statement nf:validatedBy ?r . ?r rdfs:label ?rl . }\n  BIND ( COALESCE(STR(?rl), \"(nobody)\") AS ?reviewer )\n  OPTIONAL { nf:RSCAudit nf:auditTeam ?team .\n             ?a nf:memberOf ?team ; rdfs:label ?al . BIND ( STR(?al) AS ?auditor ) }\n}\nGROUP BY ?year ?status ?reviewer\nORDER BY ?year ?status ?reviewer\n",
+   "query_file": "connections/RQ-RSC-context_summaries_audits.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "requires": []
+  },
+  "M-context-summaries-audit-matrix": {
+   "id": "M-context-summaries-audit-matrix",
+   "kind": "generation",
+   "label": "Counts, per software and control, the procedures that a file grounds",
+   "desc": "One cell per software product and control: the control's procedures for the product that are grounded by a file, over all its procedures (grounded/procedures). A procedure grounded only by an external tool (the identity platform) shows here as not grounded by a file.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?cycle ?software (SAMPLE(?sw_lbl) AS ?software_label)\n       ?ctrl (SAMPLE(?cid) AS ?control)\n       (COUNT(DISTINCT ?procedure) AS ?procedures)\n       (COUNT(DISTINCT ?grounded) AS ?grounded)\n       (CONCAT(STR(COUNT(DISTINCT ?grounded)), \"/\", STR(COUNT(DISTINCT ?procedure))) AS ?completeness)\nWHERE {\n  ?ctrl a nf:Control ;\n        nf:implementedBy ?procedure .\n  ?procedure a nf:Procedure ;\n             nf:controls ?software .\n  ?statement a rdf:Statement ;\n             rdf:subject ?procedure ;\n             nf:refersTo nf:RSCAudit ;\n             nf:hasYear ?cycle .\n  OPTIONAL { ?software rdfs:label ?l . FILTER ( LANG(?l) = \"en\" ) }\n  BIND ( COALESCE(STR(?l), REPLACE(STR(?software), \"^.*[#/]\", \"\")) AS ?sw_lbl )\n  BIND ( REPLACE(STR(?ctrl), \"^.*[#/]\", \"\") AS ?cid )\n  OPTIONAL { ?procedure nf:groundedBy ?file . ?file a nf:File . BIND ( ?procedure AS ?grounded ) }\n}\nGROUP BY ?cycle ?software ?ctrl\nORDER BY ?cycle ?software_label ?control\n",
+   "query_file": "connections/RQ-RSC-context_summaries_audit_matrix.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 10,
+   "requires": []
+  },
+  "M-context-summaries-software": {
+   "id": "M-context-summaries-software",
+   "kind": "generation",
+   "label": "Reads the software's description",
+   "desc": "The software's description, from the organization and audit ontology.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?software (SAMPLE(?lbl) AS ?software_label) (SAMPLE(?desc) AS ?description)\nWHERE {\n  ?software a nf:SoftwareProduct .\n  OPTIONAL { ?software rdfs:label ?l . FILTER ( LANG(?l) = \"en\" ) }\n  BIND ( COALESCE(STR(?l), REPLACE(STR(?software), \"^.*[#/]\", \"\")) AS ?lbl )\n  OPTIONAL { ?software nf:description ?desc . }\n}\nGROUP BY ?software\nORDER BY ?software_label\n",
+   "query_file": "connections/RQ-RSC-context_summaries_software.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "requires": []
+  },
+  "M-context-summaries-software-controls": {
+   "id": "M-context-summaries-software-controls",
+   "kind": "generation",
+   "label": "Lists the software's controls with their area, tests and number of files",
+   "desc": "One row per control a procedure for the software implements: the control, its title, its area, the tests its procedures are for, and how many files ground them.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?software (SAMPLE(?cid) AS ?control) (SAMPLE(?name) AS ?control_name)\n       (SAMPLE(?area_lbl) AS ?area)\n       (GROUP_CONCAT(DISTINCT ?test_lbl; separator=\", \") AS ?tests)\n       (COUNT(DISTINCT ?file) AS ?files)\nWHERE {\n  ?ctrl a nf:Control ;\n        nf:implementedBy ?procedure .\n  ?procedure a nf:Procedure ;\n             nf:controls ?software ;\n             nf:facilitates ?test .\n  ?test a nf:auditType ; rdfs:label ?tl .\n  ?statement a rdf:Statement ;\n             rdf:subject ?procedure ;\n             nf:refersTo nf:RSCAudit .\n  BIND ( REPLACE(STR(?ctrl), \"^.*[#/]\", \"\") AS ?cid )\n  OPTIONAL { ?ctrl rdfs:label ?name . FILTER ( LANG(?name) = \"en\" ) }\n  OPTIONAL { ?ctrl nf:facilitates ?a . ?a rdfs:label ?area_lbl . }\n  BIND ( STR(?tl) AS ?test_lbl )\n  OPTIONAL { ?procedure nf:groundedBy ?file . ?file a nf:File . }\n}\nGROUP BY ?software ?ctrl\nORDER BY ?software ?control\n",
+   "query_file": "connections/RQ-RSC-context_summaries_software_controls.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 10,
+   "requires": []
+  },
+  "M-context-summaries-control": {
+   "id": "M-context-summaries-control",
+   "kind": "generation",
+   "label": "Lists the control's description and what can ground it",
+   "desc": "The control's title and id, its description, and what it can be grounded by: first the documents behind its design and implementation, then the system reports behind its test of effectiveness.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?control ?id ?ctrl_label ?description ?grounding\nWHERE {\n  ?control a nf:Control .\n  OPTIONAL { ?control nf:hasRefNum ?ref . }\n  BIND ( COALESCE(STR(?ref), REPLACE(STR(?control), \"^.*[#/]\", \"\")) AS ?id )\n  OPTIONAL { ?control rdfs:label ?ctrl_label . FILTER ( LANG(?ctrl_label) = \"en\" ) }\n  OPTIONAL { ?control nf:description ?description . }\n  ?control nf:canBeGroundedBy ?g .\n  BIND ( STR(?g) AS ?grounding )\n}\nORDER BY ?control ?grounding\n",
+   "query_file": "connections/RQ-RSC-context_summaries_control.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 12,
+   "requires": []
+  },
+  "M-context-summaries-issues": {
+   "id": "M-context-summaries-issues",
+   "kind": "generation",
+   "label": "Lists every issue of the audit with its target, response and acceptance",
+   "desc": "Every issue raised in the audit: what it was raised against, who raised it, the response, who made it, and the compliance officer who accepted it.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?issue ?against ?raised_by ?response ?responded_by ?accepted_by\nWHERE {\n  ?i a nf:Issue ; rdfs:label ?il ; nf:raisedAgainst ?p ; nf:raisedBy ?rb .\n  BIND ( STR(?il) AS ?issue )\n  ?p rdfs:label ?pl .\n  ?i nf:targetKind ?k . ?k rdfs:label ?kl .\n  BIND ( CONCAT(STR(?pl), \": \", STR(?kl)) AS ?against )\n  ?rb rdfs:label ?rbl . BIND ( STR(?rbl) AS ?raised_by )\n  OPTIONAL {\n    ?r nf:responds ?i ; rdfs:label ?rl .\n    BIND ( STR(?rl) AS ?response )\n    OPTIONAL { ?r nf:createdBy ?c . ?c rdfs:label ?cl . BIND ( STR(?cl) AS ?responded_by ) }\n    OPTIONAL { ?r nf:acceptedBy ?a . ?a rdfs:label ?al . BIND ( STR(?al) AS ?accepted_by ) }\n  }\n}\nORDER BY ?issue\n",
+   "query_file": "connections/RQ-RSC-context_summaries_issues.rq",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "requires": []
+  },
+  "M-emergency-changes-export-policies": {
+   "id": "M-emergency-changes-export-policies",
+   "kind": "retrieval",
+   "label": "PowerShell export of the branch policies into the Azure DevOps ontology",
+   "desc": "A PowerShell script reads the policy configurations of every repository and branch from the Azure DevOps REST API. The rows are then written into the Azure DevOps ontology. The script is not part of the ontology. Its file is files/scripts/Export-BranchPolicies.ps1.",
+   "automated": true,
+   "decides": [],
+   "path": "files/scripts/Export-BranchPolicies.ps1",
+   "requires": []
+  },
+  "M-emergency-changes-branch-policies": {
+   "id": "M-emergency-changes-branch-policies",
+   "kind": "retrieval",
+   "label": "Selects the branch policies of ledgerline/main that the control rests on",
+   "desc": "The minimum-reviewers, required-reviewers and work-item-linking policies implemented in ledgerline/main, one row per policy with whether it is enabled and blocking, and the settings that the checks read. Each row is one part.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?Policy ?label ?text\nWHERE {\n  ?Policy a ado:ADOPolicy ;\n          ado:hasType ?type ;\n          ado:enabled ?enabled ;\n          ado:blocking ?blocking ;\n          ado:implementedIn ado:Branch_ledgerline_main .\n  FILTER ( ?type IN ( ado:PolicyType_MinimumNumberOfReviewers,\n                      ado:PolicyType_RequiredReviewers,\n                      ado:PolicyType_WorkItemLinking ) )\n  ?type rdfs:label ?policyType .\n  OPTIONAL { ?Policy ado:numMinApprovers ?numMinApprovers . }\n  OPTIONAL { ?Policy ado:creatorVoteCounts ?creatorVoteCounts . }\n  OPTIONAL { ?Policy ado:hasRequiredReviewer ?reviewerIRI . ?reviewerIRI rdfs:label ?reviewer . }\n  BIND ( CONCAT(\"ledgerline/main: \", STR(?policyType)) AS ?label )\n  BIND ( CONCAT(IF(?enabled, \"enabled\", \"not enabled\"), \", \",\n                IF(?blocking, \"blocking\", \"not blocking\"),\n                COALESCE(CONCAT(\"\\nnumMinApprovers: \", STR(?numMinApprovers)), \"\"),\n                COALESCE(CONCAT(\"\\ncreatorVoteCounts: \", STR(?creatorVoteCounts)), \"\"),\n                COALESCE(CONCAT(\"\\nhasRequiredReviewer: \", STR(?reviewer)), \"\"))\n         AS ?text )\n}\nORDER BY ?label\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_branch_policies.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "requires": []
+  },
+  "M-emergency-changes-min-approvers": {
+   "id": "M-emergency-changes-min-approvers",
+   "kind": "check",
+   "label": "ledgerline/main blocks a merge until at least one reviewer approves",
+   "desc": "The \"Minimum number of reviewers\" policy is enabled and blocking, and asks for at least one approver.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?Policy ?outcome\nWHERE {\n  ?Policy a ado:ADOPolicy ;\n          ado:hasType ado:PolicyType_MinimumNumberOfReviewers ;\n          ado:implementedIn ado:Branch_ledgerline_main ;\n          ado:enabled ?enabled ;\n          ado:blocking ?blocking ;\n          ado:numMinApprovers ?numMinApprovers .\n  BIND ( ?enabled && ?blocking && ?numMinApprovers >= 1 AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_min_approvers.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 1,
+   "true": 1,
+   "false": 0,
+   "requires": []
+  },
+  "M-emergency-changes-creator-vote": {
+   "id": "M-emergency-changes-creator-vote",
+   "kind": "check",
+   "label": "On ledgerline/main, the vote of the author does not count",
+   "desc": "The \"Minimum number of reviewers\" policy does not count the vote of the creator of the pull request, so the approver is a second person.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?Policy ?outcome\nWHERE {\n  ?Policy a ado:ADOPolicy ;\n          ado:hasType ado:PolicyType_MinimumNumberOfReviewers ;\n          ado:implementedIn ado:Branch_ledgerline_main ;\n          ado:creatorVoteCounts ?creatorVoteCounts .\n  BIND ( !?creatorVoteCounts AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_creator_vote.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 1,
+   "true": 1,
+   "false": 0,
+   "requires": []
+  },
+  "M-emergency-changes-required-reviewer": {
+   "id": "M-emergency-changes-required-reviewer",
+   "kind": "check",
+   "label": "ledgerline/main adds a required reviewer to every pull request",
+   "desc": "The \"Required reviewers\" policy is enabled and blocking, and names a reviewer. Azure DevOps notifies that reviewer of every pull request, also of an emergency change.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?Policy ?outcome\nWHERE {\n  ?Policy a ado:ADOPolicy ;\n          ado:hasType ado:PolicyType_RequiredReviewers ;\n          ado:implementedIn ado:Branch_ledgerline_main ;\n          ado:enabled ?enabled ;\n          ado:blocking ?blocking .\n  OPTIONAL { ?Policy ado:hasRequiredReviewer ?reviewer . }\n  BIND ( ?enabled && ?blocking && BOUND(?reviewer) AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_required_reviewer.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 1,
+   "true": 1,
+   "false": 0,
+   "requires": []
+  },
+  "M-emergency-changes-work-item-linking": {
+   "id": "M-emergency-changes-work-item-linking",
+   "kind": "check",
+   "label": "ledgerline/main blocks a merge that is not linked to a work item",
+   "desc": "The \"Work item linking\" policy is enabled and blocking, so every change carries the work item that documents it.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?Policy ?outcome\nWHERE {\n  ?Policy a ado:ADOPolicy ;\n          ado:hasType ado:PolicyType_WorkItemLinking ;\n          ado:implementedIn ado:Branch_ledgerline_main ;\n          ado:enabled ?enabled ;\n          ado:blocking ?blocking .\n  BIND ( ?enabled && ?blocking AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_work_item_linking.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 1,
+   "true": 1,
+   "false": 0,
+   "requires": []
+  },
+  "M-emergency-changes-export-pull-requests": {
+   "id": "M-emergency-changes-export-pull-requests",
+   "kind": "retrieval",
+   "label": "PowerShell export of the pull requests into the Azure DevOps ontology",
+   "desc": "A PowerShell script reads the pull requests of every repository from the Azure DevOps REST API, with their reviewers, votes, merges and work items. The rows are then written into the Azure DevOps ontology. The script is not part of the ontology. Its file is files/scripts/Export-PullRequests.ps1.",
+   "automated": true,
+   "decides": [],
+   "path": "files/scripts/Export-PullRequests.ps1",
+   "requires": []
+  },
+  "M-emergency-changes-pull-requests": {
+   "id": "M-emergency-changes-pull-requests",
+   "kind": "retrieval",
+   "label": "Selects the emergency pull requests completed into ledgerline/main in 2025",
+   "desc": "The pull requests with the tag \"emergency\" that were completed into ledgerline/main in 2025, one row each with its title, source branch, creator and closing date. Each row is one part.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?PullRequest ?label ?text\nWHERE {\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:hasTag \"emergency\" ;\n               rdfs:label ?label ;\n               ado:targetBranch ado:Branch_ledgerline_main ;\n               ado:sourceBranch ?sourceIRI ;\n               ado:hasStatus ?status ;\n               ado:closedOn ?closedOn ;\n               ado:title ?title ;\n               ado:createdBy ?creatorIRI .\n  FILTER ( STR(?status) = \"completed\" && YEAR(?closedOn) = 2025 )\n  ?sourceIRI rdfs:label ?source .\n  ?creatorIRI rdfs:label ?creator .\n  BIND ( CONCAT(STR(?title),\n                \"\\nsourceBranch: \", STR(?source),\n                \"\\ncreatedBy: \", STR(?creator),\n                \"\\nclosedOn: \", STR(?closedOn))\n         AS ?text )\n}\nORDER BY ?closedOn\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_pull_requests.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "requires": []
+  },
+  "M-emergency-changes-enough-approvals": {
+   "id": "M-emergency-changes-enough-approvals",
+   "kind": "check",
+   "label": "Each emergency pull request has the approvals that the branch policy asks for",
+   "desc": "The approvals of the pull request (numApproved plus numApprovedWSuggestions) are at least the numMinApprovers of the branch policy.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?PullRequest ?numMinApprovers ?numTotalApproved ?outcome\nWHERE {\n  ?policy a ado:ADOPolicy ;\n          ado:numMinApprovers ?numMinApprovers ;\n          ado:implementedIn ado:Branch_ledgerline_main .\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:hasTag \"emergency\" ;\n               ado:targetBranch ado:Branch_ledgerline_main ;\n               ado:hasStatus ?status ;\n               ado:closedOn ?closedOn ;\n               ado:numApproved ?numApproved ;\n               ado:numApprovedWSuggestions ?numApprovedWSuggestions .\n  FILTER ( STR(?status) = \"completed\" && YEAR(?closedOn) = 2025 )\n  BIND ( ?numApproved + ?numApprovedWSuggestions AS ?numTotalApproved )\n  BIND ( ?numMinApprovers <= ?numTotalApproved AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_enough_approvals.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "true": 3,
+   "false": 0,
+   "requires": []
+  },
+  "M-emergency-changes-second-person": {
+   "id": "M-emergency-changes-second-person",
+   "kind": "check",
+   "label": "Each emergency pull request was approved by a person other than its author",
+   "desc": "A vote on the pull request approves it and comes from a person who is not its creator.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?PullRequest ?outcome\nWHERE {\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:hasTag \"emergency\" ;\n               ado:targetBranch ado:Branch_ledgerline_main ;\n               ado:hasStatus ?status ;\n               ado:closedOn ?closedOn ;\n               ado:createdBy ?creator .\n  FILTER ( STR(?status) = \"completed\" && YEAR(?closedOn) = 2025 )\n  BIND ( EXISTS {\n           ?PullRequest ado:hasVote ?vote .\n           ?vote ado:votedBy ?voter ;\n                 ado:voteValue ?voteValue .\n           FILTER ( ?voter != ?creator && STRSTARTS(STR(?voteValue), \"Approved\") )\n         } AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_second_person.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "true": 3,
+   "false": 0,
+   "requires": []
+  },
+  "M-emergency-changes-work-item": {
+   "id": "M-emergency-changes-work-item",
+   "kind": "check",
+   "label": "Each emergency pull request is linked to a work item",
+   "desc": "The pull request is linked to a work item: the record of what was changed, why, and who took part.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?PullRequest ?outcome\nWHERE {\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:hasTag \"emergency\" ;\n               ado:targetBranch ado:Branch_ledgerline_main ;\n               ado:hasStatus ?status ;\n               ado:closedOn ?closedOn .\n  FILTER ( STR(?status) = \"completed\" && YEAR(?closedOn) = 2025 )\n  BIND ( EXISTS { ?PullRequest ado:relatedTo ?workItem . ?workItem a ado:ADOWorkItem } AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_work_item.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "true": 3,
+   "false": 0,
+   "requires": []
+  },
+  "M-emergency-changes-approved-afterwards": {
+   "id": "M-emergency-changes-approved-afterwards",
+   "kind": "check",
+   "label": "Each emergency pull request was approved afterwards by an emergency change approver",
+   "desc": "The work item of the pull request was closed by a member of the group Emergency Change Approvers who is not the creator of the pull request, and not before the pull request was completed.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?PullRequest ?outcome\nWHERE {\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:hasTag \"emergency\" ;\n               ado:targetBranch ado:Branch_ledgerline_main ;\n               ado:closedOn ?closedOn ;\n               ado:createdBy ?creator .\n  FILTER ( YEAR(?closedOn) = 2025 )\n  BIND ( EXISTS {\n           ?PullRequest ado:relatedTo ?workItem .\n           ?workItem ado:closedBy ?approver ;\n                     ado:closedOn ?approvedOn .\n           ?approver ado:memberOf ado:Person_EmergencyChangeApprovers .\n           FILTER ( ?approver != ?creator && ?approvedOn >= ?closedOn )\n         } AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_approved_afterwards.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "true": 3,
+   "false": 0,
+   "requires": []
+  },
+  "M-emergency-changes-emergency-list": {
+   "id": "M-emergency-changes-emergency-list",
+   "kind": "generation",
+   "label": "Lists the emergency changes of Ledgerline in 2025 with their approvals afterwards",
+   "desc": "The pull requests with the tag \"emergency\" that were completed into ledgerline/main in 2025, one row each with its work item, and who closed the work item afterwards and when. The rows are the content of the list ledgerline-emergency-changes-2025.xlsx. The manual review draws its sample from them.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?pullRequest ?title ?closed ?workItem ?approvedBy ?approved\nWHERE {\n  ?pullRequestIRI a ado:ADOPullRequest ;\n                  ado:hasTag \"emergency\" ;\n                  ado:targetBranch ado:Branch_ledgerline_main ;\n                  ado:pullRequestId ?pullRequest ;\n                  ado:title ?title ;\n                  ado:closedOn ?closedOn .\n  FILTER ( YEAR(?closedOn) = 2025 )\n  BIND ( SUBSTR(STR(?closedOn), 1, 10) AS ?closed )\n  OPTIONAL {\n    ?pullRequestIRI ado:relatedTo ?workItemIRI .\n    ?workItemIRI a ado:ADOWorkItem ;\n                 ado:workItemId ?workItem .\n    OPTIONAL {\n      ?workItemIRI ado:closedBy ?approverIRI ;\n                   ado:closedOn ?approvedOn .\n      ?approverIRI rdfs:label ?approvedBy .\n      BIND ( SUBSTR(STR(?approvedOn), 1, 10) AS ?approved )\n    }\n  }\n}\nORDER BY ?closedOn\n",
+   "query_file": "connections/RQ-RSC-emergency_changes_emergency_list.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:15",
+   "rows": 3,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-export": {
+   "id": "M-four-eyes-ledgerline-export",
+   "kind": "retrieval",
+   "label": "PowerShell export of the Azure DevOps data into the Azure DevOps ontology",
+   "desc": "A PowerShell script reads the Azure DevOps REST API and writes the projects, repositories, branches, branch policies, pull requests, votes, merges, commits and work items into the Azure DevOps ontology. The script is not part of the ontology. Its file is Run-AllExports.ps1.",
+   "automated": true,
+   "decides": [],
+   "path": "Run-AllExports.ps1",
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-pull-requests": {
+   "id": "M-four-eyes-ledgerline-pull-requests",
+   "kind": "generation",
+   "label": "Selects the completed pull requests into ledgerline/main in 2025",
+   "desc": "The pull requests completed into the main (or master) branch of the ledgerline repository in 2025, one row each with its number, title, date, creator and number of reviewers. The rows are the artefact PullRequest_Export. The checks read every row, and each pull request a check answers FALSE for raises an issue of its own.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?PullRequest ?number ?title ?date ?creator ?numReviewers\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:targetBranch ?Branch ;\n               ado:hasStatus ?status ;\n               ado:hasDate ?date .\n  FILTER ( STR(?status) = \"completed\" )\n  FILTER ( YEAR(?date) = 2025 )\n  OPTIONAL { ?PullRequest ado:title ?title . }\n  OPTIONAL { ?PullRequest ado:createdBy ?c . ?c rdfs:label ?creator . }\n  OPTIONAL { ?PullRequest ado:numReviewers ?numReviewers . }\n  OPTIONAL { ?PullRequest ado:pullRequestId ?number . }\n}\nORDER BY ?date\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_pull_requests.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 10,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-has-reviewer": {
+   "id": "M-four-eyes-ledgerline-has-reviewer",
+   "kind": "check",
+   "label": "Each pull request had at least one reviewer",
+   "desc": "The pull request records at least one reviewer (ado:numReviewers > 0).",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?PullRequest ?title ?numReviewers ?outcome\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:targetBranch ?Branch ;\n               ado:hasStatus ?status ;\n               ado:hasDate ?date .\n  FILTER ( STR(?status) = \"completed\" )\n  FILTER ( YEAR(?date) = 2025 )\n  OPTIONAL { ?PullRequest ado:title ?title . }\n  OPTIONAL { ?PullRequest ado:numReviewers ?n . }\n  BIND ( COALESCE(?n, 0) AS ?numReviewers )\n  BIND ( ?numReviewers > 0 AS ?outcome )\n}\nORDER BY ?outcome ?PullRequest\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_has_reviewer.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 10,
+   "true": 10,
+   "false": 0,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-other-reviewer": {
+   "id": "M-four-eyes-ledgerline-other-reviewer",
+   "kind": "check",
+   "label": "Each pull request was reviewed by someone other than its creator",
+   "desc": "A reviewer of the pull request exists who is not its creator.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?PullRequest ?title ?Creator ?outcome\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:targetBranch ?Branch ;\n               ado:hasStatus ?status ;\n               ado:hasDate ?date .\n  FILTER ( STR(?status) = \"completed\" )\n  FILTER ( YEAR(?date) = 2025 )\n  OPTIONAL { ?PullRequest ado:title ?title . }\n  ?PullRequest ado:createdBy ?Creator .\n  BIND ( EXISTS { ?PullRequest ado:reviewedBy ?Reviewer . FILTER ( ?Reviewer != ?Creator ) } AS ?outcome )\n}\nORDER BY ?outcome ?PullRequest\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_other_reviewer.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 10,
+   "true": 10,
+   "false": 0,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-required-vote": {
+   "id": "M-four-eyes-ledgerline-required-vote",
+   "kind": "check",
+   "label": "Each pull request carries a vote by a required reviewer",
+   "desc": "A vote on the pull request comes from a reviewer the required-reviewers policy added (ado:isRequired true).",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?PullRequest ?title ?outcome\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:targetBranch ?Branch ;\n               ado:hasStatus ?status ;\n               ado:hasDate ?date .\n  FILTER ( STR(?status) = \"completed\" )\n  FILTER ( YEAR(?date) = 2025 )\n  OPTIONAL { ?PullRequest ado:title ?title . }\n  BIND ( EXISTS { ?PullRequest ado:hasVote ?Vote . ?Vote ado:isRequired true . } AS ?outcome )\n}\nORDER BY ?outcome ?PullRequest\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_required_vote.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 10,
+   "true": 10,
+   "false": 0,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-merged": {
+   "id": "M-four-eyes-ledgerline-merged",
+   "kind": "check",
+   "label": "Each pull request reached main through a successful merge",
+   "desc": "The pull request has a merge that succeeded, with its source, target and resulting commits.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?PullRequest ?title ?merge ?outcome\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:targetBranch ?Branch ;\n               ado:hasStatus ?status ;\n               ado:hasDate ?date .\n  FILTER ( STR(?status) = \"completed\" )\n  FILTER ( YEAR(?date) = 2025 )\n  OPTIONAL { ?PullRequest ado:title ?title . }\n  OPTIONAL { ?PullRequest ado:relatedToMerge ?m . ?m rdfs:label ?merge . }\n  BIND ( EXISTS {\n           ?PullRequest ado:relatedToMerge ?Merge .\n           ?Merge a ado:ADOMerge ;\n                  ado:hasStatus ?ms ;\n                  ado:mergeSourceCommit ?src ;\n                  ado:mergeTargetCommit ?tgt ;\n                  ado:resultingMergeCommit ?res .\n           FILTER ( STR(?ms) = \"succeeded\" )\n         } AS ?outcome )\n}\nORDER BY ?outcome ?PullRequest\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_merged.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 10,
+   "true": 10,
+   "false": 0,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-work-item": {
+   "id": "M-four-eyes-ledgerline-work-item",
+   "kind": "check",
+   "label": "Each pull request is linked to a work item",
+   "desc": "The pull request is linked to a work item: the change request or the bug it implements.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?PullRequest ?title ?workItem ?outcome\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  ?PullRequest a ado:ADOPullRequest ;\n               ado:targetBranch ?Branch ;\n               ado:hasStatus ?status ;\n               ado:hasDate ?date .\n  FILTER ( STR(?status) = \"completed\" )\n  FILTER ( YEAR(?date) = 2025 )\n  OPTIONAL { ?PullRequest ado:title ?title . }\n  OPTIONAL { ?PullRequest ado:relatedTo ?w . ?w a ado:ADOWorkItem ; rdfs:label ?workItem . }\n  BIND ( EXISTS { ?PullRequest ado:relatedTo ?WorkItem . ?WorkItem a ado:ADOWorkItem . } AS ?outcome )\n}\nORDER BY ?outcome ?PullRequest\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_work_item.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 10,
+   "true": 10,
+   "false": 0,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-branch-policies": {
+   "id": "M-four-eyes-ledgerline-branch-policies",
+   "kind": "retrieval",
+   "label": "Selects the branch policies of ledgerline/main",
+   "desc": "The branch policies implemented in ledgerline/main, one line per policy with whether it is enabled and blocking, and its main settings.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?Branch ?branch (GROUP_CONCAT(DISTINCT ?policy; SEPARATOR=\"; \") AS ?policies)\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  OPTIONAL { ?Repo ado:hasProject ?Project . ?Project rdfs:label ?projectLabel . }\n  BIND ( CONCAT(COALESCE(CONCAT(STR(?projectLabel), \"/\"), \"\"), STR(?repoLabel), \"/\", STR(?branchLabel)) AS ?branch )\n  OPTIONAL {\n    ?policyIRI a ado:ADOPolicy ;\n               ado:implementedIn ?Branch ;\n               ado:hasType ?policyTypeIRI ;\n               ado:enabled ?enabled ;\n               ado:blocking ?blocking .\n    ?policyTypeIRI rdfs:label ?policyType .\n    OPTIONAL { ?policyIRI ado:numMinApprovers ?minApprovers . }\n    OPTIONAL { ?policyIRI ado:creatorVoteCounts ?creatorVoteCounts . }\n    OPTIONAL { ?policyIRI ado:resetOnSrcPush ?reset . }\n    OPTIONAL { ?policyIRI ado:relatedTo ?bd . ?bd a ado:ADOBuildDefinition ; rdfs:label ?build . }\n    BIND ( CONCAT(STR(?policyType), \": \",\n                  IF(?enabled, \"enabled\", \"disabled\"), \", \",\n                  IF(?blocking, \"blocking\", \"not blocking\"),\n                  COALESCE(CONCAT(\", min approvers \", STR(?minApprovers)), \"\"),\n                  COALESCE(CONCAT(\", creator vote counts \", STR(?creatorVoteCounts)), \"\"),\n                  COALESCE(CONCAT(\", votes reset on push \", STR(?reset)), \"\"),\n                  COALESCE(CONCAT(\", build \", STR(?build)), \"\"))\n           AS ?policy )\n  }\n}\nGROUP BY ?Branch ?branch\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_branch_policies.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 1,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-reviewer-policy": {
+   "id": "M-four-eyes-ledgerline-reviewer-policy",
+   "kind": "check",
+   "label": "ledgerline/main blocks a merge until a reviewer other than the author approves",
+   "desc": "The branch has an enabled, blocking \"Minimum number of reviewers\" policy with at least one approver, and the creator's own vote does not count.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?Branch ?branch ?outcome\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  OPTIONAL { ?Repo ado:hasProject ?Project . ?Project rdfs:label ?projectLabel . }\n  BIND ( CONCAT(COALESCE(CONCAT(STR(?projectLabel), \"/\"), \"\"), STR(?repoLabel), \"/\", STR(?branchLabel)) AS ?branch )\n  BIND ( EXISTS {\n           ?policy a ado:ADOPolicy ;\n                   ado:implementedIn ?Branch ;\n                   ado:hasType ?type ;\n                   ado:enabled true ;\n                   ado:blocking true ;\n                   ado:numMinApprovers ?minApprovers .\n           ?type rdfs:label ?typeLabel .\n           FILTER ( STR(?typeLabel) = \"Minimum number of reviewers\" && ?minApprovers >= 1 )\n           OPTIONAL { ?policy ado:creatorVoteCounts ?creatorVoteCounts . }\n           FILTER ( !BOUND(?creatorVoteCounts) || ?creatorVoteCounts = false )\n         } AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_reviewer_policy.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 1,
+   "true": 1,
+   "false": 0,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-build-policy": {
+   "id": "M-four-eyes-ledgerline-build-policy",
+   "kind": "check",
+   "label": "ledgerline/main merges nothing without a passing build",
+   "desc": "The branch has an enabled, blocking \"Build\" policy tied to a build definition.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?Branch ?branch ?build ?outcome\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  OPTIONAL { ?Repo ado:hasProject ?Project . ?Project rdfs:label ?projectLabel . }\n  BIND ( CONCAT(COALESCE(CONCAT(STR(?projectLabel), \"/\"), \"\"), STR(?repoLabel), \"/\", STR(?branchLabel)) AS ?branch )\n  OPTIONAL {\n    ?p ado:implementedIn ?Branch ; ado:hasType ?t ; ado:relatedTo ?bd .\n    ?t rdfs:label ?tl . FILTER ( STR(?tl) = \"Build\" )\n    ?bd rdfs:label ?build .\n  }\n  BIND ( EXISTS {\n           ?policy a ado:ADOPolicy ;\n                   ado:implementedIn ?Branch ;\n                   ado:hasType ?type ;\n                   ado:enabled true ;\n                   ado:blocking true ;\n                   ado:relatedTo ?def .\n           ?def a ado:ADOBuildDefinition .\n           ?type rdfs:label ?typeLabel .\n           FILTER ( STR(?typeLabel) = \"Build\" )\n         } AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_build_policy.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 1,
+   "true": 1,
+   "false": 0,
+   "requires": []
+  },
+  "M-four-eyes-ledgerline-vote-reset": {
+   "id": "M-four-eyes-ledgerline-vote-reset",
+   "kind": "check",
+   "label": "ledgerline/main resets the approvals when new changes are pushed",
+   "desc": "The \"Minimum number of reviewers\" policy of the branch resets the votes on every push, so an approval covers the code that is merged.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?Branch ?branch ?outcome\nWHERE {\n  ?Repo a ado:ADORepository ;\n        rdfs:label ?repoLabel .\n  FILTER ( STR(?repoLabel) = \"ledgerline\" )\n  ?Branch a ado:ADOBranch ;\n          ado:hasRepository ?Repo ;\n          rdfs:label ?branchLabel .\n  FILTER ( STR(?branchLabel) IN (\"main\", \"master\") )\n  OPTIONAL { ?Repo ado:hasProject ?Project . ?Project rdfs:label ?projectLabel . }\n  BIND ( CONCAT(COALESCE(CONCAT(STR(?projectLabel), \"/\"), \"\"), STR(?repoLabel), \"/\", STR(?branchLabel)) AS ?branch )\n  BIND ( EXISTS {\n           ?policy a ado:ADOPolicy ;\n                   ado:implementedIn ?Branch ;\n                   ado:hasType ?type ;\n                   ado:enabled true ;\n                   ado:resetOnSrcPush true .\n           ?type rdfs:label ?typeLabel .\n           FILTER ( STR(?typeLabel) = \"Minimum number of reviewers\" )\n         } AS ?outcome )\n}\n",
+   "query_file": "connections/RQ-RSC-four_eyes_ledgerline_vote_reset.rq",
+   "endpoint": "kg/ado",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 1,
+   "true": 1,
+   "false": 0,
+   "requires": []
+  },
+  "M-policy-excerpts-unchanged": {
+   "id": "M-policy-excerpts-unchanged",
+   "kind": "check",
+   "label": "Each excerpt still stands word for word in the policy file",
+   "desc": "A Python program reads each excerpt from the ontology and the policy file from the example's files. The excerpt holds when its text has the recorded SHA-256 checksum and the file still contains the text word for word. A change of the file that touches an excerpt is found this way.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "program": "\"\"\"Check that each recorded excerpt of a policy still stands, word for word,\nin the policy file.\n\nThe organization and audit ontology records each passage a control rests\non as an nf:Excerpt of an nf:File: its text (nf:hasText) and the\nSHA-256 of that text (nf:hasTextChecksum). The file itself is under the\nexample's root, at its nf:hasPath. An excerpt holds when its text still\nhas the recorded checksum, and the file, read with LF line endings, still\ncontains the text word for word. So a later change of the file that touches\nan excerpt is found, and so is a change of the recorded text.\n\nThe hub runs this program when it fetches the evidence set policy-excerpts\n(`hub.py --root examples/rsc connect --fetch policy-excerpts`, or \"Re-run the\nchecks\"). It prints SPARQL JSON results, one row per excerpt, as a check\nquery would: the excerpt, its label, the file, the outcome and the reason.\n\n    python policy-excerpts.unchanged.py --root <example root> --endpoint kg/nf [--file File_678c4cbe]\n\"\"\"\nimport argparse\nimport glob\nimport hashlib\nimport json\nimport os\nimport sys\n\nimport rdflib\n\nNF = rdflib.Namespace('https://w3id.org/OntoGSN/example/n-financials/nf#')\nXSD_BOOLEAN = 'http://www.w3.org/2001/XMLSchema#boolean'\n\n\ndef load(folder):\n    \"\"\"The ontology: every Turtle file of the endpoint's folder.\"\"\"\n    g = rdflib.Graph()\n    files = sorted(glob.glob(os.path.join(folder, '*.ttl')))\n    if not files:\n        sys.exit('no Turtle file in %s' % folder)\n    for f in files:\n        g.parse(f, format='turtle')\n    return g\n\n\ndef check(g, root, only=None):\n    \"\"\"One row per excerpt: (excerpt, label, file label, outcome, reason).\"\"\"\n    rows = []\n    for ex in sorted(set(g.subjects(rdflib.RDF.type, NF.Excerpt)), key=str):\n        file_ = g.value(ex, NF.excerptOf)\n        if only and (file_ is None or str(file_).rsplit('#', 1)[-1] != only):\n            continue\n        text = str(g.value(ex, NF.hasText) or '')\n        recorded = str(g.value(ex, NF.hasTextChecksum) or '')\n        label = str(g.value(ex, rdflib.RDFS.label) or ex)\n        file_label = str(g.value(file_, rdflib.RDFS.label) or file_) if file_ is not None else '?'\n        path = str(g.value(file_, NF.hasPath) or '') if file_ is not None else ''\n        if not text:\n            rows.append((ex, label, file_label, False, 'the excerpt records no text'))\n            continue\n        if hashlib.sha256(text.encode('utf-8')).hexdigest() != recorded:\n            rows.append((ex, label, file_label, False,\n                         'the recorded text no longer has its recorded checksum'))\n            continue\n        try:\n            with open(os.path.join(root, path), 'rb') as fh:\n                content = fh.read().replace(b'\\r\\n', b'\\n').decode('utf-8')\n        except (OSError, UnicodeDecodeError) as exc:\n            rows.append((ex, label, file_label, False, 'the file cannot be read (%s)' % exc))\n            continue\n        if text in content:\n            rows.append((ex, label, file_label, True, 'found word for word'))\n        else:\n            rows.append((ex, label, file_label, False, 'the file no longer contains the text'))\n    return rows\n\n\ndef main(argv=None):\n    ap = argparse.ArgumentParser(description=__doc__.split('\\n\\n')[0])\n    ap.add_argument('--root', required=True, help='the example root, which the file paths are under')\n    ap.add_argument('--endpoint', required=True, help='the ontology folder, relative to the root')\n    ap.add_argument('--file', help='only the excerpts of this nf:File (its local name)')\n    a = ap.parse_args(argv)\n    g = load(os.path.join(a.root, a.endpoint))\n    bindings = []\n    for ex, label, file_label, ok, reason in check(g, a.root, a.file):\n        bindings.append({\n            'Excerpt': {'type': 'uri', 'value': str(ex)},\n            'label': {'type': 'literal', 'value': label},\n            'file': {'type': 'literal', 'value': file_label},\n            'outcome': {'type': 'literal', 'datatype': XSD_BOOLEAN, 'value': 'true' if ok else 'false'},\n            'reason': {'type': 'literal', 'value': reason},\n        })\n    json.dump({'head': {'vars': ['Excerpt', 'label', 'file', 'outcome', 'reason']},\n               'results': {'bindings': bindings}}, sys.stdout, ensure_ascii=True, indent=1)\n    sys.stdout.write('\\n')\n\n\nif __name__ == '__main__':\n    main()\n",
+   "program_file": "connections/policy-excerpts.unchanged.py",
+   "endpoint": "kg/nf",
+   "ran": "2026-12-05T00:16:16",
+   "rows": 7,
+   "true": 7,
+   "false": 0,
+   "requires": []
+  },
+  "M-privileged-access-accounts": {
+   "id": "M-privileged-access-accounts",
+   "kind": "generation",
+   "label": "Selects the privileged accounts of Gatekeep",
+   "desc": "Every privileged account on Gatekeep, one row each with its name, kind and owner. The rows are the artefact PrivilegedAccount_Export. The checks read every row, and each account a check answers FALSE for raises an issue of its own.",
+   "automated": true,
+   "decides": [],
+   "query": "PREFIX idm: <https://w3id.org/OntoGSN/example/n-financials/identity#>\nPREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?account ?name ?kind ?owner\nWHERE {\n  ?system a idm:System ;\n          rdfs:label ?systemLabel .\n  FILTER ( STR(?systemLabel) = \"Gatekeep\" )\n  ?account a idm:PrivilegedAccount ;\n           idm:onSystem ?system ;\n           rdfs:label ?name .\n  OPTIONAL { ?account idm:accountKind ?kind . }\n  OPTIONAL { ?account idm:accountOwner ?o . ?o rdfs:label ?owner . }\n}\nORDER BY ?name\n",
+   "query_file": "connections/RQ-RSC-privileged_access_accounts.rq",
+   "endpoint": "kg/identity",
+   "ran": "2026-12-05T00:16:17",
+   "rows": 4,
+   "requires": []
+  },
+  "M-privileged-access-approved": {
+   "id": "M-privileged-access-approved",
+   "kind": "check",
+   "label": "Each privileged account is on the approved list",
+   "desc": "The account is listed in the approved privileged access list of Gatekeep for 2025.",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX idm: <https://w3id.org/OntoGSN/example/n-financials/identity#>\nPREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?account ?name ?outcome\nWHERE {\n  ?system a idm:System ;\n          rdfs:label ?systemLabel .\n  FILTER ( STR(?systemLabel) = \"Gatekeep\" )\n  ?account a idm:PrivilegedAccount ;\n           idm:onSystem ?system ;\n           rdfs:label ?name .\n  BIND ( EXISTS { ?account idm:listedIn ?list . ?list a idm:ApprovedList . } AS ?outcome )\n}\nORDER BY ?outcome ?name\n",
+   "query_file": "connections/RQ-RSC-privileged_access_approved.rq",
+   "endpoint": "kg/identity",
+   "ran": "2026-12-05T00:16:17",
+   "rows": 4,
+   "true": 4,
+   "false": 0,
+   "requires": []
+  },
+  "M-privileged-access-named-owner": {
+   "id": "M-privileged-access-named-owner",
+   "kind": "check",
+   "label": "Each privileged account has a named owner",
+   "desc": "A person answers for the account (idm:accountOwner).",
+   "automated": true,
+   "decides": [
+    "truth"
+   ],
+   "query": "PREFIX idm: <https://w3id.org/OntoGSN/example/n-financials/identity#>\nPREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?account ?name ?outcome\nWHERE {\n  ?system a idm:System ;\n          rdfs:label ?systemLabel .\n  FILTER ( STR(?systemLabel) = \"Gatekeep\" )\n  ?account a idm:PrivilegedAccount ;\n           idm:onSystem ?system ;\n           rdfs:label ?name .\n  BIND ( EXISTS { ?account idm:accountOwner ?p . ?p a idm:Identity . } AS ?outcome )\n}\nORDER BY ?outcome ?name\n",
+   "query_file": "connections/RQ-RSC-privileged_access_named_owner.rq",
+   "endpoint": "kg/identity",
+   "ran": "2026-12-05T00:16:17",
+   "rows": 4,
+   "true": 4,
+   "false": 0,
+   "requires": []
+  }
+ },
+ "evidence": {
+  "batch-runs": {
+   "about": "Control OPS-01 (Automated batch processing) on Ledgerline: the month-end closes of the contract ledger in 2025, from the job scheduler. They are the evidence of effectiveness (test of effectiveness): every failed run was handled through an incident ticket. Every run a check answers FALSE for raises a revise issue against the claim.",
+   "targets": {
+    "effectiveness": {
+     "goals": [
+      "RSC.2025.G1.1.Ledgerline.OPS01"
+     ],
+     "items": 12,
+     "issues": 0,
+     "groups": 1,
+     "reports": 12,
+     "failing": 0
+    }
+   },
+   "storage": {
+    "id": "Store-operations",
+    "label": "Job scheduler and ticket tool of N Financials (kg/operations, fictional)",
+    "url": "kg/operations"
+   },
+   "ran": "2026-12-05T00:16:14"
+  },
+  "emergency-changes": {
+   "about": "Control CHG-02 (Emergency changes) on Ledgerline. An emergency change reaches production through a pull request into ledgerline/main that a second developer approves (Emergency Change Runbook 2.4). The pull request and its work item carry the tag \"emergency\". Afterwards, a member of the group Emergency Change Approvers reviews the documentation on the work item and closes it (Runbook 3.2). The design side is the configuration of the branch policies of ledgerline/main: one part per policy that the control rests on. The effectiveness side is the emergency pull requests of 2025: one part per pull request, and the list of them, which a query generates. Every part is a row of a SPARQL query over the Azure DevOps ontology (kg/ado), and every check is a SPARQL query too, so each one can run again at any time. Every part that a check answers FALSE for raises a revise issue against the claim.",
+   "targets": {
+    "design": {
+     "goals": [
+      "RSC.2025.G1.1.Ledgerline.CHG02"
+     ],
+     "items": 3,
+     "issues": 0,
+     "groups": 1,
+     "reports": 4,
+     "failing": 0
+    },
+    "effectiveness": {
+     "goals": [
+      "RSC.2025.G1.1.Ledgerline.CHG02"
+     ],
+     "items": 3,
+     "issues": 0,
+     "groups": 1,
+     "reports": 12,
+     "failing": 0
+    },
+    "list": {
+     "goals": [
+      "RSC.2025.G1.1.Ledgerline.CHG02"
+     ],
+     "items": 0,
+     "issues": 0,
+     "groups": 1,
+     "reports": 0,
+     "failing": 0
+    }
+   },
+   "storage": {
+    "id": "Store-ado",
+    "label": "Azure DevOps of N Financials (kg/ado, fictional)",
+    "url": "kg/ado"
+   },
+   "ran": "2026-12-05T00:16:15"
+  },
+  "four-eyes-ledgerline": {
+   "about": "Control CHG-01 (Building, testing and approving changes) on Ledgerline: the four-eyes principle of the software development policy. Every change to the ledger is approved by a person other than its author. The completed pull requests into ledgerline/main are the evidence of effectiveness (test of effectiveness); the branch policies of ledgerline/main are the evidence of design (design and implementation). Every check is a SPARQL query over the Azure DevOps ontology (kg/ado), so it can be run again at any time. Every pull request a check answers FALSE for raises a revise issue against the claim.",
+   "targets": {
+    "effectiveness": {
+     "goals": [
+      "RSC.2025.G1.1.Ledgerline.CHG01"
+     ],
+     "items": 0,
+     "issues": 0,
+     "groups": 1,
+     "reports": 5,
+     "failing": 0
+    },
+    "design": {
+     "goals": [
+      "RSC.2025.G1.1.Ledgerline.CHG01"
+     ],
+     "items": 1,
+     "issues": 0,
+     "groups": 1,
+     "reports": 3,
+     "failing": 0
+    }
+   },
+   "storage": {
+    "id": "Store-ado",
+    "label": "Azure DevOps of N Financials (kg/ado, fictional)",
+    "url": "kg/ado"
+   },
+   "ran": "2026-12-05T00:16:16"
+  },
+  "policy-excerpts": {
+   "about": "Controls CHG-01 and CHG-02 on Ledgerline, their design: the passages of the Software Development Policy that each control rests on. The organization and audit ontology (kg/nf) records each passage as an nf:Excerpt of the policy file, word for word, with the checksum of its text and the control that it supports (nf:supportsControl). The existing design solution of each control refers to one part per excerpt of its control, in place of the policy file: the excerpts are parts of the file. The queries that list them are no mechanisms; they name the parts. A program finds each excerpt in the policy file again. If the file no longer holds an excerpt word for word, the check answers FALSE for that part, a revise issue is raised against the claim, and the solution is no longer true.",
+   "targets": {
+    "design": {
+     "goals": [
+      "RSC.2025.G1.1.Ledgerline.CHG02"
+     ],
+     "items": 2,
+     "issues": 0,
+     "groups": 1,
+     "reports": 2,
+     "failing": 0
+    },
+    "design-chg01": {
+     "goals": [
+      "RSC.2025.G1.1.Ledgerline.CHG01"
+     ],
+     "items": 5,
+     "issues": 0,
+     "groups": 1,
+     "reports": 5,
+     "failing": 0
+    }
+   },
+   "storage": {
+    "id": "Store-nf",
+    "label": "The organization and audit ontology of N Financials (kg/nf, fictional)",
+    "url": "kg/nf"
+   },
+   "ran": "2026-12-05T00:16:16"
+  },
+  "privileged-access": {
+   "about": "Control IAM-02 (Accounts with privileged access) on Gatekeep: the privileged accounts of the identity platform, as of 1 December 2025, against the approved privileged access list. They are the evidence of effectiveness (test of effectiveness). Every account a check answers FALSE for raises a revise issue against the claim.",
+   "targets": {
+    "effectiveness": {
+     "goals": [
+      "RSC.2025.G1.1.Gatekeep.IAM02"
+     ],
+     "items": 0,
+     "issues": 0,
+     "groups": 1,
+     "reports": 2,
+     "failing": 0
+    }
+   },
+   "storage": {
+    "id": "Store-identity",
+    "label": "Identity platform of N Financials (kg/identity, fictional)",
+    "url": "kg/identity"
+   },
+   "ran": "2026-12-05T00:16:17"
+  }
+ },
+ "storage": {
+  "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_ledgerline": {
+   "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_ledgerline",
+   "label": "Azure DevOps repository ledgerline (project Core Systems)",
+   "url": "",
+   "desc": ""
+  },
+  "https://w3id.org/OntoGSN/example/rsc#Store-rsc-grc": {
+   "iri": "https://w3id.org/OntoGSN/example/rsc#Store-rsc-grc",
+   "label": "GRC tool of N Financials (fictional)",
+   "url": "",
+   "desc": ""
+  },
+  "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange": {
+   "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_AuditExchange",
+   "label": "Audit file exchange of N Financials, RSC 2025",
+   "url": "",
+   "desc": ""
+  },
+  "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_gatekeep_config": {
+   "iri": "https://w3id.org/OntoGSN/example/rsc#Store-Folder_Repo_gatekeep_config",
+   "label": "Azure DevOps repository gatekeep-config (project Core Systems)",
+   "url": "",
+   "desc": ""
+  },
+  "https://w3id.org/OntoGSN/example/rsc#Store-operations": {
+   "iri": "https://w3id.org/OntoGSN/example/rsc#Store-operations",
+   "label": "Job scheduler and ticket tool of N Financials (kg/operations, fictional)",
+   "url": "kg/operations",
+   "desc": ""
+  },
+  "https://w3id.org/OntoGSN/example/rsc#Store-nf": {
+   "iri": "https://w3id.org/OntoGSN/example/rsc#Store-nf",
+   "label": "The organization and audit ontology of N Financials (kg/nf, fictional)",
+   "url": "kg/nf",
+   "desc": ""
+  },
+  "https://w3id.org/OntoGSN/example/rsc#Store-ado": {
+   "iri": "https://w3id.org/OntoGSN/example/rsc#Store-ado",
+   "label": "Azure DevOps of N Financials (kg/ado, fictional)",
+   "url": "kg/ado",
+   "desc": ""
+  },
+  "https://w3id.org/OntoGSN/example/rsc#Store-identity": {
+   "iri": "https://w3id.org/OntoGSN/example/rsc#Store-identity",
+   "label": "Identity platform of N Financials (kg/identity, fictional)",
+   "url": "kg/identity",
+   "desc": ""
+  }
+ }
+}

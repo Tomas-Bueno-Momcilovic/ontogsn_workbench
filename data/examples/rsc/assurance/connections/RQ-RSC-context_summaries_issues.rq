@@ -1,0 +1,20 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?issue ?against ?raised_by ?response ?responded_by ?accepted_by
+WHERE {
+  ?i a nf:Issue ; rdfs:label ?il ; nf:raisedAgainst ?p ; nf:raisedBy ?rb .
+  BIND ( STR(?il) AS ?issue )
+  ?p rdfs:label ?pl .
+  ?i nf:targetKind ?k . ?k rdfs:label ?kl .
+  BIND ( CONCAT(STR(?pl), ": ", STR(?kl)) AS ?against )
+  ?rb rdfs:label ?rbl . BIND ( STR(?rbl) AS ?raised_by )
+  OPTIONAL {
+    ?r nf:responds ?i ; rdfs:label ?rl .
+    BIND ( STR(?rl) AS ?response )
+    OPTIONAL { ?r nf:createdBy ?c . ?c rdfs:label ?cl . BIND ( STR(?cl) AS ?responded_by ) }
+    OPTIONAL { ?r nf:acceptedBy ?a . ?a rdfs:label ?al . BIND ( STR(?al) AS ?accepted_by ) }
+  }
+}
+ORDER BY ?issue

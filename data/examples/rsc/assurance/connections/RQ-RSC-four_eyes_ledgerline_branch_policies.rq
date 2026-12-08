@@ -1,0 +1,36 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?Branch ?branch (GROUP_CONCAT(DISTINCT ?policy; SEPARATOR="; ") AS ?policies)
+WHERE {
+  ?Repo a ado:ADORepository ;
+        rdfs:label ?repoLabel .
+  FILTER ( STR(?repoLabel) = "ledgerline" )
+  ?Branch a ado:ADOBranch ;
+          ado:hasRepository ?Repo ;
+          rdfs:label ?branchLabel .
+  FILTER ( STR(?branchLabel) IN ("main", "master") )
+  OPTIONAL { ?Repo ado:hasProject ?Project . ?Project rdfs:label ?projectLabel . }
+  BIND ( CONCAT(COALESCE(CONCAT(STR(?projectLabel), "/"), ""), STR(?repoLabel), "/", STR(?branchLabel)) AS ?branch )
+  OPTIONAL {
+    ?policyIRI a ado:ADOPolicy ;
+               ado:implementedIn ?Branch ;
+               ado:hasType ?policyTypeIRI ;
+               ado:enabled ?enabled ;
+               ado:blocking ?blocking .
+    ?policyTypeIRI rdfs:label ?policyType .
+    OPTIONAL { ?policyIRI ado:numMinApprovers ?minApprovers . }
+    OPTIONAL { ?policyIRI ado:creatorVoteCounts ?creatorVoteCounts . }
+    OPTIONAL { ?policyIRI ado:resetOnSrcPush ?reset . }
+    OPTIONAL { ?policyIRI ado:relatedTo ?bd . ?bd a ado:ADOBuildDefinition ; rdfs:label ?build . }
+    BIND ( CONCAT(STR(?policyType), ": ",
+                  IF(?enabled, "enabled", "disabled"), ", ",
+                  IF(?blocking, "blocking", "not blocking"),
+                  COALESCE(CONCAT(", min approvers ", STR(?minApprovers)), ""),
+                  COALESCE(CONCAT(", creator vote counts ", STR(?creatorVoteCounts)), ""),
+                  COALESCE(CONCAT(", votes reset on push ", STR(?reset)), ""),
+                  COALESCE(CONCAT(", build ", STR(?build)), ""))
+           AS ?policy )
+  }
+}
+GROUP BY ?Branch ?branch

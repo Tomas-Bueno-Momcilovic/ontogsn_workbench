@@ -1,0 +1,83 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+
+SELECT DISTINCT ?audit ?audit_key ?audit_label ?cycle
+                ?software ?software_label
+                ?control ?control_key ?control_name ?area ?area_label ?procedure
+                ?requirement
+                ?test ?test_key
+                ?evidence ?evidence_key ?evidence_label ?evidence_path
+                ?evidence_creator ?evidence_creator_label ?evidence_created
+                ?evidence_checksum ?evidence_storage ?evidence_storage_label
+                ?issue ?issue_key ?issue_label ?issue_target ?issue_path
+                ?issue_creator ?issue_creator_label ?issue_created
+                ?response ?response_key ?response_label ?response_path
+                ?response_creator ?response_creator_label ?response_created
+WHERE {
+  BIND ( nf:RSCAudit AS ?audit )
+  BIND ( "RSC" AS ?audit_key )
+  BIND ( "RSC audit" AS ?audit_label )
+  ?statement a rdf:Statement ;
+             rdf:subject ?procedure ;
+             nf:refersTo ?audit ;
+             nf:hasYear ?cycle .
+
+  ?control a nf:Control ;
+           nf:implementedBy ?procedure ;
+           nf:facilitates ?area .
+  BIND ( REPLACE(STRAFTER(STR(?control), "#"), "-", "") AS ?control_key )
+  OPTIONAL { ?control rdfs:label ?control_name . FILTER ( LANG(?control_name) = "en" ) }
+  OPTIONAL { ?area rdfs:label ?area_label . }
+
+  OPTIONAL { ?control nf:requiredBy ?policy . ?policy a nf:Policy ;
+                                                         nf:requiredBy ?requirement . }
+
+  ?procedure a nf:Procedure ;
+             nf:facilitates ?test ;
+             nf:controls ?software .
+  ?test a nf:auditType .
+  BIND ( IF(?test = nf:designAndImplementation, "DnI", "ToE") AS ?test_key )
+  OPTIONAL { ?software rdfs:label ?software_label . FILTER ( LANG(?software_label) = "en" ) }
+
+  OPTIONAL {
+    ?procedure nf:groundedBy ?evidence . ?evidence a nf:File .
+    BIND ( SUBSTR(STRAFTER(STR(?evidence), "#File_"), 1, 8) AS ?evidence_key )
+    OPTIONAL { ?evidence rdfs:label ?evidence_label . }
+    OPTIONAL { ?evidence nf:hasPath ?evidence_path . }
+    OPTIONAL { ?evidence nf:createdOn ?evidence_created . }
+    OPTIONAL { ?evidence nf:hasChecksum ?evidence_checksum . }
+    OPTIONAL { ?evidence nf:storedIn ?evidence_storage .
+               OPTIONAL { ?evidence_storage rdfs:label ?evidence_storage_label . } }
+    OPTIONAL { ?evidence nf:createdBy ?evidence_creator .
+               OPTIONAL { ?evidence_creator rdfs:label ?evidence_creator_label . } }
+  }
+
+  OPTIONAL {
+    ?issue a nf:Issue ;
+           nf:raisedAgainst ?procedure ;
+           nf:targetKind ?kind .
+    OPTIONAL { ?issue nf:concernsFile ?ifile . }
+    FILTER ( !BOUND(?ifile) || ?ifile = ?evidence )
+    BIND ( REPLACE(STRAFTER(STR(?issue), "#Issue_"), "-", "") AS ?issue_key )
+    BIND ( IF(?kind = nf:Claim, "<a>.<cy>.G1.1.<s>.<ct>",
+           IF(?kind = nf:EvidenceItem, "<a>.<cy>.Sn1.1.<s>.<ct>.<e>",
+              "R-<a>.<cy>.G1.1.<s>.<ct>-supportedBy-<a>.<cy>.Sn1.1.<s>.<ct>.<e>")) AS ?issue_target )
+    OPTIONAL { ?issue nf:hasPath ?issue_path .
+               BIND ( REPLACE(?issue_path, "^.*/", "") AS ?issue_label ) }
+    OPTIONAL { ?issue nf:createdOn ?issue_created . }
+    OPTIONAL { ?issue nf:raisedBy ?issue_creator .
+               OPTIONAL { ?issue_creator rdfs:label ?issue_creator_label . } }
+    OPTIONAL {
+      ?response a nf:Response ;
+                nf:responds ?issue .
+      BIND ( STRAFTER(STR(?response), "#Response_") AS ?response_key )
+      OPTIONAL { ?response nf:hasPath ?response_path .
+                 BIND ( REPLACE(?response_path, "^.*/", "") AS ?response_label ) }
+      OPTIONAL { ?response nf:createdOn ?response_created . }
+      OPTIONAL { ?response nf:createdBy ?response_creator .
+                 OPTIONAL { ?response_creator rdfs:label ?response_creator_label . } }
+    }
+  }
+}
+ORDER BY ?cycle ?software ?control ?test ?evidence

@@ -1,0 +1,136 @@
+{
+  "kind": "summary",
+  "about": "The artefact behind each context of the RSC audit argument: the result of one SPARQL query over the organization and audit ontology of N Financials, kept as a table. A context named by its id (C1, RSC.C1, RSC.C1.1, RSC.2025.C1.1.0) gets one artefact. A context of the pattern gets one artefact per value its instances are bound to (per cycle, software or control), and the instances bound to the same value share it.",
+  "endpoint": "kg/nf",
+  "prefixes": {
+    "nf": "https://w3id.org/OntoGSN/example/n-financials/nf#"
+  },
+  "storage": {
+    "id": "Store-nf",
+    "label": "The organization and audit ontology of N Financials (kg/nf, fictional)",
+    "url": ""
+  },
+  "summaries": {
+    "software-products": {
+      "context": "C1",
+      "query": "RQ-RSC-context_summaries_software_products.rq",
+      "artefact": "Ev.SoftwareProducts",
+      "label": "Software products (summary table)",
+      "query_label": "Lists every software product with its owner",
+      "about": "Every nf:SoftwareProduct in the knowledge graph, with its label and its owner.",
+      "columns": [
+        "label",
+        "owner"
+      ]
+    },
+    "controls": {
+      "context": "RSC.C1",
+      "query": "RQ-RSC-context_summaries_controls.rq",
+      "artefact": "RSC:Ev.ControlCatalogue",
+      "label": "Regulatory Software Controls (summary table)",
+      "query_label": "Lists every control with its id, title and area",
+      "about": "Every nf:Control in the knowledge graph, with its id, title and area.",
+      "columns": [
+        "id",
+        "label",
+        "area"
+      ]
+    },
+    "audits": {
+      "context": "RSC.C1.1",
+      "query": "RQ-RSC-context_summaries_audits.rq",
+      "artefact": "RSC:Ev.Audits",
+      "label": "RSC audit cycles: the GRC reviews (summary table)",
+      "query_label": "Lists the RSC audit statements per year and status, with their reviewers and procedures",
+      "about": "The RSC audit statements per year, status and Compliance Officer who reviewed them in the GRC tool before the audit, with the procedures they cover, and the external auditors of the audit.",
+      "columns": [
+        "year",
+        "status",
+        "reviewer",
+        "statements",
+        "procedures",
+        "auditors"
+      ]
+    },
+    "audit-matrix": {
+      "context": "<a>.<cy>.C1.1",
+      "by": "cycle",
+      "query": "RQ-RSC-context_summaries_audit_matrix.rq",
+      "artefact": "RSC:Ev.Matrix.{cycle}",
+      "label": "RSC audit cycle: software versus controls",
+      "query_label": "Counts, per software and control, the procedures that a file grounds",
+      "title": "RSC audit {cycle}: software versus controls (completeness)",
+      "about": "One cell per software product and control: the control's procedures for the product that are grounded by a file, over all its procedures (grounded/procedures). A procedure grounded only by an external tool (the identity platform) shows here as not grounded by a file.",
+      "layout": "matrix",
+      "matrix": {
+        "row": "software_label",
+        "column": "control",
+        "value": "completeness"
+      }
+    },
+    "software": {
+      "context": "<a>.<cy>.C1.1.<s>.1",
+      "by": "software",
+      "query": "RQ-RSC-context_summaries_software.rq",
+      "artefact": "RSC:Ev.Software.{software}",
+      "label": "Software summary",
+      "query_label": "Reads the software's description",
+      "title": "{description}",
+      "about": "The software's description, from the organization and audit ontology.",
+      "layout": "none"
+    },
+    "software-controls": {
+      "context": "<a>.<cy>.C1.1.<s>.2",
+      "by": "software",
+      "query": "RQ-RSC-context_summaries_software_controls.rq",
+      "artefact": "RSC:Ev.SoftwareControls.{software}",
+      "label": "Controls relevant to the software",
+      "query_label": "Lists the software's controls with their area, tests and number of files",
+      "title": "{control+}",
+      "about": "One row per control a procedure for the software implements: the control, its title, its area, the tests its procedures are for, and how many files ground them.",
+      "columns": [
+        "control",
+        "control_name",
+        "area",
+        "tests",
+        "files"
+      ]
+    },
+    "control": {
+      "context": "<a>.<cy>.C1.1.<ct>",
+      "by": "control",
+      "query": "RQ-RSC-context_summaries_control.rq",
+      "artefact": "RSC:Ev.Ctrl.{control}",
+      "label": "Control summary",
+      "query_label": "Lists the control's description and what can ground it",
+      "title": "{ctrl_label} ({id})",
+      "description": "{description}",
+      "about": "The control's title and id, its description, and what it can be grounded by: first the documents behind its design and implementation, then the system reports behind its test of effectiveness.",
+      "layout": "list",
+      "columns": [
+        "grounding"
+      ],
+      "row_names": [
+        "Design and implementation: can be grounded by",
+        "Test of effectiveness: can be grounded by"
+      ]
+    },
+    "issues": {
+      "context": "RSC.2025.C1.1.0",
+      "query": "RQ-RSC-context_summaries_issues.rq",
+      "artefact": "RSC:Ev.Issues",
+      "label": "Issues and responses of the RSC audit (summary table)",
+      "query_label": "Lists every issue of the audit with its target, response and acceptance",
+      "about": "Every issue raised in the audit: what it was raised against, who raised it, the response, who made it, and the compliance officer who accepted it.",
+      "columns": [
+        "issue",
+        "against",
+        "raised_by",
+        "response",
+        "responded_by",
+        "accepted_by"
+      ]
+    }
+  },
+  "results": "context-summaries.results.json"
+}

@@ -1,0 +1,19 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?PullRequest ?outcome
+WHERE {
+  ?PullRequest a ado:ADOPullRequest ;
+               ado:hasTag "emergency" ;
+               ado:targetBranch ado:Branch_ledgerline_main ;
+               ado:closedOn ?closedOn ;
+               ado:createdBy ?creator .
+  FILTER ( YEAR(?closedOn) = 2025 )
+  BIND ( EXISTS {
+           ?PullRequest ado:relatedTo ?workItem .
+           ?workItem ado:closedBy ?approver ;
+                     ado:closedOn ?approvedOn .
+           ?approver ado:memberOf ado:Person_EmergencyChangeApprovers .
+           FILTER ( ?approver != ?creator && ?approvedOn >= ?closedOn )
+         } AS ?outcome )
+}

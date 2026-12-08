@@ -1,0 +1,235 @@
+{
+  "kind": "evidence",
+  "about": "Control CHG-02 (Emergency changes) on Ledgerline. An emergency change reaches production through a pull request into ledgerline/main that a second developer approves (Emergency Change Runbook 2.4). The pull request and its work item carry the tag \"emergency\". Afterwards, a member of the group Emergency Change Approvers reviews the documentation on the work item and closes it (Runbook 3.2). The design side is the configuration of the branch policies of ledgerline/main: one part per policy that the control rests on. The effectiveness side is the emergency pull requests of 2025: one part per pull request, and the list of them, which a query generates. Every part is a row of a SPARQL query over the Azure DevOps ontology (kg/ado), and every check is a SPARQL query too, so each one can run again at any time. Every part that a check answers FALSE for raises a revise issue against the claim.",
+  "endpoint": "kg/ado",
+  "prefixes": {
+    "ado": "https://w3id.org/OntoGSN/example/n-financials/ado#"
+  },
+  "storage": {
+    "id": "Store-ado",
+    "label": "Azure DevOps of N Financials (kg/ado, fictional)",
+    "url": ""
+  },
+  "mechanisms": {
+    "export-policies": {
+      "kind": "retrieval",
+      "label": "PowerShell export of the branch policies into the Azure DevOps ontology",
+      "about": "A PowerShell script reads the policy configurations of every repository and branch from the Azure DevOps REST API. The rows are then written into the Azure DevOps ontology. The script is not part of the ontology. Its file is files/scripts/Export-BranchPolicies.ps1.",
+      "path": "files/scripts/Export-BranchPolicies.ps1",
+      "automated": true
+    },
+    "branch-policies": {
+      "kind": "retrieval",
+      "label": "Selects the branch policies of ledgerline/main that the control rests on",
+      "about": "The minimum-reviewers, required-reviewers and work-item-linking policies implemented in ledgerline/main, one row per policy with whether it is enabled and blocking, and the settings that the checks read. Each row is one part.",
+      "query": "RQ-RSC-emergency_changes_branch_policies.rq",
+      "automated": true,
+      "instance": "Policy",
+      "label_var": "label",
+      "text_var": "text"
+    },
+    "min-approvers": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "ledgerline/main blocks a merge until at least one reviewer approves",
+      "about": "The \"Minimum number of reviewers\" policy is enabled and blocking, and asks for at least one approver.",
+      "query": "RQ-RSC-emergency_changes_min_approvers.rq",
+      "automated": true,
+      "instance": "Policy",
+      "outcome": "outcome",
+      "issue": "{instance} does not block a merge until a reviewer approves"
+    },
+    "creator-vote": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "On ledgerline/main, the vote of the author does not count",
+      "about": "The \"Minimum number of reviewers\" policy does not count the vote of the creator of the pull request, so the approver is a second person.",
+      "query": "RQ-RSC-emergency_changes_creator_vote.rq",
+      "automated": true,
+      "instance": "Policy",
+      "outcome": "outcome",
+      "issue": "{instance} counts the vote of the author of a pull request"
+    },
+    "required-reviewer": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "ledgerline/main adds a required reviewer to every pull request",
+      "about": "The \"Required reviewers\" policy is enabled and blocking, and names a reviewer. Azure DevOps notifies that reviewer of every pull request, also of an emergency change.",
+      "query": "RQ-RSC-emergency_changes_required_reviewer.rq",
+      "automated": true,
+      "instance": "Policy",
+      "outcome": "outcome",
+      "issue": "{instance} names no required reviewer, or is not enabled and blocking"
+    },
+    "work-item-linking": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "ledgerline/main blocks a merge that is not linked to a work item",
+      "about": "The \"Work item linking\" policy is enabled and blocking, so every change carries the work item that documents it.",
+      "query": "RQ-RSC-emergency_changes_work_item_linking.rq",
+      "automated": true,
+      "instance": "Policy",
+      "outcome": "outcome",
+      "issue": "{instance} does not block a merge without a work item"
+    },
+    "export-pull-requests": {
+      "kind": "retrieval",
+      "label": "PowerShell export of the pull requests into the Azure DevOps ontology",
+      "about": "A PowerShell script reads the pull requests of every repository from the Azure DevOps REST API, with their reviewers, votes, merges and work items. The rows are then written into the Azure DevOps ontology. The script is not part of the ontology. Its file is files/scripts/Export-PullRequests.ps1.",
+      "path": "files/scripts/Export-PullRequests.ps1",
+      "automated": true
+    },
+    "pull-requests": {
+      "kind": "retrieval",
+      "label": "Selects the emergency pull requests completed into ledgerline/main in 2025",
+      "about": "The pull requests with the tag \"emergency\" that were completed into ledgerline/main in 2025, one row each with its title, source branch, creator and closing date. Each row is one part.",
+      "query": "RQ-RSC-emergency_changes_pull_requests.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "label_var": "label",
+      "text_var": "text"
+    },
+    "enough-approvals": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each emergency pull request has the approvals that the branch policy asks for",
+      "about": "The approvals of the pull request (numApproved plus numApprovedWSuggestions) are at least the numMinApprovers of the branch policy.",
+      "query": "RQ-RSC-emergency_changes_enough_approvals.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "outcome": "outcome",
+      "issue": "{instance} was completed with {numTotalApproved} approval(s), and the branch policy asks for {numMinApprovers}"
+    },
+    "second-person": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each emergency pull request was approved by a person other than its author",
+      "about": "A vote on the pull request approves it and comes from a person who is not its creator.",
+      "query": "RQ-RSC-emergency_changes_second_person.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "outcome": "outcome",
+      "issue": "{instance} was completed without the approval of a second person"
+    },
+    "work-item": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each emergency pull request is linked to a work item",
+      "about": "The pull request is linked to a work item: the record of what was changed, why, and who took part.",
+      "query": "RQ-RSC-emergency_changes_work_item.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "outcome": "outcome",
+      "issue": "{instance} is not linked to a work item"
+    },
+    "approved-afterwards": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each emergency pull request was approved afterwards by an emergency change approver",
+      "about": "The work item of the pull request was closed by a member of the group Emergency Change Approvers who is not the creator of the pull request, and not before the pull request was completed.",
+      "query": "RQ-RSC-emergency_changes_approved_afterwards.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "outcome": "outcome",
+      "issue": "{instance} has no approval afterwards by an emergency change approver"
+    },
+    "emergency-list": {
+      "kind": "generation",
+      "label": "Lists the emergency changes of Ledgerline in 2025 with their approvals afterwards",
+      "about": "The pull requests with the tag \"emergency\" that were completed into ledgerline/main in 2025, one row each with its work item, and who closed the work item afterwards and when. The rows are the content of the list ledgerline-emergency-changes-2025.xlsx. The manual review draws its sample from them.",
+      "query": "RQ-RSC-emergency_changes_emergency_list.rq",
+      "automated": true
+    }
+  },
+  "targets": {
+    "design": {
+      "match": {
+        "control": "CHG-02",
+        "software": "Ledgerline"
+      },
+      "solution": {
+        "id": "RSC.2025.Sn1.1.Ledgerline.CHG02.e62e22fd-DnI",
+        "existing": true,
+        "drops": [
+          "Ev.e62e22fd"
+        ],
+        "position": 2
+      },
+      "artefact": {
+        "id": "EvADO.RSC-2025-Ledgerline-CHG02-DnI",
+        "label": "[ledgerline main] Branch policies behind emergency changes (Azure DevOps)",
+        "desc": "The branch policies of ledgerline/main that the emergency change control rests on, as the export wrote them into the Azure DevOps ontology. Each policy is one part."
+      },
+      "retrieval": [
+        "export-policies",
+        "branch-policies"
+      ],
+      "check": [
+        "min-approvers",
+        "creator-vote",
+        "required-reviewer",
+        "work-item-linking"
+      ]
+    },
+    "effectiveness": {
+      "match": {
+        "control": "CHG-02",
+        "software": "Ledgerline"
+      },
+      "solution": {
+        "id": "RSC.2025.Sn1.1.Ledgerline.CHG02.dd8df5f7-ToE",
+        "existing": true,
+        "position": 3
+      },
+      "artefact": {
+        "id": "EvADO.RSC-2025-Ledgerline-CHG02-ToE",
+        "label": "[ledgerline main] Emergency pull requests completed in 2025 (Azure DevOps)",
+        "desc": "The pull requests with the tag \"emergency\" that were completed into ledgerline/main in 2025, as the export wrote them into the Azure DevOps ontology. Each pull request is one part."
+      },
+      "retrieval": [
+        "export-pull-requests",
+        "pull-requests"
+      ],
+      "check": [
+        "enough-approvals",
+        "second-person",
+        "work-item",
+        "approved-afterwards"
+      ]
+    },
+    "list": {
+      "match": {
+        "control": "CHG-02",
+        "software": "Ledgerline"
+      },
+      "solution": {
+        "id": "RSC.2025.Sn1.1.Ledgerline.CHG02.dd8df5f7-ToE",
+        "existing": true
+      },
+      "artefact": {
+        "id": "Ev.dd8df5f7",
+        "existing": true
+      },
+      "generation": [
+        "emergency-list"
+      ]
+    }
+  },
+  "results": "emergency-changes.results.json"
+}

@@ -1,0 +1,14 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov:  <http://www.w3.org/ns/prov#>
+
+CONSTRUCT {
+  ?procedure nf:hasResponsiblePerson ?person .
+  ?person a prov:Agent ;
+          rdfs:label ?name .
+}
+WHERE {
+  ?procedure a nf:Procedure ;
+             nf:hasResponsiblePerson ?person .
+  OPTIONAL { ?person rdfs:label ?name . }
+}

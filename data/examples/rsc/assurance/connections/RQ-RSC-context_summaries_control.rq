@@ -1,0 +1,15 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?control ?id ?ctrl_label ?description ?grounding
+WHERE {
+  ?control a nf:Control .
+  OPTIONAL { ?control nf:hasRefNum ?ref . }
+  BIND ( COALESCE(STR(?ref), REPLACE(STR(?control), "^.*[#/]", "")) AS ?id )
+  OPTIONAL { ?control rdfs:label ?ctrl_label . FILTER ( LANG(?ctrl_label) = "en" ) }
+  OPTIONAL { ?control nf:description ?description . }
+  ?control nf:canBeGroundedBy ?g .
+  BIND ( STR(?g) AS ?grounding )
+}
+ORDER BY ?control ?grounding

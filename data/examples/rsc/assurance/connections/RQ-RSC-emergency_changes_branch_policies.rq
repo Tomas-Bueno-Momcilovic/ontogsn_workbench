@@ -1,0 +1,26 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?Policy ?label ?text
+WHERE {
+  ?Policy a ado:ADOPolicy ;
+          ado:hasType ?type ;
+          ado:enabled ?enabled ;
+          ado:blocking ?blocking ;
+          ado:implementedIn ado:Branch_ledgerline_main .
+  FILTER ( ?type IN ( ado:PolicyType_MinimumNumberOfReviewers,
+                      ado:PolicyType_RequiredReviewers,
+                      ado:PolicyType_WorkItemLinking ) )
+  ?type rdfs:label ?policyType .
+  OPTIONAL { ?Policy ado:numMinApprovers ?numMinApprovers . }
+  OPTIONAL { ?Policy ado:creatorVoteCounts ?creatorVoteCounts . }
+  OPTIONAL { ?Policy ado:hasRequiredReviewer ?reviewerIRI . ?reviewerIRI rdfs:label ?reviewer . }
+  BIND ( CONCAT("ledgerline/main: ", STR(?policyType)) AS ?label )
+  BIND ( CONCAT(IF(?enabled, "enabled", "not enabled"), ", ",
+                IF(?blocking, "blocking", "not blocking"),
+                COALESCE(CONCAT("\nnumMinApprovers: ", STR(?numMinApprovers)), ""),
+                COALESCE(CONCAT("\ncreatorVoteCounts: ", STR(?creatorVoteCounts)), ""),
+                COALESCE(CONCAT("\nhasRequiredReviewer: ", STR(?reviewer)), ""))
+         AS ?text )
+}
+ORDER BY ?label

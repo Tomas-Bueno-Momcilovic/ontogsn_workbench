@@ -1,0 +1,214 @@
+{
+  "kind": "evidence",
+  "about": "Control CHG-01 (Building, testing and approving changes) on Ledgerline: the four-eyes principle of the software development policy. Every change to the ledger is approved by a person other than its author. The completed pull requests into ledgerline/main are the evidence of effectiveness (test of effectiveness); the branch policies of ledgerline/main are the evidence of design (design and implementation). Every check is a SPARQL query over the Azure DevOps ontology (kg/ado), so it can be run again at any time. Every pull request a check answers FALSE for raises a revise issue against the claim.",
+  "endpoint": "kg/ado",
+  "prefixes": {
+    "ado": "https://w3id.org/OntoGSN/example/n-financials/ado#"
+  },
+  "storage": {
+    "id": "Store-ado",
+    "label": "Azure DevOps of N Financials (kg/ado, fictional)",
+    "url": ""
+  },
+  "mechanisms": {
+    "export": {
+      "kind": "retrieval",
+      "label": "PowerShell export of the Azure DevOps data into the Azure DevOps ontology",
+      "about": "A PowerShell script reads the Azure DevOps REST API and writes the projects, repositories, branches, branch policies, pull requests, votes, merges, commits and work items into the Azure DevOps ontology. The script is not part of the ontology. Its file is Run-AllExports.ps1.",
+      "path": "Run-AllExports.ps1",
+      "automated": true
+    },
+    "pull-requests": {
+      "kind": "generation",
+      "label": "Selects the completed pull requests into ledgerline/main in 2025",
+      "about": "The pull requests completed into the main (or master) branch of the ledgerline repository in 2025, one row each with its number, title, date, creator and number of reviewers. The rows are the artefact PullRequest_Export. The checks read every row, and each pull request a check answers FALSE for raises an issue of its own.",
+      "query": "RQ-RSC-four_eyes_ledgerline_pull_requests.rq",
+      "automated": true
+    },
+    "has-reviewer": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each pull request had at least one reviewer",
+      "about": "The pull request records at least one reviewer (ado:numReviewers > 0).",
+      "query": "RQ-RSC-four_eyes_ledgerline_has_reviewer.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "outcome": "outcome",
+      "label_var": "title",
+      "issue": "{instance} (\"{label}\") was completed with no reviewer (numReviewers = {numReviewers})"
+    },
+    "other-reviewer": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each pull request was reviewed by someone other than its creator",
+      "about": "A reviewer of the pull request exists who is not its creator.",
+      "query": "RQ-RSC-four_eyes_ledgerline_other_reviewer.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "outcome": "outcome",
+      "label_var": "title",
+      "issue": "{instance} (\"{label}\") was reviewed only by its creator"
+    },
+    "required-vote": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each pull request carries a vote by a required reviewer",
+      "about": "A vote on the pull request comes from a reviewer the required-reviewers policy added (ado:isRequired true).",
+      "query": "RQ-RSC-four_eyes_ledgerline_required_vote.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "outcome": "outcome",
+      "label_var": "title",
+      "issue": "{instance} (\"{label}\") was completed without a vote by a required reviewer"
+    },
+    "merged": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each pull request reached main through a successful merge",
+      "about": "The pull request has a merge that succeeded, with its source, target and resulting commits.",
+      "query": "RQ-RSC-four_eyes_ledgerline_merged.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "outcome": "outcome",
+      "label_var": "title",
+      "issue": "{instance} (\"{label}\") has no successful merge into main"
+    },
+    "work-item": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each pull request is linked to a work item",
+      "about": "The pull request is linked to a work item: the change request or the bug it implements.",
+      "query": "RQ-RSC-four_eyes_ledgerline_work_item.rq",
+      "automated": true,
+      "instance": "PullRequest",
+      "outcome": "outcome",
+      "label_var": "title",
+      "issue": "{instance} (\"{label}\") is not linked to a work item"
+    },
+    "branch-policies": {
+      "kind": "retrieval",
+      "label": "Selects the branch policies of ledgerline/main",
+      "about": "The branch policies implemented in ledgerline/main, one line per policy with whether it is enabled and blocking, and its main settings.",
+      "query": "RQ-RSC-four_eyes_ledgerline_branch_policies.rq",
+      "automated": true,
+      "instance": "Branch",
+      "label_var": "branch"
+    },
+    "reviewer-policy": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "ledgerline/main blocks a merge until a reviewer other than the author approves",
+      "about": "The branch has an enabled, blocking \"Minimum number of reviewers\" policy with at least one approver, and the creator's own vote does not count.",
+      "query": "RQ-RSC-four_eyes_ledgerline_reviewer_policy.rq",
+      "automated": true,
+      "instance": "Branch",
+      "outcome": "outcome",
+      "label_var": "branch",
+      "issue": "Branch {label} has no enabled, blocking minimum-reviewers policy that excludes the author's own vote"
+    },
+    "build-policy": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "ledgerline/main merges nothing without a passing build",
+      "about": "The branch has an enabled, blocking \"Build\" policy tied to a build definition.",
+      "query": "RQ-RSC-four_eyes_ledgerline_build_policy.rq",
+      "automated": true,
+      "instance": "Branch",
+      "outcome": "outcome",
+      "label_var": "branch",
+      "issue": "Branch {label} has no enabled, blocking build policy"
+    },
+    "vote-reset": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "ledgerline/main resets the approvals when new changes are pushed",
+      "about": "The \"Minimum number of reviewers\" policy of the branch resets the votes on every push, so an approval covers the code that is merged.",
+      "query": "RQ-RSC-four_eyes_ledgerline_vote_reset.rq",
+      "automated": true,
+      "instance": "Branch",
+      "outcome": "outcome",
+      "label_var": "branch",
+      "issue": "Branch {label} keeps approvals after new changes are pushed"
+    }
+  },
+  "links": [
+    {
+      "from": "pull-requests",
+      "property": "ado:targetBranch",
+      "to": "branch-policies",
+      "note": "a pull request targets the branch whose policies the design side retrieves"
+    }
+  ],
+  "targets": {
+    "effectiveness": {
+      "match": {
+        "control": "CHG-01",
+        "software": "Ledgerline"
+      },
+      "solution": {
+        "id": "RSC.2025.Sn1.1.Ledgerline.CHG01.ADO-ToE",
+        "statement": "Pull requests completed into ledgerline/main in 2025.",
+        "tag": "Test of Effectiveness"
+      },
+      "artefact": {
+        "id": "PullRequest_Export",
+        "label": "PullRequest_Export",
+        "desc": "The export of the completed pull requests into ledgerline/main in 2025: one row per pull request, as the query generates it from the Azure DevOps ontology. The checks read every row."
+      },
+      "retrieval": [
+        "export"
+      ],
+      "generation": [
+        "pull-requests"
+      ],
+      "check": [
+        "has-reviewer",
+        "other-reviewer",
+        "required-vote",
+        "merged",
+        "work-item"
+      ]
+    },
+    "design": {
+      "match": {
+        "control": "CHG-01",
+        "software": "Ledgerline"
+      },
+      "solution": {
+        "id": "RSC.2025.Sn1.1.Ledgerline.CHG01.c82dc2f4-DnI",
+        "existing": true
+      },
+      "artefact": {
+        "id": "EvADO.RSC-2025-Ledgerline-CHG01-DnI",
+        "label": "[ledgerline main] Branch policies (Azure DevOps)",
+        "desc": "The branch policies the export wrote into the Azure DevOps ontology for ledgerline/main."
+      },
+      "retrieval": [
+        "export",
+        "branch-policies"
+      ],
+      "check": [
+        "reviewer-policy",
+        "build-policy",
+        "vote-reset"
+      ]
+    }
+  },
+  "results": "four-eyes-ledgerline.results.json"
+}

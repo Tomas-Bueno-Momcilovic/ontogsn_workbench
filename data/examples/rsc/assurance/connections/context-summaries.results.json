@@ -1,0 +1,1447 @@
+{
+ "ran": "2026-12-05T00:16:15",
+ "endpoint": "kg/nf",
+ "mechanisms": {
+  "software-products": {
+   "results": {
+    "bindings": [
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Gatekeep"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Gatekeep"
+      },
+      "owner": {
+       "type": "literal",
+       "value": "Ines Carvalho"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Ledgerline"
+      },
+      "owner": {
+       "type": "literal",
+       "value": "Mara Lindqvist"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Quillmark"
+      },
+      "owner": {
+       "type": "literal",
+       "value": "Tobiah Renner"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "software",
+     "label",
+     "owner"
+    ]
+   }
+  },
+  "controls": {
+   "results": {
+    "bindings": [
+     {
+      "ctrl_id": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01"
+      },
+      "id": {
+       "type": "literal",
+       "value": "CHG-01"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Building, testing and approving changes",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Change management",
+       "xml:lang": "en"
+      }
+     },
+     {
+      "ctrl_id": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-02"
+      },
+      "id": {
+       "type": "literal",
+       "value": "CHG-02"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Emergency changes",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Change management",
+       "xml:lang": "en"
+      }
+     },
+     {
+      "ctrl_id": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01"
+      },
+      "id": {
+       "type": "literal",
+       "value": "IAM-01"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Granting accounts and access rights",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Access to programs and data",
+       "xml:lang": "en"
+      }
+     },
+     {
+      "ctrl_id": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02"
+      },
+      "id": {
+       "type": "literal",
+       "value": "IAM-02"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Accounts with privileged access",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Access to programs and data",
+       "xml:lang": "en"
+      }
+     },
+     {
+      "ctrl_id": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03"
+      },
+      "id": {
+       "type": "literal",
+       "value": "IAM-03"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Periodic recertification of accounts and rights",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Access to programs and data",
+       "xml:lang": "en"
+      }
+     },
+     {
+      "ctrl_id": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01"
+      },
+      "id": {
+       "type": "literal",
+       "value": "OPS-01"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Automated batch processing",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "IT operations",
+       "xml:lang": "en"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "ctrl_id",
+     "id",
+     "label",
+     "area"
+    ]
+   }
+  },
+  "audits": {
+   "results": {
+    "bindings": [
+     {
+      "year": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "status": {
+       "type": "literal",
+       "value": "Approve"
+      },
+      "reviewer": {
+       "type": "literal",
+       "value": "Clara Engström"
+      },
+      "statements": {
+       "type": "literal",
+       "value": "4",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "4",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "auditors": {
+       "type": "literal",
+       "value": "Iris Hallworth, Oskar Brennan, Ruben Vos, Hana Kowalczyk"
+      }
+     },
+     {
+      "year": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "status": {
+       "type": "literal",
+       "value": "Approve"
+      },
+      "reviewer": {
+       "type": "literal",
+       "value": "Mateo Ruiz"
+      },
+      "statements": {
+       "type": "literal",
+       "value": "12",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "12",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "auditors": {
+       "type": "literal",
+       "value": "Iris Hallworth, Oskar Brennan, Ruben Vos, Hana Kowalczyk"
+      }
+     },
+     {
+      "year": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "status": {
+       "type": "literal",
+       "value": "Approve"
+      },
+      "reviewer": {
+       "type": "literal",
+       "value": "Samuel Achterberg"
+      },
+      "statements": {
+       "type": "literal",
+       "value": "4",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "4",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "auditors": {
+       "type": "literal",
+       "value": "Iris Hallworth, Oskar Brennan, Ruben Vos, Hana Kowalczyk"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "year",
+     "status",
+     "reviewer",
+     "statements",
+     "procedures",
+     "auditors"
+    ]
+   }
+  },
+  "audit-matrix": {
+   "results": {
+    "bindings": [
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Gatekeep"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Gatekeep"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-01"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "2/2"
+      }
+     },
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Gatekeep"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Gatekeep"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-02"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "1/2"
+      }
+     },
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "CHG-01"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "2/2"
+      }
+     },
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-02"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "CHG-02"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "2/2"
+      }
+     },
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-01"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "2/2"
+      }
+     },
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-02"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "2/2"
+      }
+     },
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-03"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "2/2"
+      }
+     },
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "OPS-01"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "2/2"
+      }
+     },
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Quillmark"
+      },
+      "control": {
+       "type": "literal",
+       "value": "CHG-01"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "2/2"
+      }
+     },
+     {
+      "cycle": {
+       "type": "literal",
+       "value": "2025",
+       "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+      },
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark"
+      },
+      "ctrl": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Quillmark"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-03"
+      },
+      "procedures": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "grounded": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "completeness": {
+       "type": "literal",
+       "value": "2/2"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "cycle",
+     "software",
+     "software_label",
+     "ctrl",
+     "control",
+     "procedures",
+     "grounded",
+     "completeness"
+    ]
+   }
+  },
+  "software": {
+   "results": {
+    "bindings": [
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Gatekeep"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Gatekeep"
+      },
+      "description": {
+       "type": "literal",
+       "value": "Identity and access management: the accounts, roles and privileged access of the other systems.",
+       "xml:lang": "en"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Ledgerline"
+      },
+      "description": {
+       "type": "literal",
+       "value": "The core contract ledger of N Financials, built in house. It holds every customer contract and posts its payments. Its code lives in the Azure DevOps repository ledgerline of the project Core Systems.",
+       "xml:lang": "en"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark"
+      },
+      "software_label": {
+       "type": "literal",
+       "value": "Quillmark"
+      },
+      "description": {
+       "type": "literal",
+       "value": "Contract document management: drafts, signatures and the archive of the signed contracts.",
+       "xml:lang": "en"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "software",
+     "software_label",
+     "description"
+    ]
+   }
+  },
+  "software-controls": {
+   "results": {
+    "bindings": [
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Gatekeep"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-01"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Granting accounts and access rights",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Access to programs and data",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "3",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Gatekeep"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-02"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Accounts with privileged access",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Access to programs and data",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "CHG-01"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Building, testing and approving changes",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Change management",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "3",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "CHG-02"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Emergency changes",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Change management",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "3",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-01"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Granting accounts and access rights",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Access to programs and data",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "3",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-02"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Accounts with privileged access",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Access to programs and data",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "3",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-03"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Periodic recertification of accounts and rights",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Access to programs and data",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "4",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Ledgerline"
+      },
+      "control": {
+       "type": "literal",
+       "value": "OPS-01"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Automated batch processing",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "IT operations",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "5",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark"
+      },
+      "control": {
+       "type": "literal",
+       "value": "CHG-01"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Building, testing and approving changes",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Change management",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "software": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#Quillmark"
+      },
+      "control": {
+       "type": "literal",
+       "value": "IAM-03"
+      },
+      "control_name": {
+       "type": "literal",
+       "value": "Periodic recertification of accounts and rights",
+       "xml:lang": "en"
+      },
+      "area": {
+       "type": "literal",
+       "value": "Access to programs and data",
+       "xml:lang": "en"
+      },
+      "tests": {
+       "type": "literal",
+       "value": "Design & Implementation, Test of Effectiveness"
+      },
+      "files": {
+       "type": "literal",
+       "value": "3",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "software",
+     "control",
+     "control_name",
+     "area",
+     "tests",
+     "files"
+    ]
+   }
+  },
+  "control": {
+   "results": {
+    "bindings": [
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01"
+      },
+      "id": {
+       "type": "literal",
+       "value": "CHG-01"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Building, testing and approving changes",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "Every program change goes through a documented change process: request, impact assessment, prioritization, approval, development, test, release, and an update of the system documentation. A change is tested outside production and approved by both IT and the business before it goes live. Different people develop and release it, and every change is logged, usually in a ticket tool. Direct changes in production are impossible or are monitored.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Design & Implementation: the change management policy with its appendices (approval matrix, delegation of authority) • an overview of the system landscape, with its production and test environments • where they exist, the programming, transport and test guidelines"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01"
+      },
+      "id": {
+       "type": "literal",
+       "value": "CHG-01"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Building, testing and approving changes",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "Every program change goes through a documented change process: request, impact assessment, prioritization, approval, development, test, release, and an update of the system documentation. A change is tested outside production and approved by both IT and the business before it goes live. Different people develop and release it, and every change is logged, usually in a ticket tool. Direct changes in production are impossible or are monitored.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Test of Effectiveness: a system report of the program changes made • the records of the request, the test and the approval of each change, and of its move to production"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-02"
+      },
+      "id": {
+       "type": "literal",
+       "value": "CHG-02"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Emergency changes",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "A change made in an emergency, outside the standard change process, is approved and carried out by two people. Afterwards it is documented in full.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Design & Implementation: the change management policy • where it exists, the policy for changes made directly in production"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-02"
+      },
+      "id": {
+       "type": "literal",
+       "value": "CHG-02"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Emergency changes",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "A change made in an emergency, outside the standard change process, is approved and carried out by two people. Afterwards it is documented in full.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Test of Effectiveness: a system report of the emergency changes made • the records of the request, the test and the approval of each emergency change"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01"
+      },
+      "id": {
+       "type": "literal",
+       "value": "IAM-01"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Granting accounts and access rights",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "A formal approval process governs every new account in the IT system and every change to access rights. It follows least privilege and segregation of duties. User administration sets up an account or changes a right only after the line manager or human resources approved or reported it, so the person who approves is never the person who carries it out.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Design & Implementation: the documented account management process • the role and permission concept of the system • a list of the people allowed to approve account and permission requests • access to the system, to extract the relevant data and reports (requested separately)"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01"
+      },
+      "id": {
+       "type": "literal",
+       "value": "IAM-01"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Granting accounts and access rights",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "A formal approval process governs every new account in the IT system and every change to access rights. It follows least privilege and segregation of duties. User administration sets up an account or changes a right only after the line manager or human resources approved or reported it, so the person who approves is never the person who carries it out.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Test of Effectiveness: a system report of the accounts created in the period • a system report of the permission changes • where neither exists: the list of new joiners and of staff who changed department"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02"
+      },
+      "id": {
+       "type": "literal",
+       "value": "IAM-02"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Accounts with privileged access",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "Only a small group holds far-reaching rights, such as emergency accounts and a limited number of administrators. Management records what these accounts do and reviews it regularly. Any temporary switch-off of a security setting, such as logging or debugging in production, is approved and documented. The default passwords of system accounts are changed or the accounts are locked, and the permission concept says who may use them and how their passwords are kept.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Design & Implementation: the list of privileged permission profiles • the emergency account concept • the list of IT staff • the IT security or administration policy • the list of approved and monitored privileged users • the concept for system accounts"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02"
+      },
+      "id": {
+       "type": "literal",
+       "value": "IAM-02"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Accounts with privileged access",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "Only a small group holds far-reaching rights, such as emergency accounts and a limited number of administrators. Management records what these accounts do and reviews it regularly. Any temporary switch-off of a security setting, such as logging or debugging in production, is approved and documented. The default passwords of system accounts are changed or the accounts are locked, and the permission concept says who may use them and how their passwords are kept.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Test of Effectiveness: system reports of the accounts and their privileged rights • system reports of changes to privileged rights • the reviews of what privileged users did • the approvals of temporary switch-offs of security settings • a system report of the system accounts"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03"
+      },
+      "id": {
+       "type": "literal",
+       "value": "IAM-03"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Periodic recertification of accounts and rights",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "At least once a year, management or internal audit reviews every account and its rights: is the person still active and in the same department, do the rights match the job, and do the rights keep segregation of duties in the system (for example, nobody can both post entries and change master data)?",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Design & Implementation: the documented account management process • a permission concept that requires the yearly recertification and describes it"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03"
+      },
+      "id": {
+       "type": "literal",
+       "value": "IAM-03"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Periodic recertification of accounts and rights",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "At least once a year, management or internal audit reviews every account and its rights: is the person still active and in the same department, do the rights match the job, and do the rights keep segregation of duties in the system (for example, nobody can both post entries and change master data)?",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Test of Effectiveness: the records of the recertification, and of the actions that followed from it"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01"
+      },
+      "id": {
+       "type": "literal",
+       "value": "OPS-01"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Automated batch processing",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "The system processes its jobs, batch runs included, completely, correctly and on time. The jobs are monitored regularly, and IT or the business finds and corrects processing errors promptly. Who sets up, monitors and handles the jobs is defined and communicated.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Design & Implementation: an overview of the jobs that run regularly • the policy for handling system jobs • the list of the people allowed to set up jobs and automatic data transfers"
+      }
+     },
+     {
+      "control": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01"
+      },
+      "id": {
+       "type": "literal",
+       "value": "OPS-01"
+      },
+      "ctrl_label": {
+       "type": "literal",
+       "value": "Automated batch processing",
+       "xml:lang": "en"
+      },
+      "description": {
+       "type": "literal",
+       "value": "The system processes its jobs, batch runs included, completely, correctly and on time. The jobs are monitored regularly, and IT or the business finds and corrects processing errors promptly. Who sets up, monitors and handles the jobs is defined and communicated.",
+       "xml:lang": "en"
+      },
+      "grounding": {
+       "type": "literal",
+       "value": "Test of Effectiveness: a system extract with the status of the jobs • the error logs"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "control",
+     "id",
+     "ctrl_label",
+     "description",
+     "grounding"
+    ]
+   }
+  },
+  "issues": {
+   "results": {
+    "bindings": [
+     {
+      "issue": {
+       "type": "literal",
+       "value": "I-1"
+      },
+      "against": {
+       "type": "literal",
+       "value": "IAM-03 on Quillmark (ToE): one piece of evidence"
+      },
+      "raised_by": {
+       "type": "literal",
+       "value": "Clara Engström"
+      },
+      "response": {
+       "type": "literal",
+       "value": "R-1"
+      },
+      "responded_by": {
+       "type": "literal",
+       "value": "Sofia Marchetti"
+      },
+      "accepted_by": {
+       "type": "literal",
+       "value": "Clara Engström"
+      }
+     },
+     {
+      "issue": {
+       "type": "literal",
+       "value": "I-2"
+      },
+      "against": {
+       "type": "literal",
+       "value": "CHG-01 on Ledgerline (ToE): the control claim"
+      },
+      "raised_by": {
+       "type": "literal",
+       "value": "Hana Kowalczyk"
+      },
+      "response": {
+       "type": "literal",
+       "value": "R-2"
+      },
+      "responded_by": {
+       "type": "literal",
+       "value": "Samuel Achterberg"
+      },
+      "accepted_by": {
+       "type": "literal",
+       "value": "Mateo Ruiz"
+      }
+     },
+     {
+      "issue": {
+       "type": "literal",
+       "value": "I-3"
+      },
+      "against": {
+       "type": "literal",
+       "value": "OPS-01 on Ledgerline (ToE): the support a piece of evidence gives the claim"
+      },
+      "raised_by": {
+       "type": "literal",
+       "value": "Oskar Brennan"
+      },
+      "response": {
+       "type": "literal",
+       "value": "R-3"
+      },
+      "responded_by": {
+       "type": "literal",
+       "value": "Kenji Arai"
+      },
+      "accepted_by": {
+       "type": "literal",
+       "value": "Ada Novak"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "issue",
+     "against",
+     "raised_by",
+     "response",
+     "responded_by",
+     "accepted_by"
+    ]
+   }
+  }
+ }
+}

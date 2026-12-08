@@ -1,0 +1,12 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?Policy ?outcome
+WHERE {
+  ?Policy a ado:ADOPolicy ;
+          ado:hasType ado:PolicyType_WorkItemLinking ;
+          ado:implementedIn ado:Branch_ledgerline_main ;
+          ado:enabled ?enabled ;
+          ado:blocking ?blocking .
+  BIND ( ?enabled && ?blocking AS ?outcome )
+}

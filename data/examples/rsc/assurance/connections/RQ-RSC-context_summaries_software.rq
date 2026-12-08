@@ -1,0 +1,12 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?software (SAMPLE(?lbl) AS ?software_label) (SAMPLE(?desc) AS ?description)
+WHERE {
+  ?software a nf:SoftwareProduct .
+  OPTIONAL { ?software rdfs:label ?l . FILTER ( LANG(?l) = "en" ) }
+  BIND ( COALESCE(STR(?l), REPLACE(STR(?software), "^.*[#/]", "")) AS ?lbl )
+  OPTIONAL { ?software nf:description ?desc . }
+}
+GROUP BY ?software
+ORDER BY ?software_label

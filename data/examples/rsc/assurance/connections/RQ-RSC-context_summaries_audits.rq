@@ -1,0 +1,22 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?year ?status ?reviewer
+       (COUNT(DISTINCT ?statement) AS ?statements)
+       (COUNT(DISTINCT ?procedure) AS ?procedures)
+       (GROUP_CONCAT(DISTINCT ?auditor; SEPARATOR=", ") AS ?auditors)
+WHERE {
+  ?statement a rdf:Statement ;
+             nf:refersTo nf:RSCAudit ;
+             nf:hasYear ?year ;
+             rdf:subject ?procedure .
+  OPTIONAL { ?statement nf:Status ?st . }
+  BIND ( COALESCE(STR(?st), "(no status)") AS ?status )
+  OPTIONAL { ?statement nf:validatedBy ?r . ?r rdfs:label ?rl . }
+  BIND ( COALESCE(STR(?rl), "(nobody)") AS ?reviewer )
+  OPTIONAL { nf:RSCAudit nf:auditTeam ?team .
+             ?a nf:memberOf ?team ; rdfs:label ?al . BIND ( STR(?al) AS ?auditor ) }
+}
+GROUP BY ?year ?status ?reviewer
+ORDER BY ?year ?status ?reviewer

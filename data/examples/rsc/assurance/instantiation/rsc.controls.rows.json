@@ -1,0 +1,142 @@
+{
+ "results": {
+  "bindings": [
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "control": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01"
+    },
+    "control_name": {
+     "type": "literal",
+     "value": "Building, testing and approving changes",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "4",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   },
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "control": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-02"
+    },
+    "control_name": {
+     "type": "literal",
+     "value": "Emergency changes",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "2",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   },
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "control": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-01"
+    },
+    "control_name": {
+     "type": "literal",
+     "value": "Granting accounts and access rights",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "4",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   },
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "control": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-02"
+    },
+    "control_name": {
+     "type": "literal",
+     "value": "Accounts with privileged access",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "4",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   },
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "control": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#IAM-03"
+    },
+    "control_name": {
+     "type": "literal",
+     "value": "Periodic recertification of accounts and rights",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "4",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   },
+   {
+    "year": {
+     "type": "literal",
+     "value": "2025",
+     "datatype": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "control": {
+     "type": "uri",
+     "value": "https://w3id.org/OntoGSN/example/n-financials/nf#OPS-01"
+    },
+    "control_name": {
+     "type": "literal",
+     "value": "Automated batch processing",
+     "xml:lang": "en"
+    },
+    "procedures": {
+     "type": "literal",
+     "value": "2",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   }
+  ]
+ },
+ "head": {
+  "vars": [
+   "year",
+   "control",
+   "control_name",
+   "procedures"
+  ]
+ },
+ "ran": "2026-12-04T18:48:25",
+ "endpoint": "kg/nf"
+}

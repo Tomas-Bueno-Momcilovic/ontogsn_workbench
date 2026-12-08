@@ -1,0 +1,520 @@
+{
+ "ran": "2026-12-05T00:16:15",
+ "endpoint": "kg/ado",
+ "mechanisms": {
+  "branch-policies": {
+   "results": {
+    "bindings": [
+     {
+      "Policy": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_101"
+      },
+      "label": {
+       "type": "literal",
+       "value": "ledgerline/main: Minimum number of reviewers"
+      },
+      "text": {
+       "type": "literal",
+       "value": "enabled, blocking\nnumMinApprovers: 1\ncreatorVoteCounts: false"
+      }
+     },
+     {
+      "Policy": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_102"
+      },
+      "label": {
+       "type": "literal",
+       "value": "ledgerline/main: Required reviewers"
+      },
+      "text": {
+       "type": "literal",
+       "value": "enabled, blocking\nhasRequiredReviewer: [Core Systems]\\Ledgerline Reviewers"
+      }
+     },
+     {
+      "Policy": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_104"
+      },
+      "label": {
+       "type": "literal",
+       "value": "ledgerline/main: Work item linking"
+      },
+      "text": {
+       "type": "literal",
+       "value": "enabled, blocking"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Policy",
+     "label",
+     "text"
+    ]
+   }
+  },
+  "min-approvers": {
+   "results": {
+    "bindings": [
+     {
+      "Policy": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_101"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Policy",
+     "outcome"
+    ]
+   }
+  },
+  "creator-vote": {
+   "results": {
+    "bindings": [
+     {
+      "Policy": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_101"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Policy",
+     "outcome"
+    ]
+   }
+  },
+  "required-reviewer": {
+   "results": {
+    "bindings": [
+     {
+      "Policy": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_102"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Policy",
+     "outcome"
+    ]
+   }
+  },
+  "work-item-linking": {
+   "results": {
+    "bindings": [
+     {
+      "Policy": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_104"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Policy",
+     "outcome"
+    ]
+   }
+  },
+  "pull-requests": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Pull Request 1427"
+      },
+      "text": {
+       "type": "literal",
+       "value": "Fix the VAT code mapping for service fees\nsourceBranch: bugfix/vat-service-fees\ncreatedBy: Priya Natarajan\nclosedOn: 2025-03-27T09:18:00+00:00"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Pull Request 1463"
+      },
+      "text": {
+       "type": "literal",
+       "value": "Hotfix: duplicate instalment on contract renewal\nsourceBranch: hotfix/duplicate-instalment\ncreatedBy: Jonas Weir\nclosedOn: 2025-07-02T19:05:00+00:00"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "label": {
+       "type": "literal",
+       "value": "Pull Request 1489"
+      },
+      "text": {
+       "type": "literal",
+       "value": "Raise the timeout of the month-end posting batch\nsourceBranch: bugfix/month-end-timeout\ncreatedBy: Priya Natarajan\nclosedOn: 2025-10-21T15:48:00+00:00"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "label",
+     "text"
+    ]
+   }
+  },
+  "enough-approvals": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "numMinApprovers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "numTotalApproved": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "numMinApprovers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "numTotalApproved": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "numMinApprovers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "numTotalApproved": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "numMinApprovers",
+     "numTotalApproved",
+     "outcome"
+    ]
+   }
+  },
+  "second-person": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "outcome"
+    ]
+   }
+  },
+  "work-item": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "outcome"
+    ]
+   }
+  },
+  "approved-afterwards": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "outcome"
+    ]
+   }
+  },
+  "emergency-list": {
+   "results": {
+    "bindings": [
+     {
+      "pullRequest": {
+       "type": "literal",
+       "value": "1427",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Fix the VAT code mapping for service fees"
+      },
+      "closed": {
+       "type": "literal",
+       "value": "2025-03-27"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "2318",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "approvedBy": {
+       "type": "literal",
+       "value": "Mara Lindqvist"
+      },
+      "approved": {
+       "type": "literal",
+       "value": "2025-03-28"
+      }
+     },
+     {
+      "pullRequest": {
+       "type": "literal",
+       "value": "1463",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Hotfix: duplicate instalment on contract renewal"
+      },
+      "closed": {
+       "type": "literal",
+       "value": "2025-07-02"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "2349",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "approvedBy": {
+       "type": "literal",
+       "value": "Mara Lindqvist"
+      },
+      "approved": {
+       "type": "literal",
+       "value": "2025-07-04"
+      }
+     },
+     {
+      "pullRequest": {
+       "type": "literal",
+       "value": "1489",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Raise the timeout of the month-end posting batch"
+      },
+      "closed": {
+       "type": "literal",
+       "value": "2025-10-21"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "2370",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "approvedBy": {
+       "type": "literal",
+       "value": "Asha Okonkwo"
+      },
+      "approved": {
+       "type": "literal",
+       "value": "2025-10-22"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "pullRequest",
+     "title",
+     "closed",
+     "workItem",
+     "approvedBy",
+     "approved"
+    ]
+   }
+  }
+ }
+}

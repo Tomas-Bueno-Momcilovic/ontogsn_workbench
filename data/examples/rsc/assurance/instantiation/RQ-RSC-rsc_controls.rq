@@ -1,0 +1,17 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+
+SELECT ?year ?control ?control_name (COUNT(DISTINCT ?procedure) AS ?procedures)
+WHERE {
+  ?statement a rdf:Statement ;
+             rdf:subject ?procedure ;
+             nf:hasYear ?year ;
+             nf:refersTo nf:RSCAudit .
+  ?procedure a nf:Procedure .
+  ?control a nf:Control ;
+           nf:implementedBy ?procedure .
+  OPTIONAL { ?control rdfs:label ?control_name . FILTER ( LANG(?control_name) = "en" ) }
+}
+GROUP BY ?year ?control ?control_name
+ORDER BY ?year ?control

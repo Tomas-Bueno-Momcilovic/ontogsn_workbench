@@ -10,6 +10,8 @@ The Workbench uses semantic versions, from 0.3.0 on. Each version has a git tag 
 - Audit pane: the assurance case of an audit as a map of dots, with a glance and a detail panel. The pane comes from the Assurance Case Hub. It has the views "Template" and "Example", and it takes the full size of its slot.
 - `data/examples/rsc_assurance_case.json`: the public example case of the Audit pane, with fictional data.
 - `tests/audit_check.mjs`: a test of the data and of the layout of the Audit pane.
+- `tools/builder/`: the builder of the assurance case, from the Assurance Case Hub, with its test. It writes the case of the Audit pane, and it reads shared code and data from a clone of the Hub.
+- `data/examples/rsc/`: the instantiation, the connections, the built case and the query registry of the public example.
 
 ### Changed
 - The README names the repository `fortiss/ontogsn_workbench`.

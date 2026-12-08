@@ -18,6 +18,7 @@ The Workbench is a static web application. The browser loads ES modules directly
 | Vendor | `vendor/` | Third-party libraries as files, so that the Workbench starts without a network. The import map names D3 as `d3` and Oxigraph as `oxigraph`. The record `vendor/VENDOR.json` gives the version, the license, the source and the hash of each library, and the state of the copies from OntoGSN. |
 | Images | `images/` | The icon of the page and the three pictures of the README, `interface_*.png`. |
 | Tests | `tests/` | The query test with its record, and the test of the Audit pane. |
+| Tools | `tools/` | Python tools that a person runs. The page does not load them. `tools/builder/` builds the assurance case of the Audit pane, and it reads shared code and data from a clone of the Assurance Case Hub. |
 
 A module imports the code of another layer through an alias of the import map: `@core/`, `@rdf/`, `@panes/`, `@bridges/`, `@vendor/`, `@data/`. No module imports through a relative path that leaves its own folder. The import map in `index.html` is the one place that names the folders, so a folder can move with one edit.
 
@@ -89,6 +90,7 @@ The layout module (`core/layout.js`) uses the same life cycle. When one slot tak
 |---|---|---|
 | Query test | `python tests/query_check.py` | It loads the datasets of `core/rdf/config.js` into Oxigraph, runs each file in `data/queries/`, and compares the counts with `tests/query_counts.json`. A read query gives a number of rows. An update gives the numbers of added and removed triples. |
 | Audit test | `node tests/audit_check.mjs` | It reads `data/examples/rsc_assurance_case.json` and imports the half of `panes/audit/audit.app.js` that has no DOM. It checks the model, the layout of the map and the rules of the view. It needs node 22.7 or later. |
+| Builder test | `python tools/builder/selftest.py` | It builds a small case in a temporary folder and checks the model, the instantiation and the connections. It then compares the committed build of the example with a new one. It needs a clone of the Assurance Case Hub (`tools/builder/README.md`). |
 
 The record `tests/query_counts.json` also holds the test value for each parameter of a query template, and the row of values for each write query of OntoGSN. After a change of the data or of a query, read the difference. If the new count is correct, run the script with `--update` and commit the record. The script needs `pip install pyoxigraph`.
 

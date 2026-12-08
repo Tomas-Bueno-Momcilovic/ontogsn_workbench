@@ -1,0 +1,26 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?software (SAMPLE(?cid) AS ?control) (SAMPLE(?name) AS ?control_name)
+       (SAMPLE(?area_lbl) AS ?area)
+       (GROUP_CONCAT(DISTINCT ?test_lbl; separator=", ") AS ?tests)
+       (COUNT(DISTINCT ?file) AS ?files)
+WHERE {
+  ?ctrl a nf:Control ;
+        nf:implementedBy ?procedure .
+  ?procedure a nf:Procedure ;
+             nf:controls ?software ;
+             nf:facilitates ?test .
+  ?test a nf:auditType ; rdfs:label ?tl .
+  ?statement a rdf:Statement ;
+             rdf:subject ?procedure ;
+             nf:refersTo nf:RSCAudit .
+  BIND ( REPLACE(STR(?ctrl), "^.*[#/]", "") AS ?cid )
+  OPTIONAL { ?ctrl rdfs:label ?name . FILTER ( LANG(?name) = "en" ) }
+  OPTIONAL { ?ctrl nf:facilitates ?a . ?a rdfs:label ?area_lbl . }
+  BIND ( STR(?tl) AS ?test_lbl )
+  OPTIONAL { ?procedure nf:groundedBy ?file . ?file a nf:File . }
+}
+GROUP BY ?software ?ctrl
+ORDER BY ?software ?control

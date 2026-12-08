@@ -36,7 +36,8 @@ The interface leverages an in-browser RDF triple store via Oxigraph to load and 
 │   └───examples     example input files
 ├───vendor           the library files
 ├───images           the icon of the page and the pictures of this file
-└───tests            the query test and the test of the Audit pane
+├───tests            the query test and the test of the Audit pane
+└───tools            the builder of the assurance case of the Audit pane
 ```
 
 [ARCHITECTURE.md](ARCHITECTURE.md) describes the layers, the life cycle of a pane, the conventions, the rules and the tests. Read it before you change the code. The folders [core](core/README.md), [panes](panes/README.md) and [data](data/README.md) have their own README files, and each pane has a README file with a picture. [CHANGELOG.md](CHANGELOG.md) lists the changes of each version.

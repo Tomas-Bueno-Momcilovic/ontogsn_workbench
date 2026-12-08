@@ -1,0 +1,26 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?pullRequest ?title ?closed ?workItem ?approvedBy ?approved
+WHERE {
+  ?pullRequestIRI a ado:ADOPullRequest ;
+                  ado:hasTag "emergency" ;
+                  ado:targetBranch ado:Branch_ledgerline_main ;
+                  ado:pullRequestId ?pullRequest ;
+                  ado:title ?title ;
+                  ado:closedOn ?closedOn .
+  FILTER ( YEAR(?closedOn) = 2025 )
+  BIND ( SUBSTR(STR(?closedOn), 1, 10) AS ?closed )
+  OPTIONAL {
+    ?pullRequestIRI ado:relatedTo ?workItemIRI .
+    ?workItemIRI a ado:ADOWorkItem ;
+                 ado:workItemId ?workItem .
+    OPTIONAL {
+      ?workItemIRI ado:closedBy ?approverIRI ;
+                   ado:closedOn ?approvedOn .
+      ?approverIRI rdfs:label ?approvedBy .
+      BIND ( SUBSTR(STR(?approvedOn), 1, 10) AS ?approved )
+    }
+  }
+}
+ORDER BY ?closedOn

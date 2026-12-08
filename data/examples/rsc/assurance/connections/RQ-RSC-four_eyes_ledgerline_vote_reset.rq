@@ -1,0 +1,24 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?Branch ?branch ?outcome
+WHERE {
+  ?Repo a ado:ADORepository ;
+        rdfs:label ?repoLabel .
+  FILTER ( STR(?repoLabel) = "ledgerline" )
+  ?Branch a ado:ADOBranch ;
+          ado:hasRepository ?Repo ;
+          rdfs:label ?branchLabel .
+  FILTER ( STR(?branchLabel) IN ("main", "master") )
+  OPTIONAL { ?Repo ado:hasProject ?Project . ?Project rdfs:label ?projectLabel . }
+  BIND ( CONCAT(COALESCE(CONCAT(STR(?projectLabel), "/"), ""), STR(?repoLabel), "/", STR(?branchLabel)) AS ?branch )
+  BIND ( EXISTS {
+           ?policy a ado:ADOPolicy ;
+                   ado:implementedIn ?Branch ;
+                   ado:hasType ?type ;
+                   ado:enabled true ;
+                   ado:resetOnSrcPush true .
+           ?type rdfs:label ?typeLabel .
+           FILTER ( STR(?typeLabel) = "Minimum number of reviewers" )
+         } AS ?outcome )
+}

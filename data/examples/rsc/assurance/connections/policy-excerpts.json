@@ -1,0 +1,83 @@
+{
+  "kind": "evidence",
+  "about": "Controls CHG-01 and CHG-02 on Ledgerline, their design: the passages of the Software Development Policy that each control rests on. The organization and audit ontology (kg/nf) records each passage as an nf:Excerpt of the policy file, word for word, with the checksum of its text and the control that it supports (nf:supportsControl). The existing design solution of each control refers to one part per excerpt of its control, in place of the policy file: the excerpts are parts of the file. The queries that list them are no mechanisms; they name the parts. A program finds each excerpt in the policy file again. If the file no longer holds an excerpt word for word, the check answers FALSE for that part, a revise issue is raised against the claim, and the solution is no longer true.",
+  "endpoint": "kg/nf",
+  "prefixes": {
+    "nf": "https://w3id.org/OntoGSN/example/n-financials/nf#"
+  },
+  "storage": {
+    "id": "Store-nf",
+    "label": "The organization and audit ontology of N Financials (kg/nf, fictional)",
+    "url": ""
+  },
+  "mechanisms": {
+    "unchanged": {
+      "kind": "check",
+      "decides": [
+        "truth"
+      ],
+      "label": "Each excerpt still stands word for word in the policy file",
+      "about": "A Python program reads each excerpt from the ontology and the policy file from the example's files. The excerpt holds when its text has the recorded SHA-256 checksum and the file still contains the text word for word. A change of the file that touches an excerpt is found this way.",
+      "program": "policy-excerpts.unchanged.py",
+      "args": [
+        "--file",
+        "File_678c4cbe"
+      ],
+      "automated": true,
+      "instance": "Excerpt",
+      "outcome": "outcome",
+      "label_var": "label",
+      "issue": "{label} no longer stands word for word in {file}: {reason}"
+    }
+  },
+  "targets": {
+    "design": {
+      "match": {
+        "control": "CHG-02",
+        "software": "Ledgerline"
+      },
+      "solution": {
+        "id": "RSC.2025.Sn1.1.Ledgerline.CHG02.678c4cbe-DnI",
+        "existing": true,
+        "position": 1
+      },
+      "artefact": {
+        "id": "Ev.678c4cbe",
+        "existing": true
+      },
+      "parts": {
+        "query": "RQ-RSC-policy_excerpts_parts.rq",
+        "instance": "Excerpt",
+        "label_var": "label",
+        "text_var": "text"
+      },
+      "check": [
+        "unchanged"
+      ]
+    },
+    "design-chg01": {
+      "match": {
+        "control": "CHG-01",
+        "software": "Ledgerline"
+      },
+      "solution": {
+        "id": "RSC.2025.Sn1.1.Ledgerline.CHG01.678c4cbe-DnI",
+        "existing": true
+      },
+      "artefact": {
+        "id": "Ev.678c4cbe",
+        "existing": true
+      },
+      "parts": {
+        "query": "RQ-RSC-policy_excerpts_parts_chg01.rq",
+        "instance": "Excerpt",
+        "label_var": "label",
+        "text_var": "text"
+      },
+      "check": [
+        "unchanged"
+      ]
+    }
+  },
+  "results": "policy-excerpts.results.json"
+}

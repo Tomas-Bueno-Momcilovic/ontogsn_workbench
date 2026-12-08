@@ -1,0 +1,1418 @@
+{
+ "ran": "2026-12-05T00:16:16",
+ "endpoint": "kg/ado",
+ "mechanisms": {
+  "pull-requests": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1412"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-02-11T10:15:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Add the rounding rule for quarterly instalments"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Jonas Weir"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1412",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-03-26T15:40:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Fix the VAT code mapping for service fees"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Priya Natarajan"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1427",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1435"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-04-14T08:50:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Show the open balance on the contract summary"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Noor Haddad"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1435",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1440"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-05-07T09:05:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Upgrade the posting service to the new runtime"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Leo Brandt"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1440",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1449"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-06-02T14:12:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Validate the IBAN before a direct debit is set up"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Kenji Arai"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1449",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1458"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-06-19T13:30:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Block contract edits after the month-end close"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Sofia Marchetti"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1458",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-07-02T18:20:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Hotfix: duplicate instalment on contract renewal"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Jonas Weir"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1463",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1470"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-08-05T10:40:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Log every change of a contract's payment plan"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Elif Demir"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1470",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1481"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-09-15T11:00:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Export the audit trail of contract changes"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Elif Demir"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1481",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "date": {
+       "type": "literal",
+       "value": "2025-10-21T09:25:00+00:00",
+       "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Raise the timeout of the month-end posting batch"
+      },
+      "creator": {
+       "type": "literal",
+       "value": "Priya Natarajan"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "number": {
+       "type": "literal",
+       "value": "1489",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "number",
+     "title",
+     "date",
+     "creator",
+     "numReviewers"
+    ]
+   }
+  },
+  "has-reviewer": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1412"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Add the rounding rule for quarterly instalments"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Fix the VAT code mapping for service fees"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1435"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Show the open balance on the contract summary"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1440"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Upgrade the posting service to the new runtime"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1449"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Validate the IBAN before a direct debit is set up"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1458"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Block contract edits after the month-end close"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Hotfix: duplicate instalment on contract renewal"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1470"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Log every change of a contract's payment plan"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1481"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Export the audit trail of contract changes"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "2",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Raise the timeout of the month-end posting batch"
+      },
+      "numReviewers": {
+       "type": "literal",
+       "value": "1",
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "title",
+     "numReviewers",
+     "outcome"
+    ]
+   }
+  },
+  "other-reviewer": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1412"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Add the rounding rule for quarterly instalments"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_JonasWeir"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Fix the VAT code mapping for service fees"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_PriyaNatarajan"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1435"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Show the open balance on the contract summary"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_NoorHaddad"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1440"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Upgrade the posting service to the new runtime"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_LeoBrandt"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1449"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Validate the IBAN before a direct debit is set up"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_KenjiArai"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1458"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Block contract edits after the month-end close"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_SofiaMarchetti"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Hotfix: duplicate instalment on contract renewal"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_JonasWeir"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1470"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Log every change of a contract's payment plan"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_ElifDemir"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1481"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Export the audit trail of contract changes"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_ElifDemir"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Raise the timeout of the month-end posting batch"
+      },
+      "Creator": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Person_PriyaNatarajan"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "title",
+     "Creator",
+     "outcome"
+    ]
+   }
+  },
+  "required-vote": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1412"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Add the rounding rule for quarterly instalments"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Fix the VAT code mapping for service fees"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1435"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Show the open balance on the contract summary"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1440"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Upgrade the posting service to the new runtime"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1449"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Validate the IBAN before a direct debit is set up"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1458"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Block contract edits after the month-end close"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Hotfix: duplicate instalment on contract renewal"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1470"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Log every change of a contract's payment plan"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1481"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Export the audit trail of contract changes"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Raise the timeout of the month-end posting batch"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "title",
+     "outcome"
+    ]
+   }
+  },
+  "merged": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1412"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Add the rounding rule for quarterly instalments"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1412"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Fix the VAT code mapping for service fees"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1427"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1435"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Show the open balance on the contract summary"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1435"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1440"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Upgrade the posting service to the new runtime"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1440"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1449"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Validate the IBAN before a direct debit is set up"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1449"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1458"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Block contract edits after the month-end close"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1458"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Hotfix: duplicate instalment on contract renewal"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1463"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1470"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Log every change of a contract's payment plan"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1470"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1481"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Export the audit trail of contract changes"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1481"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Raise the timeout of the month-end posting batch"
+      },
+      "merge": {
+       "type": "literal",
+       "value": "Merge for PR 1489"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "title",
+     "merge",
+     "outcome"
+    ]
+   }
+  },
+  "work-item": {
+   "results": {
+    "bindings": [
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1412"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Add the rounding rule for quarterly instalments"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2301"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1427"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Fix the VAT code mapping for service fees"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2318"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1435"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Show the open balance on the contract summary"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2324"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1440"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Upgrade the posting service to the new runtime"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2330"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1449"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Validate the IBAN before a direct debit is set up"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2337"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1458"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Block contract edits after the month-end close"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2341"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1463"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Hotfix: duplicate instalment on contract renewal"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2349"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1470"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Log every change of a contract's payment plan"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2355"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1481"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Export the audit trail of contract changes"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2362"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "PullRequest": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_1489"
+      },
+      "title": {
+       "type": "literal",
+       "value": "Raise the timeout of the month-end posting batch"
+      },
+      "workItem": {
+       "type": "literal",
+       "value": "Work item 2370"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "PullRequest",
+     "title",
+     "workItem",
+     "outcome"
+    ]
+   }
+  },
+  "branch-policies": {
+   "results": {
+    "bindings": [
+     {
+      "Branch": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Branch_ledgerline_main"
+      },
+      "branch": {
+       "type": "literal",
+       "value": "Core Systems/ledgerline/main"
+      },
+      "policies": {
+       "type": "literal",
+       "value": "Minimum number of reviewers: enabled, blocking, min approvers 1, creator vote counts false, votes reset on push true; Required reviewers: enabled, blocking; Build: enabled, blocking, build ledgerline-ci; Work item linking: enabled, blocking; Comment requirements: enabled, blocking; Require a merge strategy: enabled, blocking"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Branch",
+     "branch",
+     "policies"
+    ]
+   }
+  },
+  "reviewer-policy": {
+   "results": {
+    "bindings": [
+     {
+      "Branch": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Branch_ledgerline_main"
+      },
+      "branch": {
+       "type": "literal",
+       "value": "Core Systems/ledgerline/main"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Branch",
+     "branch",
+     "outcome"
+    ]
+   }
+  },
+  "build-policy": {
+   "results": {
+    "bindings": [
+     {
+      "Branch": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Branch_ledgerline_main"
+      },
+      "branch": {
+       "type": "literal",
+       "value": "Core Systems/ledgerline/main"
+      },
+      "build": {
+       "type": "literal",
+       "value": "ledgerline-ci",
+       "xml:lang": "en"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Branch",
+     "branch",
+     "build",
+     "outcome"
+    ]
+   }
+  },
+  "vote-reset": {
+   "results": {
+    "bindings": [
+     {
+      "Branch": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/ado#Branch_ledgerline_main"
+      },
+      "branch": {
+       "type": "literal",
+       "value": "Core Systems/ledgerline/main"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "Branch",
+     "branch",
+     "outcome"
+    ]
+   }
+  }
+ }
+}

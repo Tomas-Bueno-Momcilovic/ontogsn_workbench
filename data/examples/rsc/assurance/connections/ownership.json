@@ -1,0 +1,14 @@
+{
+  "kind": "rule",
+  "about": "Rule 1.1: a control claim is owned by the person responsible for the procedure behind it. For every nf:Procedure that is the basis of a goal, if the procedure nf:hasResponsiblePerson a person, then the goal gsnaug:ownedBy that person: the Process/Software Owner of the system.",
+  "endpoint": "kg/nf",
+  "prefixes": {
+    "nf": "https://w3id.org/OntoGSN/example/n-financials/nf#"
+  },
+  "links": [
+    { "from": "procedure", "property": "nf:hasResponsiblePerson", "to": "owner" }
+  ],
+  "fetch": "RQ-RSC-ownership_fetch.rq",
+  "rule": "RL-RSC-ownership.rq",
+  "facts": "ownership.facts.ttl"
+}

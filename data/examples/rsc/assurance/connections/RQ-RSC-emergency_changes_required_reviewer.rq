@@ -1,0 +1,13 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?Policy ?outcome
+WHERE {
+  ?Policy a ado:ADOPolicy ;
+          ado:hasType ado:PolicyType_RequiredReviewers ;
+          ado:implementedIn ado:Branch_ledgerline_main ;
+          ado:enabled ?enabled ;
+          ado:blocking ?blocking .
+  OPTIONAL { ?Policy ado:hasRequiredReviewer ?reviewer . }
+  BIND ( ?enabled && ?blocking && BOUND(?reviewer) AS ?outcome )
+}

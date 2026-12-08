@@ -1,0 +1,14 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?Excerpt ?label ?file ?checksum ?text
+WHERE {
+  ?Excerpt a nf:Excerpt ;
+           nf:excerptOf nf:File_678c4cbe ;
+           nf:supportsControl nf:CHG-02 ;
+           rdfs:label ?label .
+  nf:File_678c4cbe rdfs:label ?file .
+  OPTIONAL { ?Excerpt nf:hasTextChecksum ?checksum . }
+  OPTIONAL { ?Excerpt nf:hasText ?text . }
+}
+ORDER BY ?label

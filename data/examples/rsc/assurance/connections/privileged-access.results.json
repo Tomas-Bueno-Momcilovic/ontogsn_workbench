@@ -1,0 +1,242 @@
+{
+ "ran": "2026-12-05T00:16:17",
+ "endpoint": "kg/identity",
+ "mechanisms": {
+  "accounts": {
+   "results": {
+    "bindings": [
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_gk_admin_01"
+      },
+      "name": {
+       "type": "literal",
+       "value": "gk-admin-01"
+      },
+      "kind": {
+       "type": "literal",
+       "value": "Administrator",
+       "xml:lang": "en"
+      },
+      "owner": {
+       "type": "literal",
+       "value": "Ines Carvalho"
+      }
+     },
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_gk_admin_02"
+      },
+      "name": {
+       "type": "literal",
+       "value": "gk-admin-02"
+      },
+      "kind": {
+       "type": "literal",
+       "value": "Administrator",
+       "xml:lang": "en"
+      },
+      "owner": {
+       "type": "literal",
+       "value": "Elif Demir"
+      }
+     },
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_gk_breakglass"
+      },
+      "name": {
+       "type": "literal",
+       "value": "gk-breakglass"
+      },
+      "kind": {
+       "type": "literal",
+       "value": "Emergency account",
+       "xml:lang": "en"
+      },
+      "owner": {
+       "type": "literal",
+       "value": "Ines Carvalho"
+      }
+     },
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_svc_provisioning"
+      },
+      "name": {
+       "type": "literal",
+       "value": "svc-provisioning"
+      },
+      "kind": {
+       "type": "literal",
+       "value": "System account",
+       "xml:lang": "en"
+      },
+      "owner": {
+       "type": "literal",
+       "value": "Noor Haddad"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "account",
+     "name",
+     "kind",
+     "owner"
+    ]
+   }
+  },
+  "approved": {
+   "results": {
+    "bindings": [
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_gk_admin_01"
+      },
+      "name": {
+       "type": "literal",
+       "value": "gk-admin-01"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_gk_admin_02"
+      },
+      "name": {
+       "type": "literal",
+       "value": "gk-admin-02"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_gk_breakglass"
+      },
+      "name": {
+       "type": "literal",
+       "value": "gk-breakglass"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_svc_provisioning"
+      },
+      "name": {
+       "type": "literal",
+       "value": "svc-provisioning"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "account",
+     "name",
+     "outcome"
+    ]
+   }
+  },
+  "named-owner": {
+   "results": {
+    "bindings": [
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_gk_admin_01"
+      },
+      "name": {
+       "type": "literal",
+       "value": "gk-admin-01"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_gk_admin_02"
+      },
+      "name": {
+       "type": "literal",
+       "value": "gk-admin-02"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_gk_breakglass"
+      },
+      "name": {
+       "type": "literal",
+       "value": "gk-breakglass"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     },
+     {
+      "account": {
+       "type": "uri",
+       "value": "https://w3id.org/OntoGSN/example/n-financials/identity#Account_svc_provisioning"
+      },
+      "name": {
+       "type": "literal",
+       "value": "svc-provisioning"
+      },
+      "outcome": {
+       "type": "literal",
+       "value": "true",
+       "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+     }
+    ]
+   },
+   "head": {
+    "vars": [
+     "account",
+     "name",
+     "outcome"
+    ]
+   }
+  }
+ }
+}

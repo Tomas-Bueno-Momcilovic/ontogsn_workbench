@@ -1,0 +1,13 @@
+PREFIX ado:  <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?PullRequest ?outcome
+WHERE {
+  ?PullRequest a ado:ADOPullRequest ;
+               ado:hasTag "emergency" ;
+               ado:targetBranch ado:Branch_ledgerline_main ;
+               ado:hasStatus ?status ;
+               ado:closedOn ?closedOn .
+  FILTER ( STR(?status) = "completed" && YEAR(?closedOn) = 2025 )
+  BIND ( EXISTS { ?PullRequest ado:relatedTo ?workItem . ?workItem a ado:ADOWorkItem } AS ?outcome )
+}
