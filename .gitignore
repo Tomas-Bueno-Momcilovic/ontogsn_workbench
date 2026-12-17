@@ -4,3 +4,6 @@ api.txt
 __pycache__/
 .mypy_cache/
 .hub.lock*
+# The case folders of a run of the example: python tools/builder/example.py export
+# writes them again.
+data/examples/rsc/assurance/runs/*/exports/

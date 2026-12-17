@@ -33,7 +33,7 @@ import hashlib
 from typing import NamedTuple
 
 from ac import config
-from app import paths
+from builder import layout as paths
 
 GSNAUG = 'https://w3id.org/OntoGSN/augmentation#'
 PROV = 'http://www.w3.org/ns/prov#'

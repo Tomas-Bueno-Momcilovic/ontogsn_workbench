@@ -1,0 +1,36 @@
+# The identity platform ontology of the example: the schema.
+#
+# Invented for the example, in the style of an identity governance export:
+# the systems it manages, their privileged accounts, who owns each one, and
+# the approved list of privileged access. This ontology imports no other.
+
+@prefix idm: <https://w3id.org/OntoGSN/example/n-financials/identity#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/identity> a owl:Ontology ;
+    rdfs:label "Identity platform ontology (schema)"@en ;
+    rdfs:comment "The identity platform ontology of the example: the schema. Invented for the example, in the style of an identity governance export: the systems it manages, their privileged accounts, who owns each one, and the approved list of privileged access. This ontology imports no other."@en .
+
+idm:System a owl:Class ; rdfs:label "Managed system"@en .
+idm:Identity a owl:Class ; rdfs:label "Identity"@en .
+idm:PrivilegedAccount a owl:Class ; rdfs:label "Privileged account"@en .
+idm:ApprovedList a owl:Class ; rdfs:label "Approved privileged access list"@en .
+idm:onSystem a owl:ObjectProperty ; rdfs:label "on system"@en ;
+    rdfs:domain idm:PrivilegedAccount ; rdfs:range idm:System .
+idm:accountOwner a owl:ObjectProperty ; rdfs:label "account owner"@en ;
+    rdfs:domain idm:PrivilegedAccount ; rdfs:range idm:Identity .
+idm:listedIn a owl:ObjectProperty ; rdfs:label "listed in"@en ;
+    rdfs:domain idm:PrivilegedAccount ; rdfs:range idm:ApprovedList .
+idm:approvedBy a owl:ObjectProperty ; rdfs:label "approved by"@en ;
+    rdfs:domain idm:ApprovedList ; rdfs:range idm:Identity .
+idm:listFor a owl:ObjectProperty ; rdfs:label "list for"@en ;
+    rdfs:domain idm:ApprovedList ; rdfs:range idm:System .
+idm:accountKind a owl:DatatypeProperty ; rdfs:label "account kind"@en ;
+    rdfs:domain idm:PrivilegedAccount ; rdfs:range rdf:langString .
+idm:approvedOn a owl:DatatypeProperty ; rdfs:label "approved on"@en ;
+    rdfs:domain idm:ApprovedList ; rdfs:range xsd:dateTime .
+idm:email a owl:DatatypeProperty ; rdfs:label "e-mail address"@en ;
+    rdfs:domain idm:Identity ; rdfs:range xsd:string .

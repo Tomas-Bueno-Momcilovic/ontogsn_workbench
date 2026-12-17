@@ -32,7 +32,7 @@ import hub_clone  # noqa: E402,F401  (the clone of the Hub, on the module path)
 
 from builder import instantiate                         # noqa: E402
 from builder import source                              # noqa: E402
-from app import paths                              # noqa: E402
+from builder import layout as paths               # noqa: E402
 
 
 def _dirs(root):

@@ -1,0 +1,34 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?software ?control ?evidence ?test ?doc ?evidence_file ?evidence_location ?store ?round ?file
+WHERE {
+  ?statement rdf:subject ?procedure ;
+    nf:refersTo nf:RSCAudit .
+  ?ctrl nf:implementedBy ?procedure .
+  ?procedure nf:controls ?product ;
+    nf:facilitates ?kind ;
+    nf:groundedBy ?nfFile .
+  ?kind a nf:auditType .
+  ?product rdfs:label ?software .
+  FILTER(LANG(?software) = "en")
+  ?nfFile rdfs:label ?evidence_file .
+  OPTIONAL { ?nfFile nf:hasPath ?evidence_location }
+  OPTIONAL { ?nfFile nf:storedIn ?folder }
+  OPTIONAL { ?nfFile nf:createdOn ?created }
+  BIND(REPLACE(STRAFTER(STR(?ctrl), "#"), "[^A-Za-z0-9.]", "") AS ?control)
+  BIND(SUBSTR(STRAFTER(STR(?nfFile), "#File_"), 1, 8) AS ?evidence)
+  BIND(?evidence AS ?file)
+  BIND(STRAFTER(STR(?nfFile), "#") AS ?doc)
+  BIND(IF(?kind = nf:designAndImplementation, "DnI", "ToE") AS ?test)
+  BIND(IRI(CONCAT(STR(?namespace), "Store_", REPLACE(REPLACE(STRAFTER(STR(?folder), "#"), "^[^_]*_", ""), "[^A-Za-z0-9.]", ""))) AS ?store)
+  BIND(IF(EXISTS {
+    ?issue nf:raisedAgainst ?other ;
+      nf:targetKind nf:Claim ;
+      nf:createdOn ?raised .
+    ?other nf:implements ?ctrl ;
+      nf:controls ?product .
+    FILTER(?created > ?raised)
+  }, 2, 1) AS ?round)
+}
+ORDER BY ?software ?control ?test ?evidence

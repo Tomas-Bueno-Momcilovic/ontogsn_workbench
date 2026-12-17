@@ -11,9 +11,10 @@ The builder shares code and data with the runner of the Hub. It reads these part
 | Part | Where in the clone |
 | :--- | :--- |
 | The paths, the lock and the atomic write | `app/paths.py`, `app/hublib.py` |
-| The namespaces, the SHACL check, the order of the rules and of a query | `tools/ac/config.py`, `checks.py`, `rules.py`, `sparql_order.py` |
+| The namespaces, the shapes, the order of the rules and of a query | `tools/ac/config.py`, `checks.py`, `rules.py`, `sparql_order.py` |
 | OntoGSN-Main, the OntoGSN Augmentation, their shapes and their rules | `vendor/ontogsn/` |
-| The argument, the pattern, the domain ontologies, the evidence files and three label files of the example | `examples/rsc/` |
+| The auditing process and its runner, for the recording of the example | `process/`, `hub.py`, `tools/ac/runner.py` |
+| The change impact analysis, for the impacts of the example | `tools/eval_cia.py`, `process/impact/cia/` |
 
 The clone is the folder that the environment variable `AC_HUB` names. Without the variable, the builder reads the folder `fincomp_ac` next to the Workbench. The module `hub_clone.py` finds the clone and stops a tool with a message if no clone is there.
 
@@ -21,19 +22,24 @@ The builder needs Python 3.10 or later and the packages of `requirements.txt` of
 
 ## The example
 
-The public example is the Regulatory Software Controls audit of the company "N Financials". All its names are invented. The Workbench holds the files that only the builder reads and writes.
+The public example is the Regulatory Software Controls audit of the company "N Financials". All its names are invented. The Workbench holds the whole example, under `data/examples/rsc/`. Its `README.md` describes the case.
 
 | Folder or file | Content |
 | :--- | :--- |
+| `data/examples/rsc/assurance/argument/` | The root of the case, and the manual mechanisms. |
+| `data/examples/rsc/kg/`, `data/examples/rsc/files/` | The five domain ontologies, and the evidence as real files. |
+| `data/examples/rsc/process/` | The audit pattern, the load spec and the play spec with their reads, and the spec of the change impact analysis. |
 | `data/examples/rsc/assurance/instantiation/` | The spec that instantiates the audit pattern, its queries and its rows. See its `README.md`. |
 | `data/examples/rsc/assurance/connections/` | The connections between the case and the knowledge graph, their queries and their results. See its `README.md`. |
 | `data/examples/rsc/assurance/audits.json` | The audit runs and the reviews of the manual mechanisms. |
 | `data/examples/rsc/assurance/built/` | The built case. See its `README.md`. |
-| `data/examples/rsc/registry.csv` | One row for each query of the two folders, and one row for the rule of the builder. |
+| `data/examples/rsc/assurance/runs/` | The recording of the example. |
+| `data/examples/rsc/assurance/impact/` | The impacts of the six scenarios of the change impact analysis. |
+| `data/examples/rsc/registry.csv` | One row for each query of the example, and one row for the rule of the builder. |
 | `data/examples/rsc/QUERY-COMMENTS.md` | The comments that the query files held before. |
 | `data/examples/rsc_assurance_case.json` | The built case without its JavaScript wrapper, for the Audit pane. |
 
-The tool `example.py` joins the example of the clone and these files in a temporary root. It runs one verb on that root, copies the files of the Workbench back, and writes the data file of the Audit pane.
+The tool `example.py` runs one verb on the root of the example. After a build, it writes the data file of the Audit pane.
 
 | Task | Command |
 | :--- | :--- |
@@ -48,12 +54,52 @@ The tool `example.py` joins the example of the clone and these files in a tempor
 
 After a build, run `node tests/audit_check.mjs`. A build writes a new time into the built files, so commit a build only when its sources changed.
 
+## The recording of the example
+
+A recording of the example is one audit cycle of the example, played from its start to its end, with a snapshot of the case after each phase. The runner of the clone plays it: the verb `run` of `example.py` gives its arguments to `hub.py run` of the clone, with the root of the example. Run the commands from the root of the Workbench.
+
+| Step | Command | What it gives |
+| :--- | :--- | :--- |
+| The recording | `python tools/builder/example.py run new 2025 --namespace https://w3id.org/OntoGSN/example/n-financials/audit-domain/2025#`, then `python tools/builder/example.py run load 2025` and `python tools/builder/example.py run play 2025` | The graph, the log and 47 snapshots under `data/examples/rsc/assurance/runs/2025/`. The play takes about 2 minutes. `run new` stops when the run exists. |
+| The check of the recording | `python tools/builder/example.py run status 2025` | No open task. `snapshots/` holds 47 files. |
+| The impacts of the six scenarios | `python tools/builder/impacts.py`, then `python tools/builder/impacts.py --check` | 6 files under `data/examples/rsc/assurance/impact/`, and `--check` finds them current. Each call takes about 1 to 2 minutes. |
+
+## The impacts of the example
+
+`impacts.py` runs the change impact analysis of the Hub over the recording: each of its six scenarios once, under `sparql`. The input is the graph at the end of the play, with the audit cycle closed. `data/examples/rsc/process/impact/example.json` names the files with the data of the domain and one target for each change. The targets are around the control CHG-01 on Ledgerline.
+
+| Change | The target of the example |
+| :--- | :--- |
+| `control` | The control CHG-01 (`nf:CHG-01`) |
+| `excerpt` | The excerpt 1.2 of the software development policy (`nf:Excerpt_678c4cbe_1_2`) |
+| `pull_request` | The main branch of `ledgerline` (`ado:Branch_ledgerline_main`) |
+| `project_policy` | The policy of the project that overrides the reviewer policy of the main branch (`ado:Policy_201`) |
+| `term` | The class of a file of the organization (`nf:File`) |
+| `goal` | The goal of Ledgerline (`RSC_2025_G1_1_Ledgerline` of the case) |
+
+The tool writes one file for each scenario, `<scenario>.json`. Two calls write the same files.
+
+| Key | What it holds |
+| :--- | :--- |
+| `scenario`, `category` | The ID of the scenario and its category |
+| `question` | The read of the scenario, its text from `registry.csv` of the Hub, its columns, and its rows before the change and after the analysis |
+| `change` | The change and its write, the target, the values of the write, and the triples that the write added and removed |
+| `rules` | The groups of the scenario, and each rule that derived in the analysis, with the number of triples that it added and removed |
+| `impact` | The elements of the impact, and the triples that the analysis added and removed. An element has its kind, its name and its origin (`from`) |
+| `next_cycle` | The rows of `RQ-CM-next_cycle` that the change added: the item, its kind, and what to do |
+
+A file is JSON in UTF-8, with the keys in the order of their names. A term is in the syntax of N-Triples, and each list has a fixed order. The origin of an element is the first step that holds it: `run` (the recording), `domain` (the domain data of the example), `attachment`, `baseline`, `change` or `analysis`. An element of a step is a node that the step made, such as a context of the attachment or the solution of a pull request. A link of the graph after the analysis ties such a node to an element of the run or to an item of the domain data, directly or through other nodes that a step made. So a view can place it.
+
+The call writes no file when it finds a fault. A fault is a node that a step made and that no link ties to the run or to the domain data, a row that is open at the close of the cycle, a cell that does not end, or a question that gives a row before the change or no row after the analysis.
+
+`evaluation/cia/README.md` of the Hub describes the analysis: the scenarios, the rules, the attachment of the domain and the close of the cycle. The pull request 1463 of the example was approved by its creator. The audit found it (issue I-2) and accepted the response. It is inside the audited period of the cycle, so no rule counts it again.
+
 ## A snapshot of a run
 
-The runner of the Hub records an audit as a run with snapshots. The Hub writes one snapshot as the files of a case, and the builder draws that folder.
+The runner records an audit as a run with snapshots. `example.py` writes one snapshot as the files of a case, and the builder draws that folder.
 
-1. In the clone of the Hub, run `python hub.py --root examples/rsc run export 2025 --snapshot 47-end`. The command prints the folder that it wrote.
-2. In the Workbench, run `python tools/builder/example.py draw FOLDER --out OUT`. The command adds the connections of the example to a copy of the folder and builds it. It writes `47-end.js` and `47-end.ttl` into `OUT`.
+1. Run `python tools/builder/example.py export 2025 --snapshot 47-end`. The command prints the folder that it wrote. With `--all`, it writes each snapshot.
+2. Run `python tools/builder/example.py draw FOLDER --out OUT`. The command adds the connections of the example to a copy of the folder and builds it. It writes `47-end.js` and `47-end.ttl` into `OUT`.
 
 No pane of the Workbench reads these files at this time. The stored page "Audit" in `panes/audit/unused/` shows them.
 
@@ -82,7 +128,7 @@ python tools/builder/cli.py --root PATH instantiate --fetch
 | 4 | `builder/writers.py` | `write_ttl`, `write_js`, `write_attention`. |
 | 5 | `builder/links.py` `write_links` | It writes `links.json`: each control claim with what is bound to it. |
 | 6 | `ac_build.py` | It writes one Turtle slice for each instantiation and each connection, and removes old slices. |
-| 7 | `checks.py` of the Hub, `shacl_check` | With `--check` only: SHACL against the shapes of OntoGSN. |
+| 7 | `builder/shapes.py` `shacl_check` | With `--check` only: SHACL against the shapes of OntoGSN. |
 
 ## How the builder decides a status
 
@@ -103,7 +149,8 @@ python tools/builder/cli.py --root PATH instantiate --fetch
 | A connection derives wrong triples | `builder/connect.py`: `apply_rule`, `apply_evidence`, `apply_summary`, `apply_issue_rules` |
 | A fetch from the knowledge graph fails | `builder/instantiate.py`: `fetch_rows`, `run_query`. `builder/connect.py`: `fetch`. `builder/kg_endpoint.py`: `serve` |
 | The built case holds wrong or missing data | `builder/writers.py`: `write_js`. `builder/links.py`: `write_links` |
-| The two parts of the example do not join | `example.py`: `assemble`, `keep` |
+| The recording or a snapshot of the example is wrong | `example.py`: `main` (the verb `run`), `export`. `builder/run_case.py`: `export`, `export_snapshot` |
+| A file of the impacts is wrong | `impacts.py`: `impacts`, `record`. Then `cell` of `tools/eval_cia.py` in the clone |
 
 Each long module has section comments that start with `# ---`.
 
@@ -132,7 +179,8 @@ The file name of each query is its ID, in the form of the Hub and of OntoGSN: `<
 | File | Role |
 | :--- | :--- |
 | `hub_clone.py` | It finds the clone of the Hub and puts it on the module path. |
-| `example.py` | The builder on the public example, and the drawing of a snapshot. |
+| `example.py` | The builder on the public example, the recording, and the export and the drawing of a snapshot. |
+| `impacts.py` | The recorder of the change impact analysis of the example. |
 | `ac_build.py` | The build: it writes `assurance/built/` under a root. |
 | `ac_instantiate.py`, `ac_connect.py` | The report and the fetch of the instantiation and of the connections. |
 | `cli.py` | The verbs `worklist`, `instantiate`, `connect` and `audit` on a root. |
@@ -140,6 +188,7 @@ The file name of each query is its ID, in the form of the Hub and of OntoGSN: `<
 | `builder/source.py`, `model.py`, `writers.py`, `links.py`, `pattern.py`, `inputs.py` | The reader of the case files, the model with its statuses, and the writers of the outputs. |
 | `builder/instantiate.py`, `connect.py`, `kg_endpoint.py` | The instantiation, the connections, and a SPARQL endpoint over a folder of Turtle files. |
 | `builder/audit.py`, `audits.py`, `case.py` | The reviews of an audit as case files, the store of the audit runs, and the readers of a built case. |
+| `builder/layout.py`, `shapes.py`, `run_case.py` | The paths of a root, the SHACL check of a built case, and a run as the files of a case. |
 
 The files keep the code format of their source in the Hub: single quotes and docstrings. The folder `builder/` has no `__init__.py`, because no file name of the Workbench starts with `_`.
 
@@ -149,4 +198,4 @@ The files keep the code format of their source in the Hub: single quotes and doc
 python tools/builder/selftest.py
 ```
 
-The test builds a small case in a temporary folder and checks the model, the lock, the instantiation and the connections. It then joins the public example, runs its checks against the domain ontologies, and compares the committed build with a new one. It has 93 checks and needs the clone of the Hub.
+The test builds a small case in a temporary folder and checks the model, the lock, the instantiation and the connections. It then reads the public example, runs its checks against the domain ontologies, and compares the committed build with a new one. It has 93 checks and needs the clone of the Hub.

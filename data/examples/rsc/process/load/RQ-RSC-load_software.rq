@@ -1,0 +1,15 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?software_label ?source
+WHERE {
+  ?statement rdf:subject ?procedure ;
+    nf:refersTo nf:RSCAudit ;
+    nf:hasYear ?year .
+  FILTER(STR(?year) = "2025")
+  ?procedure nf:controls ?software .
+  ?software rdfs:label ?software_label .
+  FILTER(LANG(?software_label) = "en")
+  BIND(?software AS ?source)
+}
+ORDER BY ?software_label

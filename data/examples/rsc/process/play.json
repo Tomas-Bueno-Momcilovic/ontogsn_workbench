@@ -1,0 +1,312 @@
+{
+  "about": "The RSC audit of N Financials, cycle 2025, acted out over a run of the auditing process whose domain the loader entered (load.json): the evidence items of each control claim, the checks with their verdicts, the three issues where their raisers found them, and the responses that answered them. Every review was ok (assurance/audits.json), so every other check is correct. The order of the boxes, the values of each box and the arrow of each choice are data of this file: tools/ac/play.py holds no box.",
+  "run": "2025",
+  "label": "RSC 2025",
+  "namespace": "https://w3id.org/OntoGSN/example/n-financials/audit-domain/2025#",
+  "reads": {
+    "evidence": {
+      "from": "kg/nf",
+      "query": "play/RQ-RSC-play_evidence.rq",
+      "match": [
+        "software",
+        "control",
+        "evidence",
+        "test"
+      ]
+    },
+    "issues": {
+      "from": "kg/nf",
+      "query": "play/RQ-RSC-play_issues.rq",
+      "match": [
+        "software",
+        "control",
+        "evidence",
+        "test",
+        "issue"
+      ],
+      "new": "issue"
+    },
+    "checks": {
+      "from": "assurance/argument/manual-mechanisms.ttl",
+      "query": "play/RQ-RSC-play_checks.rq",
+      "match": [
+        "evidence"
+      ]
+    },
+    "compliance": {
+      "from": "kg/nf",
+      "query": "play/RQ-RSC-play_compliance.rq",
+      "match": [
+        "software",
+        "control"
+      ]
+    }
+  },
+  "words": {
+    "evidence_label": {
+      "file": "assurance/instantiation/rsc.evidence.labels.json",
+      "by": "doc",
+      "field": "statement"
+    },
+    "issue_label": {
+      "file": "assurance/instantiation/rsc.issue.labels.json",
+      "by": "issueDoc"
+    },
+    "response_label": {
+      "file": "assurance/instantiation/rsc.response.labels.json",
+      "by": "responseDoc"
+    }
+  },
+  "order": [
+    "start",
+    "interpret-law",
+    "provide-interpreted-requirement",
+    "define-control",
+    "request-evidence",
+    "interpret-evidence-request",
+    "generate-evidence",
+    "retrieve-evidence",
+    "provide-evidence",
+    "check-1",
+    "provide-evidence-2",
+    "check-2",
+    "provide-evidence-3",
+    "check-3",
+    "request-revision-3",
+    "request-revision-2",
+    "request-revision-1",
+    "revise-controls",
+    "revise-evidence-generation",
+    "check-control-compliance",
+    "generate-report-entry",
+    "end"
+  ],
+  "boxes": {
+    "start": {
+      "values": {
+        "organization": "N Financials",
+        "domain_ontology": "The organization and audit ontology of N Financials (kg/nf, fictional)"
+      }
+    },
+    "define-control": {
+      "take": "request-evidence"
+    },
+    "interpret-evidence-request": {
+      "each": {
+        "read": "evidence",
+        "round": "round",
+        "columns": [
+          "evidence",
+          "test",
+          "evidence_label",
+          "evidence_file",
+          "evidence_location",
+          "file"
+        ]
+      },
+      "close": true,
+      "take": "retrieve-evidence"
+    },
+    "generate-evidence": {
+      "rows": [
+        {
+          "read": "evidence",
+          "columns": [
+            "evidence_label",
+            "evidence_file",
+            "evidence_location",
+            "file"
+          ]
+        }
+      ],
+      "take": "retrieve-evidence"
+    },
+    "retrieve-evidence": {
+      "rows": [
+        {
+          "read": "evidence",
+          "columns": [
+            "store"
+          ]
+        }
+      ],
+      "take": "provide-evidence"
+    },
+    "check-1": {
+      "values": {
+        "correct": "true"
+      },
+      "rows": [
+        {
+          "read": "issues",
+          "at": "box",
+          "columns": [
+            "correct"
+          ]
+        },
+        {
+          "read": "checks",
+          "at": "box",
+          "columns": [
+            "mechanism_label"
+          ]
+        }
+      ],
+      "take": {
+        "by": "correct",
+        "false": "revision",
+        "else": "happy"
+      }
+    },
+    "check-2": {
+      "values": {
+        "correct": "true"
+      },
+      "rows": [
+        {
+          "read": "issues",
+          "at": "box",
+          "columns": [
+            "correct"
+          ]
+        },
+        {
+          "read": "checks",
+          "at": "box",
+          "columns": [
+            "mechanism_label"
+          ]
+        }
+      ],
+      "take": {
+        "by": "correct",
+        "false": "revision",
+        "else": "happy"
+      }
+    },
+    "check-3": {
+      "values": {
+        "correct": "true"
+      },
+      "rows": [
+        {
+          "read": "issues",
+          "at": "box",
+          "columns": [
+            "correct"
+          ]
+        },
+        {
+          "read": "checks",
+          "at": "box",
+          "columns": [
+            "mechanism_label"
+          ]
+        }
+      ],
+      "take": {
+        "by": "correct",
+        "false": "revision",
+        "else": "happy"
+      }
+    },
+    "request-revision-3": {
+      "rows": [
+        {
+          "read": "issues",
+          "at": "raise",
+          "columns": [
+            "issue",
+            "issue_label",
+            "at_fault"
+          ],
+          "required": true
+        }
+      ],
+      "take": {
+        "by": "at_fault",
+        "claim": "revise-controls",
+        "else": "request-revision-2"
+      }
+    },
+    "request-revision-2": {
+      "rows": [
+        {
+          "read": "issues",
+          "at": "raise",
+          "columns": [
+            "issue",
+            "issue_label",
+            "at_fault"
+          ],
+          "required": true
+        }
+      ],
+      "take": {
+        "by": "at_fault",
+        "claim": "revise-controls",
+        "else": "request-revision-1"
+      }
+    },
+    "request-revision-1": {
+      "rows": [
+        {
+          "read": "issues",
+          "at": "raise",
+          "columns": [
+            "issue",
+            "issue_label",
+            "at_fault"
+          ],
+          "required": true
+        }
+      ],
+      "take": {
+        "by": "at_fault",
+        "claim": "revise-controls",
+        "else": "revise-evidence-generation"
+      }
+    },
+    "revise-controls": {
+      "rows": [
+        {
+          "read": "issues",
+          "columns": [
+            "response",
+            "response_label"
+          ],
+          "required": true
+        }
+      ],
+      "take": "request-evidence"
+    },
+    "revise-evidence-generation": {
+      "rows": [
+        {
+          "read": "issues",
+          "columns": [
+            "response",
+            "response_label"
+          ],
+          "required": true
+        }
+      ],
+      "take": "generate-evidence"
+    },
+    "check-control-compliance": {
+      "rows": [
+        {
+          "read": "compliance",
+          "columns": [
+            "compliant"
+          ],
+          "required": true
+        }
+      ],
+      "take": "happy"
+    },
+    "generate-report-entry": {
+      "take": "end"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+SELECT ?mechanism ?mechanism_label ?purpose ?automated ?source
+WHERE {
+  ?m a gsnaug:Mechanism ;
+    schema:identifier ?id ;
+    rdfs:label ?mechanism_label ;
+    gsnaug:automated false .
+  BIND(REPLACE(?id, "[^A-Za-z0-9.]", "") AS ?mechanism)
+  BIND("check" AS ?purpose)
+  BIND("false" AS ?automated)
+  BIND(?m AS ?source)
+}
+ORDER BY ?mechanism

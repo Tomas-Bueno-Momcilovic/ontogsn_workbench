@@ -7,11 +7,9 @@ The build expands it in memory and writes the slice to
 `python tools/builder/example.py instantiate`. To refresh the rows and
 the selections together, run `python tools/builder/example.py instantiate --fetch`.
 
-The example is in two places. The argument, the pattern (`process/audit-pattern.ttl`), the
-domain ontologies (`kg/`) and the evidence files (`files/`) are in `examples/rsc/` of a
-clone of the Assurance Case Hub. This folder is in the Workbench. `tools/builder/example.py`
-joins the two in one root, and the paths in this file start at that root. Run the commands
-from the root of the Workbench. `tools/builder/README.md` describes the builder.
+This folder is a part of the example, `data/examples/rsc/`. The paths in this file start
+at that root. Run the commands from the root of the Workbench. `tools/builder/README.md`
+describes the builder.
 
 ## Files
 

@@ -10,11 +10,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from app import hublib, paths
+from app import hublib
+from builder import layout as paths
 
 
 def path(rel, root=None):
-    """One of the files or folders of `app/paths.py` of the Hub, under `root`."""
+    """One of the files or folders of the layout (`builder/layout.py`), under `root`."""
     return Path(paths.at(rel, root or hublib.ROOT))
 
 

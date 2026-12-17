@@ -8,8 +8,8 @@ under argument/, and emit
     case/attention.json             what is waiting on a person
     case/links.json                 what the Links page draws
 
-    python tools/ac_build.py --root examples/rsc
-    python tools/ac_build.py --root examples/rsc --check   # + SHACL-validate against the OntoGSN shapes
+    python tools/builder/ac_build.py --root data/examples/rsc
+    python tools/builder/ac_build.py --root data/examples/rsc --check   # + SHACL-validate against the OntoGSN shapes
 
 This repository holds no case at its own root, so the build needs `--root`.
 The pages that draw the outputs moved to the OntoGSN Workbench.
@@ -36,7 +36,7 @@ import hub_clone  # noqa: E402,F401  (the clone of the Hub, on the module path)
 
 from ac import config                              # noqa: E402
 from builder import inputs                              # noqa: E402
-from ac.checks import shacl_check                  # noqa: E402
+from builder.shapes import shacl_check             # noqa: E402
 from builder.connect import ConnectError                # noqa: E402
 from builder.connect import serialize as serialize_connection   # noqa: E402
 from builder.instantiate import InstantiationError, serialize   # noqa: E402
@@ -51,24 +51,24 @@ def main():
     ap = argparse.ArgumentParser(description='build the assurance case from assurance/')
     ap.add_argument('--root', default=None,
                     help='build the case of another root with the hub\'s layout (for '
-                         'the example: examples/rsc)')
+                         'the example: data/examples/rsc)')
     ap.add_argument('--js-global', default=None,
                     help='the variable the built JS sets (default AC_CASE, and '
                          'AC_EXAMPLE for the example root, so the page can load both)')
     ap.add_argument('--check', action='store_true',
                     help='also SHACL-validate the result against the OntoGSN shapes')
     args = ap.parse_args()
-    from app import paths as hub_paths
+    from builder import layout as hub_paths
     hub_root = os.path.abspath(args.root or config.ROOT)
     if not args.root and not os.path.isdir(hub_paths.at(hub_paths.ARGUMENT, hub_root)):
         # This repository holds no case at its own root.
         print('no case at the root of this repository: name the root of a case, for example\n'
-              '    python tools/ac_build.py --root %s' % hub_paths.EXAMPLE, file=sys.stderr)
+              '    python tools/builder/ac_build.py --root %s' % hub_paths.EXAMPLE, file=sys.stderr)
         raise SystemExit(2)
     if not args.js_global:
         # The example root is built by its own commands too (the fetch tools
         # rebuild after a fetch), so its variable follows from where it lands.
-        example = os.path.normcase(os.path.abspath(hub_paths.at(hub_paths.EXAMPLE)))
+        example = os.path.normcase(os.path.abspath(hub_paths.at(hub_paths.EXAMPLE, hub_clone.WORKBENCH)))
         args.js_global = 'AC_EXAMPLE' if os.path.normcase(hub_root) == example else 'AC_CASE'
 
     paths = config.output_paths(hub_paths.at(hub_paths.BUILT, hub_root))

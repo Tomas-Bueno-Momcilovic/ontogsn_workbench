@@ -1,0 +1,8 @@
+{
+ "about": "The words of each issue of the RSC instantiation: a noun phrase that names the issue, used in the issue solution, the issue context and the response goal. Keyed by the name of the issue in the knowledge graph.",
+ "labels": {
+  "Issue_I1": "Issue I-1 (missing department sign-offs on the Quillmark recertification)",
+  "Issue_I2": "Issue I-2 (a Ledgerline pull request approved only by its creator)",
+  "Issue_I3": "Issue I-3 (a Ledgerline batch-run export that covered only part of 2025)"
+ }
+}

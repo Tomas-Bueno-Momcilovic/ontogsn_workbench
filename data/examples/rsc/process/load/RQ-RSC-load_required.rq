@@ -1,0 +1,9 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?item
+WHERE {
+  ?control a nf:Control ;
+    nf:requiredBy ?policy .
+  ?policy a nf:Policy ;
+    nf:requiredBy ?item .
+}
+ORDER BY ?item

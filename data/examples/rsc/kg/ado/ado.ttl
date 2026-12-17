@@ -1,0 +1,212 @@
+# The Azure DevOps ontology of the example: the schema.
+#
+# Copied from the knowledge graph of a real audit, which an export of the
+# Azure DevOps REST API fills: projects, repositories, branches, branch
+# policies, pull requests, votes, merges and commits. The local names are
+# those of the source, so its queries run here with only their prefix
+# changed. The policy types are the product's own, with their public type
+# ids. ADOWorkItem and its properties are added for the example: the
+# source points at work items (ado:relatedTo) without describing them.
+# This ontology imports no other.
+
+@prefix ado: <https://w3id.org/OntoGSN/example/n-financials/ado#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/ado> a owl:Ontology ;
+    rdfs:label "Azure DevOps ontology (schema)"@en ;
+    rdfs:comment "The Azure DevOps ontology of the example: the schema. Copied from the knowledge graph of a real audit, which an export of the Azure DevOps REST API fills: projects, repositories, branches, branch policies, pull requests, votes, merges and commits. The local names are those of the source, so its queries run here with only their prefix changed. The policy types are the product's own, with their public type ids. ADOWorkItem and its properties are added for the example: the source points at work items (ado:relatedTo) without describing them. This ontology imports no other."@en .
+
+# ---- classes ---------------------------------------------------------------
+ado:ADOItem a owl:Class ; rdfs:label "Azure DevOps item"@en ;
+    rdfs:comment "Anything the export wrote."@en .
+ado:ADOBranch a owl:Class ; rdfs:label "Branch"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOBuildDefinition a owl:Class ; rdfs:label "Build definition"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOCommit a owl:Class ; rdfs:label "Commit"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOMerge a owl:Class ; rdfs:label "Merge"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOPerson a owl:Class ; rdfs:label "Identity"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOPolicy a owl:Class ; rdfs:label "Branch policy"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOPolicyType a owl:Class ; rdfs:label "Branch policy type"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOProcessTemplate a owl:Class ; rdfs:label "Process template"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOProject a owl:Class ; rdfs:label "Azure DevOps project"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOPullRequest a owl:Class ; rdfs:label "Pull request"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADORepository a owl:Class ; rdfs:label "Git repository"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOTeam a owl:Class ; rdfs:label "Team"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOVote a owl:Class ; rdfs:label "Reviewer vote"@en ; rdfs:subClassOf ado:ADOItem .
+ado:VersionControlSystem a owl:Class ; rdfs:label "Version control system"@en ; rdfs:subClassOf ado:ADOItem .
+ado:ADOWorkItem a owl:Class ; rdfs:label "Work item"@en ; rdfs:subClassOf ado:ADOItem ;
+    rdfs:comment "Added for the example: a work item, such as a change request."@en .
+
+# ---- datatype properties ----------------------------------------------------
+ado:allowDownvotes a owl:DatatypeProperty ; rdfs:label "allowDownvotes"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:allowNoFastForward a owl:DatatypeProperty ; rdfs:label "allowNoFastForward"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:allowRebase a owl:DatatypeProperty ; rdfs:label "allowRebase"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:allowRebaseMerge a owl:DatatypeProperty ; rdfs:label "allowRebaseMerge"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:allowSquash a owl:DatatypeProperty ; rdfs:label "allowSquash"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:blockLastPushVote a owl:DatatypeProperty ; rdfs:label "blockLastPushVote"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:blocking a owl:DatatypeProperty ; rdfs:label "blocking"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:closedOn a owl:DatatypeProperty ; rdfs:label "closedOn"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:dateTime .
+ado:completionQueueTime a owl:DatatypeProperty ; rdfs:label "completionQueueTime"@en ;
+    rdfs:domain ado:ADOMerge ; rdfs:range xsd:dateTime .
+ado:createdOn a owl:DatatypeProperty ; rdfs:label "createdOn"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:dateTime .
+ado:creatorVoteCounts a owl:DatatypeProperty ; rdfs:label "creatorVoteCounts"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:deleteSourceBranch a owl:DatatypeProperty ; rdfs:label "deleteSourceBranch"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:boolean .
+ado:description a owl:DatatypeProperty ; rdfs:label "description"@en ;
+    rdfs:domain ado:ADOProject ; rdfs:range xsd:string .
+ado:enabled a owl:DatatypeProperty ; rdfs:label "enabled"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:enforcedStrategy a owl:DatatypeProperty ; rdfs:label "enforcedStrategy"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:string .
+ado:hasDate a owl:DatatypeProperty ; rdfs:label "hasDate"@en ;
+    rdfs:domain ado:ADOItem ; rdfs:range xsd:dateTime .
+ado:hasStatus a owl:DatatypeProperty ; rdfs:label "hasStatus"@en ;
+    rdfs:domain ado:ADOItem ; rdfs:range xsd:string .
+ado:invalidOnSrcUpd a owl:DatatypeProperty ; rdfs:label "invalidOnSrcUpd"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:isDraft a owl:DatatypeProperty ; rdfs:label "isDraft"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:boolean .
+ado:isFlagged a owl:DatatypeProperty ; rdfs:label "isFlagged"@en ;
+    rdfs:domain ado:ADOVote ; rdfs:range xsd:boolean .
+ado:isRequired a owl:DatatypeProperty ; rdfs:label "isRequired"@en ;
+    rdfs:domain ado:ADOVote ; rdfs:range xsd:boolean .
+ado:lastModifiedOn a owl:DatatypeProperty ; rdfs:label "lastModifiedOn"@en ;
+    rdfs:domain ado:ADOProject ; rdfs:range xsd:dateTime .
+ado:manualQueueOnly a owl:DatatypeProperty ; rdfs:label "manualQueueOnly"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:mergeStrategy a owl:DatatypeProperty ; rdfs:label "mergeStrategy"@en ;
+    rdfs:domain ado:ADOMerge ; rdfs:range xsd:string .
+ado:numApproved a owl:DatatypeProperty ; rdfs:label "numApproved"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:nonNegativeInteger .
+ado:numApprovedWSuggestions a owl:DatatypeProperty ; rdfs:label "numApprovedWSuggestions"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:nonNegativeInteger .
+ado:numMinApprovers a owl:DatatypeProperty ; rdfs:label "numMinApprovers"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:integer .
+ado:numNoVote a owl:DatatypeProperty ; rdfs:label "numNoVote"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:nonNegativeInteger .
+ado:numRejected a owl:DatatypeProperty ; rdfs:label "numRejected"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:nonNegativeInteger .
+ado:numReviewers a owl:DatatypeProperty ; rdfs:label "numReviewers"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:nonNegativeInteger .
+ado:numThreads a owl:DatatypeProperty ; rdfs:label "numThreads"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:integer .
+ado:numWaiting a owl:DatatypeProperty ; rdfs:label "numWaiting"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:nonNegativeInteger .
+ado:queueOnSrcUpdOnly a owl:DatatypeProperty ; rdfs:label "queueOnSrcUpdOnly"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:reqVoteOnLastIter a owl:DatatypeProperty ; rdfs:label "reqVoteOnLastIter"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:resetOnSrcPush a owl:DatatypeProperty ; rdfs:label "resetOnSrcPush"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:resetRejectOnSrcPath a owl:DatatypeProperty ; rdfs:label "resetRejectOnSrcPath"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:reviewerHasDeclined a owl:DatatypeProperty ; rdfs:label "reviewerHasDeclined"@en ;
+    rdfs:domain ado:ADOVote ; rdfs:range xsd:boolean .
+ado:revisionNum a owl:DatatypeProperty ; rdfs:label "revisionNum"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:integer .
+ado:squashMerge a owl:DatatypeProperty ; rdfs:label "squashMerge"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:boolean .
+ado:state a owl:DatatypeProperty ; rdfs:label "state"@en ;
+    rdfs:domain ado:ADOProject ; rdfs:range xsd:string .
+ado:statusName a owl:DatatypeProperty ; rdfs:label "statusName"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:boolean .
+ado:supportsIterations a owl:DatatypeProperty ; rdfs:label "supportsIterations"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:boolean .
+ado:title a owl:DatatypeProperty ; rdfs:label "title"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:string .
+ado:uniqueName a owl:DatatypeProperty ; rdfs:label "uniqueName"@en ;
+    rdfs:domain ado:ADOPerson ; rdfs:range xsd:string .
+ado:url a owl:DatatypeProperty ; rdfs:label "url"@en ;
+    rdfs:domain ado:ADOItem ; rdfs:range xsd:anyURI .
+ado:validDuration a owl:DatatypeProperty ; rdfs:label "validDuration"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range xsd:integer .
+ado:visibility a owl:DatatypeProperty ; rdfs:label "visibility"@en ;
+    rdfs:domain ado:ADOProject ; rdfs:range xsd:string .
+ado:voteValue a owl:DatatypeProperty ; rdfs:label "voteValue"@en ;
+    rdfs:domain ado:ADOVote ; rdfs:range xsd:string .
+ado:typeId a owl:DatatypeProperty ; rdfs:label "type id"@en ;
+    rdfs:domain ado:ADOPolicyType ; rdfs:range xsd:string ;
+    rdfs:comment "Added for the example: the public id of the policy type."@en .
+ado:workItemId a owl:DatatypeProperty ; rdfs:label "work item id"@en ;
+    rdfs:domain ado:ADOWorkItem ; rdfs:range xsd:integer ;
+    rdfs:comment "Added for the example."@en .
+ado:workItemType a owl:DatatypeProperty ; rdfs:label "work item type"@en ;
+    rdfs:domain ado:ADOWorkItem ; rdfs:range xsd:string ;
+    rdfs:comment "Added for the example."@en .
+ado:pullRequestId a owl:DatatypeProperty ; rdfs:label "pull request id"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range xsd:integer ;
+    rdfs:comment "Added for the example."@en .
+
+# ---- object properties ------------------------------------------------------
+ado:basedOn a owl:ObjectProperty ; rdfs:label "basedOn"@en ;
+    rdfs:domain ado:ADOProject ; rdfs:range ado:ADOProcessTemplate .
+ado:controlledBy a owl:ObjectProperty ; rdfs:label "controlledBy"@en ;
+    rdfs:domain ado:ADOProject ; rdfs:range ado:VersionControlSystem .
+ado:controls a owl:ObjectProperty ; rdfs:label "controls"@en ;
+    rdfs:domain ado:VersionControlSystem ; rdfs:range ado:ADOProject .
+ado:createdBy a owl:ObjectProperty ; rdfs:label "createdBy"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range ado:ADOPerson .
+ado:hasProject a owl:ObjectProperty ; rdfs:label "hasProject"@en ;
+    rdfs:domain ado:ADORepository ; rdfs:range ado:ADOProject .
+ado:hasRepository a owl:ObjectProperty ; rdfs:label "hasRepository"@en ;
+    rdfs:domain ado:ADOBranch ; rdfs:range ado:ADORepository .
+ado:hasRequiredReviewer a owl:ObjectProperty ; rdfs:label "hasRequiredReviewer"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range ado:ADOPerson .
+ado:hasType a owl:ObjectProperty ; rdfs:label "hasType"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range ado:ADOPolicyType .
+ado:hasVote a owl:ObjectProperty ; rdfs:label "hasVote"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range ado:ADOVote .
+ado:implementedIn a owl:ObjectProperty ; rdfs:label "implementedIn"@en ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range ado:ADOBranch .
+ado:managedBy a owl:ObjectProperty ; rdfs:label "managedBy"@en ;
+    rdfs:domain ado:ADOProject ; rdfs:range ado:ADOTeam .
+ado:mergeSourceCommit a owl:ObjectProperty ; rdfs:label "mergeSourceCommit"@en ;
+    rdfs:domain ado:ADOMerge ; rdfs:range ado:ADOCommit .
+ado:mergeTargetCommit a owl:ObjectProperty ; rdfs:label "mergeTargetCommit"@en ;
+    rdfs:domain ado:ADOMerge ; rdfs:range ado:ADOCommit .
+ado:relatedTo a owl:ObjectProperty ; rdfs:label "relatedTo (to a work item: added for the example)"@en ;
+    rdfs:domain ado:ADOItem ; rdfs:range ado:ADOItem .
+ado:relatedToMerge a owl:ObjectProperty ; rdfs:label "relatedToMerge"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range ado:ADOMerge .
+ado:resultingMergeCommit a owl:ObjectProperty ; rdfs:label "resultingMergeCommit"@en ;
+    rdfs:domain ado:ADOMerge ; rdfs:range ado:ADOCommit .
+ado:reviewedBy a owl:ObjectProperty ; rdfs:label "reviewedBy"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range ado:ADOPerson .
+ado:sourceBranch a owl:ObjectProperty ; rdfs:label "sourceBranch"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range ado:ADOBranch .
+ado:targetBranch a owl:ObjectProperty ; rdfs:label "targetBranch"@en ;
+    rdfs:domain ado:ADOPullRequest ; rdfs:range ado:ADOBranch .
+ado:votedBy a owl:ObjectProperty ; rdfs:label "votedBy"@en ;
+    rdfs:domain ado:ADOVote ; rdfs:range ado:ADOPerson .
+
+# ---- the branch policy types of the product, with their public ids ----------
+ado:PolicyType_MinimumNumberOfReviewers a ado:ADOPolicyType ; rdfs:label "Minimum number of reviewers"@en ; ado:typeId "fa4e907d-c16b-4a4c-9dfa-4906e5d171dd" .
+ado:PolicyType_RequiredReviewers a ado:ADOPolicyType ; rdfs:label "Required reviewers"@en ; ado:typeId "fd2167ab-b0be-447a-8ec8-39368250530e" .
+ado:PolicyType_Build a ado:ADOPolicyType ; rdfs:label "Build"@en ; ado:typeId "0609b952-1397-4640-95ec-e00a01b2c241" .
+ado:PolicyType_WorkItemLinking a ado:ADOPolicyType ; rdfs:label "Work item linking"@en ; ado:typeId "40e92b44-2fe1-4dd6-b3d8-74a9c21d0c6e" .
+ado:PolicyType_CommentRequirements a ado:ADOPolicyType ; rdfs:label "Comment requirements"@en ; ado:typeId "c6a1889d-b943-4856-b76f-9e46bb6b0df2" .
+ado:PolicyType_RequireAMergeStrategy a ado:ADOPolicyType ; rdfs:label "Require a merge strategy"@en ; ado:typeId "fa4e907d-c16b-4a4c-9dfa-4916e5d171ab" .
+ado:PolicyType_Status a ado:ADOPolicyType ; rdfs:label "Status"@en ; ado:typeId "cbdc66da-9728-4af8-aada-9a5a32e4a226" .
+
+# ---- added for the example: emergency changes ---------------------------------
+ado:hasTag a owl:DatatypeProperty ; rdfs:label "hasTag"@en ;
+    rdfs:domain ado:ADOItem ; rdfs:range xsd:string ;
+    rdfs:comment "A tag on a pull request or a work item. Added for the example."@en .
+ado:closedBy a owl:ObjectProperty ; rdfs:label "closedBy"@en ;
+    rdfs:domain ado:ADOWorkItem ; rdfs:range ado:ADOPerson ;
+    rdfs:comment "The identity that closed a work item. Added for the example."@en .
+ado:memberOf a owl:ObjectProperty ; rdfs:label "memberOf"@en ;
+    rdfs:domain ado:ADOPerson ; rdfs:range ado:ADOPerson ;
+    rdfs:comment "The group that an identity is a member of. Added for the example."@en .

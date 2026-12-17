@@ -1,0 +1,36 @@
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?issue ?issueDoc ?at_fault ?box ?raise ?correct ?software ?control ?evidence ?test ?response ?responseDoc
+WHERE {
+  ?i a nf:Issue ;
+    rdfs:label ?ilabel ;
+    nf:raisedAgainst ?procedure ;
+    nf:targetKind ?kind ;
+    nf:raisedBy ?who .
+  ?who nf:hasRole ?role .
+  ?procedure nf:controls ?product ;
+    nf:facilitates ?t ;
+    nf:implements ?ctrl .
+  ?product rdfs:label ?software .
+  FILTER(LANG(?software) = "en")
+  OPTIONAL { ?i nf:concernsFile ?named }
+  ?procedure nf:groundedBy ?grounding .
+  BIND(COALESCE(?named, ?grounding) AS ?file)
+  FILTER(?file = ?grounding)
+  BIND(SUBSTR(STRAFTER(STR(?file), "#File_"), 1, 8) AS ?evidence)
+  BIND(IF(?t = nf:designAndImplementation, "DnI", "ToE") AS ?test)
+  BIND(REPLACE(STR(?ilabel), "[^A-Za-z0-9.]", "") AS ?issue)
+  BIND(STRAFTER(STR(?i), "#") AS ?issueDoc)
+  BIND(IF(?kind = nf:Claim, "claim", IF(?kind = nf:EvidenceItem, "evidence", "relation")) AS ?at_fault)
+  BIND(IF(?role = nf:Role_Owner, "check-1", IF(?role = nf:Role_Compliance, "check-2", "check-3")) AS ?box)
+  BIND(IF(?role = nf:Role_Owner, "request-revision-1", IF(?role = nf:Role_Compliance, "request-revision-2", "request-revision-3")) AS ?raise)
+  BIND("false" AS ?correct)
+  BIND(REPLACE(STRAFTER(STR(?ctrl), "#"), "[^A-Za-z0-9.]", "") AS ?control)
+  OPTIONAL {
+    ?r nf:responds ?i ;
+      rdfs:label ?rlabel .
+    BIND(REPLACE(STR(?rlabel), "[^A-Za-z0-9.]", "") AS ?response)
+    BIND(STRAFTER(STR(?r), "#") AS ?responseDoc)
+  }
+}
+ORDER BY ?issue

@@ -18,7 +18,7 @@ import datetime
 import json
 import os
 
-from app import paths
+from builder import layout as paths
 from builder.source import local_name, natural_key
 
 write_atomic = None     # set lazily: hublib is on sys.path only under the build

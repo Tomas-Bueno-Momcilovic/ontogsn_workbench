@@ -1,0 +1,71 @@
+# What the change impact analysis adds to the domain data of the public
+# example (examples/rsc/kg/), for the world `rsc`: the facts that its rules
+# read and the example does not hold. tools/eval_cia.py loads the file with
+# examples/rsc/kg/ado/ado-data.ttl and examples/rsc/kg/nf/nf-data.ttl
+# at the start of a cell (process/impact/cia/cia.json, `attach`).
+
+@prefix ado:   <https://w3id.org/OntoGSN/example/n-financials/ado#> .
+@prefix nf:    <https://w3id.org/OntoGSN/example/n-financials/nf#> .
+@prefix dom:   <https://w3id.org/OntoGSN/example/audit-domain#> .
+@prefix run:   <https://w3id.org/OntoGSN/example/n-financials/audit-domain/2025#> .
+@prefix case:  <https://w3id.org/OntoGSN/example/rsc-audit#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- the audit cycle
+
+# The cycle of 2025 audited the year 2025.
+case:Arg_Audit_RSC-2025 dom:auditedFrom "2025-01-01T00:00:00Z"^^xsd:dateTime ;
+    dom:auditedUntil "2025-12-31T23:59:59Z"^^xsd:dateTime .
+
+# ---- the entries of the run and Azure DevOps
+
+# An entry of the run names the item of Azure DevOps that it was entered
+# from. The store is the repository. The release log of Ledgerline, the
+# evidence of the test of effectiveness of CHG-01, lists the pull requests
+# that were completed into the main branch. An attach write names its
+# artefact the table of the pull requests and votes of the branch.
+run:Store_Repoledgerline dom:source ado:Repo_ledgerline .
+run:File_82b40a5d dom:source ado:Branch_ledgerline_main .
+
+# ---- Azure DevOps
+
+# A policy of the project: it holds for the default branch of every
+# repository, and it overrides the policy of the same type of a branch.
+ado:Policy_201 a ado:ADOPolicy ; rdfs:label "Policy 201 (project-wide)" ;
+    ado:hasType ado:PolicyType_MinimumNumberOfReviewers ;
+    ado:scopedToProject ado:Project_CoreSystems ;
+    ado:overrides ado:Policy_101 ;
+    ado:enabled true ; ado:blocking true ;
+    ado:revisionNum 3 ;
+    ado:numMinApprovers 1 ; ado:creatorVoteCounts false .
+
+# ---- the organization
+
+# Each control is in its first version.
+nf:CHG-01 nf:hasVersion 1 .
+nf:CHG-02 nf:hasVersion 1 .
+nf:IAM-01 nf:hasVersion 1 .
+nf:IAM-02 nf:hasVersion 1 .
+nf:IAM-03 nf:hasVersion 1 .
+nf:OPS-01 nf:hasVersion 1 .
+
+nf:Country_DE a nf:Country ; rdfs:label "Germany"@en .
+
+nf:Licence_DE a nf:Licence ; rdfs:label "Licence of N Financials (Germany)"@en ;
+    nf:issuedBy "BaFin" .
+
+nf:Operation_Ledgerline_DE a nf:Operation ; rdfs:label "Ledgerline in Germany"@en ;
+    nf:ofProduct nf:Ledgerline ; nf:inCountry nf:Country_DE ;
+    nf:underLicence nf:Licence_DE ; nf:suspended false .
+
+# The business that needs Ledgerline, the general ledger. Two processes
+# need the product itself, and two need the result of another process.
+nf:Process_NightlyPosting a nf:BusinessProcess ; rdfs:label "Nightly posting of the sub-ledgers"@en ;
+    nf:dependsOn nf:Ledgerline ; nf:atRisk false .
+nf:Process_MonthEndClose a nf:BusinessProcess ; rdfs:label "Month-end close"@en ;
+    nf:dependsOn nf:Ledgerline ; nf:atRisk false .
+nf:Process_FinancialStatements a nf:BusinessProcess ; rdfs:label "Monthly financial statements"@en ;
+    nf:dependsOn nf:Process_MonthEndClose ; nf:atRisk false .
+nf:Process_RegulatoryReporting a nf:BusinessProcess ; rdfs:label "Regulatory reporting to the supervisory authorities"@en ;
+    nf:dependsOn nf:Process_FinancialStatements ; nf:atRisk false .

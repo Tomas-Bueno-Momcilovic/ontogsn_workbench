@@ -1,0 +1,18 @@
+{
+  "about": "The facts of the RSC example, entered into a run of the auditing process through its data entry: one read per ontology, under kg/, and the organization's manual check mechanisms. The regulation items meet the controls only through the loader, which carries each item's IRI from the read of the organization's ontology to the read of the regulation.",
+  "reads": [
+    {"name": "audit", "from": "kg/nf", "query": "load/RQ-RSC-load_audit.rq", "enter": "audit"},
+    {"name": "software", "from": "kg/nf", "query": "load/RQ-RSC-load_software.rq", "enter": "software"},
+    {"name": "tests", "from": "kg/nf", "query": "load/RQ-RSC-load_tests.rq", "enter": "test"},
+    {"name": "required", "from": "kg/nf", "query": "load/RQ-RSC-load_required.rq"},
+    {"name": "requirements", "from": "kg/regulation", "query": "load/RQ-RSC-load_requirements.rq",
+     "per": "required", "bind": {"item": "item"}, "enter": "requirement"},
+    {"name": "controls", "from": "kg/nf", "query": "load/RQ-RSC-load_controls.rq", "enter": "control"},
+    {"name": "people", "from": "kg/nf", "query": "load/RQ-RSC-load_people.rq", "enter": "person"},
+    {"name": "procedures", "from": "kg/nf", "query": "load/RQ-RSC-load_procedures.rq", "enter": "procedure"},
+    {"name": "stores", "from": "kg/nf", "query": "load/RQ-RSC-load_stores.rq", "enter": "store"},
+    {"name": "files", "from": "kg/nf", "query": "load/RQ-RSC-load_files.rq", "enter": "evidence"},
+    {"name": "mechanisms", "from": "assurance/argument/manual-mechanisms.ttl", "query": "load/RQ-RSC-load_mechanisms.rq",
+     "enter": "mechanism"}
+  ]
+}

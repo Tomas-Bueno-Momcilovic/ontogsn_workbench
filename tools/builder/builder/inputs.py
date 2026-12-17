@@ -14,7 +14,7 @@ from __future__ import annotations
 import os
 from typing import Any, NamedTuple
 
-from app import paths
+from builder import layout as paths
 
 from ac import config
 from builder import source

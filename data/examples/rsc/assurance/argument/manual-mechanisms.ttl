@@ -1,0 +1,140 @@
+@prefix rsc:     <https://w3id.org/OntoGSN/example/rsc#> .
+@prefix gsnaug:  <https://w3id.org/OntoGSN/augmentation#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:  <http://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# The manual mechanisms of the RSC example: the checks people of N Financials
+# carry out by hand, and the artefacts each one checks. They belong to the
+# organization's roles. The compliance officers review the policies, the code
+# and configuration, the samples, the records and the issues; each software
+# owner checks the recertification sign-offs of their own system. The
+# external auditors review everything either way and form the audit
+# opinion; the mechanisms
+# are not theirs.
+#
+# A person runs them, so they are gsnaug:automated false and have no query.
+# What the person found is the review in assurance/audits.json of the example
+# in the OntoGSN Workbench; the build there turns each review
+# into a report over every artefact the mechanism checks, and the rules of the
+# group truth_from_report set the solution that refers to the artefact.
+#
+# The artefacts are the instances the instantiation makes from the
+# organization and audit ontology (instantiation/rsc.json):
+# Ev.<file key> for a control file, Ev.<issue> for an issue record,
+# Ev.<response> for a response. An artefact id names the item, never the
+# place of the element that refers to it in the argument. Their IRIs follow
+# the case's convention (`.` as `_`).
+
+rsc:M-manual-policy-read a gsnaug:Mechanism , prov:Agent ;
+    schema:identifier "M-manual-policy-read" ;
+    rdfs:label "Manual review of the policy text against the control"@en ;
+    schema:description "A compliance officer reads each policy, procedure and concept behind a control's design and implementation, and decides whether it describes the control as the requirement asks: who approves, who carries out, what is recorded."@en ;
+    gsnaug:automated false ;
+    gsnaug:decides "truth" .
+
+rsc:M-manual-config-review a gsnaug:Mechanism , prov:Agent ;
+    schema:identifier "M-manual-config-review" ;
+    rdfs:label "Manual review of the code and configuration against the policy"@en ;
+    schema:description "A compliance officer reads each code and configuration file behind a control's design and implementation (the role concept, the branch policies, the approval and recertification workflows, the job definitions) and decides whether it does what the policy requires. The file's checksum records the version reviewed."@en ;
+    gsnaug:automated false ;
+    gsnaug:decides "truth" .
+
+rsc:M-manual-access-sample a gsnaug:Mechanism , prov:Agent ;
+    schema:identifier "M-manual-access-sample" ;
+    rdfs:label "Manual review of samples of the account and access records"@en ;
+    schema:description "A compliance officer draws a sample from each export of new accounts, access requests and privileged users, and traces every sampled entry to its approval."@en ;
+    gsnaug:automated false ;
+    gsnaug:decides "truth" .
+
+rsc:M-manual-recert-ledgerline a gsnaug:Mechanism , prov:Agent ;
+    schema:identifier "M-manual-recert-ledgerline" ;
+    rdfs:label "Manual check of the recertification sign-offs of Ledgerline"@en ;
+    schema:description "The owner of Ledgerline checks that every department signed its part of the recertification, and that the accounts it found were removed or corrected."@en ;
+    gsnaug:automated false ;
+    gsnaug:decides "truth" .
+
+rsc:M-manual-recert-quillmark a gsnaug:Mechanism , prov:Agent ;
+    schema:identifier "M-manual-recert-quillmark" ;
+    rdfs:label "Manual check of the recertification sign-offs of Quillmark"@en ;
+    schema:description "The owner of Quillmark checks that every department signed its part of the recertification, and that the accounts it found were removed or corrected."@en ;
+    gsnaug:automated false ;
+    gsnaug:decides "truth" .
+
+rsc:M-manual-change-records a gsnaug:Mechanism , prov:Agent ;
+    schema:identifier "M-manual-change-records" ;
+    rdfs:label "Manual review of samples of the change, emergency-change and job records"@en ;
+    schema:description "A compliance officer draws a sample from each change, emergency-change and job record, and traces every sampled entry to its request, test, approval and release, or to the handling of its error. For the emergency changes, the sample is drawn from the rows of the query that lists them."@en ;
+    dcterms:requires rsc:M-emergency-changes-emergency-list ;
+    gsnaug:automated false ;
+    gsnaug:decides "truth" .
+
+rsc:M-manual-issue-review a gsnaug:Mechanism , prov:Agent ;
+    schema:identifier "M-manual-issue-review" ;
+    rdfs:label "Manual review of each issue and its response"@en ;
+    schema:description "A compliance officer reads each issue raised in the audit and the response to it, and accepts the response when it answers the issue in full."@en ;
+    gsnaug:automated false ;
+    gsnaug:decides "truth" .
+
+# Design & Implementation: the policies (files/policies/).
+rsc:Ev_0cc84623 gsnaug:checkableWith rsc:M-manual-policy-read .   # access-rights-policy-v3.md
+rsc:Ev_736f3c74 gsnaug:checkableWith rsc:M-manual-policy-read .   # privileged-access-standard.md
+rsc:Ev_7b1d4070 gsnaug:checkableWith rsc:M-manual-policy-read .   # recertification-procedure.md
+rsc:Ev_678c4cbe gsnaug:checkableWith rsc:M-manual-policy-read .   # software-development-policy.md
+rsc:Ev_b0b2ae19 gsnaug:checkableWith rsc:M-manual-policy-read .   # batch-operations-handbook.md
+
+# Design & Implementation: the code and configuration (files/repos/).
+rsc:Ev_9886304e gsnaug:checkableWith rsc:M-manual-config-review . # ledgerline: roles.py
+rsc:Ev_c82dc2f4 gsnaug:checkableWith rsc:M-manual-config-review . # ledgerline: branch-policies.json
+rsc:Ev_73bcf02b gsnaug:checkableWith rsc:M-manual-config-review . # ledgerline: nightly-posting.yaml
+rsc:Ev_f706bcd2 gsnaug:checkableWith rsc:M-manual-config-review . # gatekeep-config: provisioning-workflow.yaml
+rsc:Ev_c7e40a84 gsnaug:checkableWith rsc:M-manual-config-review . # gatekeep-config: privileged-roles.yaml
+rsc:Ev_8a44822f gsnaug:checkableWith rsc:M-manual-config-review . # gatekeep-config: recertification-campaigns.yaml
+rsc:Ev_58ddbf30 gsnaug:checkableWith rsc:M-manual-config-review . # ledgerline: month-end-close.yaml
+
+# Test of Effectiveness: the account and access records.
+rsc:Ev_2acd740c gsnaug:checkableWith rsc:M-manual-access-sample . # ledgerline-new-accounts-2025.xlsx
+rsc:Ev_f3225c62 gsnaug:checkableWith rsc:M-manual-access-sample . # gatekeep-access-requests-2025.zip
+rsc:Ev_b91b9fe9 gsnaug:checkableWith rsc:M-manual-access-sample . # ledgerline-admin-accounts-2025-10.xlsx
+
+# Test of Effectiveness: the recertifications, each checked by its system's owner.
+rsc:Ev_f9872f79 gsnaug:checkableWith rsc:M-manual-recert-ledgerline . # ledgerline-recertification-h2-2025.pdf
+rsc:Ev_25f90cdc gsnaug:checkableWith rsc:M-manual-recert-quillmark .  # quillmark-recertification-2025.xlsx
+
+# Test of Effectiveness: the change, emergency and job records.
+rsc:Ev_a4be6ec7 gsnaug:checkableWith rsc:M-manual-change-records . # quillmark-change-tickets-2025.xlsx
+rsc:Ev_dd8df5f7 gsnaug:checkableWith rsc:M-manual-change-records . # ledgerline-emergency-changes-2025.xlsx
+rsc:Ev_6eb89275 gsnaug:checkableWith rsc:M-manual-change-records . # ledgerline-job-monitor-2025.png
+rsc:Ev_4fff9ec7 gsnaug:checkableWith rsc:M-manual-change-records . # ledgerline-batch-runs-2025.csv
+
+# The issues and their responses.
+rsc:Ev_I1 gsnaug:checkableWith rsc:M-manual-issue-review .
+rsc:Ev_I2 gsnaug:checkableWith rsc:M-manual-issue-review .
+rsc:Ev_I3 gsnaug:checkableWith rsc:M-manual-issue-review .
+rsc:Ev_R1 gsnaug:checkableWith rsc:M-manual-issue-review .
+rsc:Ev_R2 gsnaug:checkableWith rsc:M-manual-issue-review .
+rsc:Ev_R3 gsnaug:checkableWith rsc:M-manual-issue-review .
+
+# Two automated checks. Since hub commit 17202e4, no person reviews these two
+# files: automated checks over the Azure DevOps data take their place. The
+# play gives the check of each file the label of its mechanism. The loader
+# enters only the mechanisms that are gsnaug:automated false, so it leaves
+# these two out. At commit 17202e4, the connections emergency-changes and
+# four-eyes-ledgerline declared them in full, with their queries. The OntoGSN
+# Workbench holds these connections now.
+
+rsc:M-emergency-changes-creator-vote a gsnaug:Mechanism , prov:Agent , prov:SoftwareAgent ;
+    schema:identifier "M-emergency-changes-creator-vote" ;
+    rdfs:label "On ledgerline/main, the vote of the author does not count"@en ;
+    gsnaug:automated true ;
+    gsnaug:decides "truth" .
+
+rsc:M-four-eyes-ledgerline-other-reviewer a gsnaug:Mechanism , prov:Agent , prov:SoftwareAgent ;
+    schema:identifier "M-four-eyes-ledgerline-other-reviewer" ;
+    rdfs:label "Each pull request was reviewed by someone other than its creator"@en ;
+    gsnaug:automated true ;
+    gsnaug:decides "truth" .
+
+rsc:Ev_e62e22fd gsnaug:checkableWith rsc:M-emergency-changes-creator-vote .   # CHG-02: emergency-change-runbook.md
+rsc:Ev_82b40a5d gsnaug:checkableWith rsc:M-four-eyes-ledgerline-other-reviewer . # CHG-01: ledgerline-release-log-2025.csv

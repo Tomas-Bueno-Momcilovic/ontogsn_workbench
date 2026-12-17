@@ -1,0 +1,21 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?software ?control ?compliant
+WHERE {
+  ?statement rdf:subject ?procedure ;
+    nf:refersTo nf:RSCAudit .
+  ?ctrl nf:implementedBy ?procedure .
+  ?procedure nf:controls ?product .
+  ?product rdfs:label ?software .
+  FILTER(LANG(?software) = "en")
+  BIND(REPLACE(STRAFTER(STR(?ctrl), "#"), "[^A-Za-z0-9.]", "") AS ?control)
+  BIND(IF(EXISTS {
+    ?issue nf:raisedAgainst ?other ;
+      nf:targetKind nf:Claim .
+    ?other nf:implements ?ctrl ;
+      nf:controls ?product .
+    FILTER NOT EXISTS { ?response nf:responds ?issue }
+  }, "false", "true") AS ?compliant)
+}
+ORDER BY ?software ?control

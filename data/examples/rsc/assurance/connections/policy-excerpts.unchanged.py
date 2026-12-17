@@ -10,7 +10,7 @@ contains the text word for word. So a later change of the file that touches
 an excerpt is found, and so is a change of the recorded text.
 
 The hub runs this program when it fetches the evidence set policy-excerpts
-(`hub.py --root examples/rsc connect --fetch policy-excerpts`, or "Re-run the
+(`python tools/builder/example.py connect policy-excerpts --fetch`, or "Re-run the
 checks"). It prints SPARQL JSON results, one row per excerpt, as a check
 query would: the excerpt, its label, the file, the outcome and the reason.
 

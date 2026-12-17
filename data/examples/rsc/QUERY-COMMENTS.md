@@ -12,6 +12,10 @@ commands.
 
 When you add or change a query, write its explanation here, not in the query.
 
+The load and play reads under `process/` are copies of reads of the Hub
+(`world/process/` there). `docs/QUERY-COMMENTS.md` of the Hub holds their
+notes.
+
 ## `data/examples/rsc/assurance/connections/`
 
 ### `data/examples/rsc/assurance/connections/RQ-RSC-batch_runs_incident_closed.rq`

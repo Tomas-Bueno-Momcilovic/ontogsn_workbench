@@ -1,0 +1,41 @@
+# Gatekeep: the privileged roles and how they are watched.
+#
+# This file is part of a fictional example. N Financials and every name in
+# it are invented.
+#
+# The design of control IAM-02 (Privileged Access Standard, STD-PRIVILEGED
+# 1.4): few privileged accounts, each with a named owner, on the approved
+# list, and every session recorded.
+
+version: 4
+owner: ines.carvalho@n-financials.example
+
+defaults:
+  session_recording: true          # STD-PRIVILEGED 3.1
+  review_sessions: monthly         # STD-PRIVILEGED 3.2, by the owner of the system
+  require_approved_list: true      # STD-PRIVILEGED 1.3
+  require_named_owner: true
+
+limits:
+  administrators_per_system: 3     # STD-PRIVILEGED 1.2
+  emergency_accounts_per_system: 1
+
+roles:
+  - id: gatekeep-administrator
+    system: Gatekeep
+    kind: Administrator
+    privileged: true
+  - id: gatekeep-breakglass
+    system: Gatekeep
+    kind: Emergency account
+    privileged: true
+    on_use:
+      notify: ines.carvalho@n-financials.example   # same day, STD-PRIVILEGED 2.2
+  - id: ledgerline-administrator
+    system: Ledgerline
+    kind: Administrator
+    privileged: true
+
+system_accounts:
+  default_password: must-change-or-lock   # STD-PRIVILEGED 2.3
+  password_store: vault

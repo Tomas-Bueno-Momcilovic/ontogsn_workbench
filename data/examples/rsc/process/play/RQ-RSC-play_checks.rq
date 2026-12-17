@@ -1,0 +1,12 @@
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+SELECT ?evidence ?mechanism_label ?box
+WHERE {
+  ?artefact gsnaug:checkableWith ?m .
+  ?m rdfs:label ?mechanism_label ;
+    schema:identifier ?id .
+  BIND(REPLACE(STR(?artefact), "^.*_", "") AS ?evidence)
+  BIND(IF(CONTAINS(?id, "recert"), "check-1", "check-2") AS ?box)
+}
+ORDER BY ?evidence

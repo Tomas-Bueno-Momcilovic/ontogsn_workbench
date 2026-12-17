@@ -1,0 +1,31 @@
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?branch ?numMinApprovers ?pullRequest ?status ?numTotalApproved ?equalityCheck
+WHERE {
+    ?policy a ado:ADOPolicy ;
+            ado:numMinApprovers ?numMinApprovers ;
+            ado:implementedIn ?branchIRI .
+    
+    ?branchIRI rdfs:label ?branchLabel ;
+               ado:hasRepository ?repoIRI .
+    ?repoIRI rdfs:label ?repoLabel;
+             ado:hasProject ?projectIRI .
+    ?projectIRI rdfs:label ?projectLabel .
+ 
+    BIND(CONCAT(?projectLabel, "/", ?repoLabel, "/", ?branchLabel) AS ?branch)
+    
+    {?pullRequestIRI ado:sourceBranch ?branchIRI .}
+    UNION
+    {?pullRequestIRI ado:targetBranch ?branchIRI .}
+    
+    ?pullRequestIRI rdfs:label ?pullRequest ;
+                    ado:hasStatus ?status;
+                    ado:numApproved ?numApproved ;
+                    ado:numApprovedWSuggestions ?numApprovedWSuggestions .
+
+    BIND((?numApproved + ?numApprovedWSuggestions) AS ?numTotalApproved)
+    BIND(?numMinApprovers <= ?numTotalApproved AS ?equalityCheck)
+    FILTER(?status = "completed")
+    FILTER(?equalityCheck = false)
+}

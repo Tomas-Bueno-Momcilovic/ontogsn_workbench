@@ -1,0 +1,45 @@
+# Ledgerline: the month-end close.
+#
+# This file is part of a fictional example. N Financials and every name in
+# it are invented.
+#
+# The design of control OPS-01 on Ledgerline (Batch Operations Handbook,
+# HB-BATCH 3.1, sections 1.1, 2.2 and 3.3): the month-end close feeds the
+# financial statements, so a failed run opens an incident and is reported
+# to the owner on the same day. A change to this file is a change (CHG-01).
+
+job: month-end-close
+system: Ledgerline
+owner: mara.lindqvist@n-financials.example
+description: Closes the month in the contract ledger: posts the accrued interest and the month's fees, then builds the month-end reports.
+
+schedule:
+  cron: "30 23 L * *"         # the last day of every month at 23:30
+  timezone: Europe/Berlin
+
+depends_on:
+  - job: nightly-posting
+    status: succeeded
+
+steps:
+  - name: post-accruals
+    run: ledgerline batch accrue --period this-month
+    timeout: 2h
+  - name: rebuild-reports
+    run: ledgerline reports rebuild --set month-end
+    timeout: 1h
+
+on_failure:
+  retries: 1
+  retry_after: 30m
+  after_last_retry:
+    open_incident:
+      tool: ticket-tool
+      priority: critical
+      assignment_group: IT Operations
+    alert:
+      - on-call-operator
+      - mara.lindqvist@n-financials.example   # same day, HB-BATCH 3.3
+
+administrators:              # who may set up or change this job (HB-BATCH 1.2)
+  - kenji.arai@n-financials.example

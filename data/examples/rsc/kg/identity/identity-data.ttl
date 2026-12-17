@@ -1,0 +1,33 @@
+# The identity platform data of the example: the privileged accounts of
+# Gatekeep as of 1 December 2025, as the identity platform exports them.
+#
+# The schema is identity.ttl in this folder.
+#
+# This example is inspired by a real software audit. All names of the
+# organization, software, people, controls and files are fictional. Any
+# similarity to real names is accidental.
+
+@prefix idm: <https://w3id.org/OntoGSN/example/n-financials/identity#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/identity/data> a owl:Ontology ;
+    rdfs:label "N Financials: identity platform data (fictional)"@en ;
+    rdfs:comment "The identity platform data of the example: the privileged accounts of Gatekeep as of 1 December 2025, as the identity platform exports them. The schema is identity.ttl in this folder."@en .
+
+idm:System_Gatekeep a idm:System ; rdfs:label "Gatekeep"@en .
+idm:Identity_InesCarvalho a idm:Identity ; rdfs:label "Ines Carvalho" ; idm:email "ines.carvalho@n-financials.example" .
+idm:Identity_ElifDemir a idm:Identity ; rdfs:label "Elif Demir" ; idm:email "elif.demir@n-financials.example" .
+idm:Identity_NoorHaddad a idm:Identity ; rdfs:label "Noor Haddad" ; idm:email "noor.haddad@n-financials.example" .
+idm:ApprovedList_Gatekeep_2025 a idm:ApprovedList ; rdfs:label "Approved privileged access list of Gatekeep, 2025"@en ;
+    idm:listFor idm:System_Gatekeep ; idm:approvedBy idm:Identity_InesCarvalho ; idm:approvedOn "2025-01-15T09:00:00"^^xsd:dateTime .
+idm:Account_gk_admin_01 a idm:PrivilegedAccount ; rdfs:label "gk-admin-01" ; idm:accountKind "Administrator"@en ;
+    idm:onSystem idm:System_Gatekeep ; idm:accountOwner idm:Identity_InesCarvalho ; idm:listedIn idm:ApprovedList_Gatekeep_2025 .
+idm:Account_gk_admin_02 a idm:PrivilegedAccount ; rdfs:label "gk-admin-02" ; idm:accountKind "Administrator"@en ;
+    idm:onSystem idm:System_Gatekeep ; idm:accountOwner idm:Identity_ElifDemir ; idm:listedIn idm:ApprovedList_Gatekeep_2025 .
+idm:Account_gk_breakglass a idm:PrivilegedAccount ; rdfs:label "gk-breakglass" ; idm:accountKind "Emergency account"@en ;
+    idm:onSystem idm:System_Gatekeep ; idm:accountOwner idm:Identity_InesCarvalho ; idm:listedIn idm:ApprovedList_Gatekeep_2025 .
+idm:Account_svc_provisioning a idm:PrivilegedAccount ; rdfs:label "svc-provisioning" ; idm:accountKind "System account"@en ;
+    idm:onSystem idm:System_Gatekeep ; idm:accountOwner idm:Identity_NoorHaddad ; idm:listedIn idm:ApprovedList_Gatekeep_2025 .

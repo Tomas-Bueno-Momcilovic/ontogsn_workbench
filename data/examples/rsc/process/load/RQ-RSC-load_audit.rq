@@ -1,0 +1,8 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT ?audit ?audit_label ?source
+WHERE {
+  nf:RSCAudit a nf:Audit .
+  BIND("RSC" AS ?audit)
+  BIND("RSC" AS ?audit_label)
+  BIND(nf:RSCAudit AS ?source)
+}

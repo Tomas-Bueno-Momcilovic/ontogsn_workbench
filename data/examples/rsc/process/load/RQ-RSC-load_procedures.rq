@@ -1,0 +1,17 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?control ?software ?person ?source
+WHERE {
+  ?statement rdf:subject ?procedure ;
+    nf:refersTo nf:RSCAudit .
+  ?ctrl nf:implementedBy ?procedure .
+  ?procedure nf:controls ?product ;
+    nf:hasResponsiblePerson ?who .
+  ?product rdfs:label ?software .
+  FILTER(LANG(?software) = "en")
+  ?who rdfs:label ?person .
+  BIND(REPLACE(STRAFTER(STR(?ctrl), "#"), "[^A-Za-z0-9.]", "") AS ?control)
+  BIND(?procedure AS ?source)
+}
+ORDER BY ?control ?software

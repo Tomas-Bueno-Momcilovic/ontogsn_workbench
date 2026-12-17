@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import os
 
-from app import paths
+from builder import layout as paths
 
 from builder import source
 from builder.model import build

@@ -1,0 +1,18 @@
+{
+ "about": "The change impact analysis of the public example: the qualitative analysis of the Hub (tools/eval_cia.py, process/impact/cia/cia.json of the clone) over the recorded run of the example. data names the files with the facts of the domain, under the root of the example: the Azure DevOps export, the organization data, and what the analysis adds to them. That last file also states the period that the audit cycle audited, and, with dom:source, which entry of the run was entered from which item of Azure DevOps. targets names one target per change, around the control CHG-01 on Ledgerline. tools/builder/impacts.py runs each scenario once under sparql, with these targets, and writes one file per scenario into folder.",
+ "world": "rsc",
+ "folder": "assurance/impact",
+ "data": [
+  "kg/ado/ado-data.ttl",
+  "kg/nf/nf-data.ttl",
+  "process/impact/attach.ttl"
+ ],
+ "targets": {
+  "control": "https://w3id.org/OntoGSN/example/n-financials/nf#CHG-01",
+  "excerpt": "https://w3id.org/OntoGSN/example/n-financials/nf#Excerpt_678c4cbe_1_2",
+  "pull_request": "https://w3id.org/OntoGSN/example/n-financials/ado#Branch_ledgerline_main",
+  "project_policy": "https://w3id.org/OntoGSN/example/n-financials/ado#Policy_201",
+  "term": "https://w3id.org/OntoGSN/example/n-financials/nf#File",
+  "goal": "https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Ledgerline"
+ }
+}

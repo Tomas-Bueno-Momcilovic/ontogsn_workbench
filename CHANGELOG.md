@@ -11,7 +11,9 @@ The Workbench uses semantic versions, from 0.3.0 on. Each version has a git tag 
 - `data/examples/rsc_assurance_case.json`: the public example case of the Audit pane, with fictional data.
 - `tests/audit_check.mjs`: a test of the data and of the layout of the Audit pane.
 - `tools/builder/`: the builder of the assurance case, from the Assurance Case Hub, with its test. It writes the case of the Audit pane, and it reads shared code and data from a clone of the Hub.
-- `data/examples/rsc/`: the instantiation, the connections, the built case and the query registry of the public example.
+- `data/examples/rsc/`: the public example. It holds the argument, the pattern, the domain ontologies, the evidence files, the instantiation, the connections, the built case and the query registry.
+- `tools/builder/example.py`: the verbs `run` and `export`. They record the example with the runner of the clone of the Hub, and they write a snapshot of the recording as the files of a case.
+- `tools/builder/impacts.py`: the recorder of the change impact analysis of the example, one file per scenario.
 
 ### Changed
 - The README names the repository `fortiss/ontogsn_workbench`.

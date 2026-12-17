@@ -17,11 +17,11 @@ data/
     ├── code_example.py              the code file of the Code tab
     ├── kettle.axml                  an example input for the Converter tab
     ├── rsc_assurance_case.json      the assurance case of the Audit tab
-    └── rsc/                         the case files of that example, for the builder
+    └── rsc/                         that example: its sources, its recording and its built case
 ```
 
 The file `rsc_assurance_case.json` is a built assurance case with fictional data: the Regulatory Software Controls audit of the company "N Financials". The builder writes it (`python tools/builder/example.py build`), and `panes/audit/README.md` describes its keys. Do not edit the file by hand.
 
-The folder `rsc/` holds what the builder reads and writes for that example: the instantiation, the connections, the reviews of the audit, the built case and the registry of the queries. The argument, the pattern and the domain ontologies of the example are in a clone of the Assurance Case Hub. `tools/builder/README.md` describes the two parts.
+The folder `rsc/` holds that example: the argument, the pattern, the domain ontologies, the evidence files, the instantiation, the connections, the reviews of the audit, the built case, the recording and the registry of the queries. `rsc/README.md` describes the example, and `tools/builder/README.md` describes the builder.
 
 A path in the store is relative to this folder. For example, `schema:contentUrl "documents/report.md"` in `ontologies/example_ac.ttl` names the report.

@@ -1,0 +1,27 @@
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT (GROUP_CONCAT(DISTINCT ?pr_with_url; SEPARATOR=", ") AS ?pr)
+WHERE {
+    ?policy a ado:ADOPolicy ;
+            ado:numMinApprovers ?numMinApprovers ;
+            ado:implementedIn ?branchIRI .
+    
+    {?pullRequestIRI ado:sourceBranch ?branchIRI .}
+    UNION
+    {?pullRequestIRI ado:targetBranch ?branchIRI .}
+    
+    ?pullRequestIRI rdfs:label ?pullRequest ;
+                    ado:url ?URL;
+                    ado:hasStatus ?status;
+                    ado:numApproved ?numApproved ;
+                    ado:numApprovedWSuggestions ?numApprovedWSuggestions .
+    
+    BIND(CONCAT("[", REPLACE(?pullRequest, "Pull Request ", ""), "](", STR(?URL), ")") AS ?pr_with_url)
+
+    BIND((?numApproved + ?numApprovedWSuggestions) AS ?numTotalApproved)
+    BIND(?numMinApprovers <= ?numTotalApproved AS ?equalityCheck)
+    FILTER(?status = "completed")
+    FILTER(?equalityCheck = false)
+}

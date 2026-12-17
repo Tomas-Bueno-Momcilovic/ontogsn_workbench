@@ -25,7 +25,8 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from app import hublib, paths
+from app import hublib
+from builder import layout as paths
 
 ROOT = hublib.ROOT
 Lock = hublib.Lock
@@ -33,7 +34,7 @@ write_atomic = hublib.write_atomic
 
 
 def path(rel, root=None):
-    """One of the files or folders of `app/paths.py` of the Hub, under `root`."""
+    """One of the files or folders of the layout (`builder/layout.py`), under `root`."""
     return Path(paths.at(rel, root or ROOT))
 
 VERDICTS = ('ok', 'not-ok')

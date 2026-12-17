@@ -1,0 +1,10 @@
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT ?test ?test_label ?source
+WHERE {
+  ?kind a nf:auditType ;
+    rdfs:label ?test_label .
+  BIND(IF(?kind = nf:designAndImplementation, "DnI", "ToE") AS ?test)
+  BIND(?kind AS ?source)
+}
+ORDER BY ?test

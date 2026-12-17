@@ -34,7 +34,7 @@ from builder import connect                             # noqa: E402
 from builder import inputs                              # noqa: E402
 from builder import instantiate                         # noqa: E402
 from builder import source                              # noqa: E402
-from app import paths                              # noqa: E402
+from builder import layout as paths               # noqa: E402
 
 
 def _specs(root, names=None):

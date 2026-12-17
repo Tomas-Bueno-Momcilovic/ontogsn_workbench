@@ -1,0 +1,42 @@
+# Ledgerline: the nightly posting job.
+#
+# This file is part of a fictional example. N Financials and every name in
+# it are invented.
+#
+# The design of control OPS-01 on Ledgerline (Batch Operations Handbook,
+# HB-BATCH 3.1, sections 1.1 and 2.2): the schedule, the owner, and what
+# happens when a run fails. A change to this file is a change (CHG-01).
+
+job: nightly-posting
+system: Ledgerline
+owner: mara.lindqvist@n-financials.example
+description: Posts the instalments due today to the general ledger, then exports the day's postings for reporting.
+
+schedule:
+  cron: "30 1 * * *"          # every night at 01:30
+  timezone: Europe/Berlin
+  calendar: working-days
+
+steps:
+  - name: post-instalments
+    run: ledgerline batch post --due today
+    timeout: 45m
+  - name: export-postings
+    run: ledgerline export postings --to reporting --date today
+    timeout: 15m
+
+on_failure:
+  retries: 2
+  retry_after: 10m
+  after_last_retry:
+    open_incident:
+      tool: ticket-tool
+      priority: high
+      assignment_group: IT Operations
+    alert:
+      - on-call-operator
+      - mara.lindqvist@n-financials.example
+
+administrators:              # who may set up or change this job (HB-BATCH 1.2)
+  - kenji.arai@n-financials.example
+  - priya.natarajan@n-financials.example

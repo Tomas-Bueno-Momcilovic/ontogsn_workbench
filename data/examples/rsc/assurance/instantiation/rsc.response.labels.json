@@ -1,0 +1,8 @@
+{
+ "about": "The words of each response of the RSC instantiation: a noun phrase that names the response, used in the response solution, the response context and the justification on the control claim. Keyed by the name of the response in the knowledge graph.",
+ "labels": {
+  "Response_R1": "Response R-1 (both departments signed the recertification)",
+  "Response_R2": "Response R-2 (an independent review, and a branch policy that ignores the creator's vote)",
+  "Response_R3": "Response R-3 (the export run again for the whole of 2025)"
+ }
+}

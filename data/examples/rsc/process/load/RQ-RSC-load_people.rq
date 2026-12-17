@@ -1,0 +1,24 @@
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?person_name ?role ?software ?source
+WHERE {
+  ?who a nf:naturalPerson ;
+    rdfs:label ?person_name ;
+    nf:hasRole ?kind .
+  BIND(?who AS ?source)
+  VALUES (?kind ?role) {
+    (nf:Role_Owner "Process/Software Owner")
+    (nf:Role_Developer "Developer")
+    (nf:Role_Compliance "Compliance Officer")
+    (nf:Role_Auditor "Auditor")
+  }
+  OPTIONAL {
+    FILTER(?kind = nf:Role_Developer)
+    ?file nf:createdBy ?who .
+    ?procedure nf:groundedBy ?file ;
+      nf:controls ?product .
+    ?product rdfs:label ?software .
+    FILTER(LANG(?software) = "en")
+  }
+}
+ORDER BY ?role ?person_name ?software

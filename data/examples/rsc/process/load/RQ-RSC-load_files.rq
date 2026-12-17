@@ -1,0 +1,12 @@
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?file ?file_label ?link ?source
+WHERE {
+  ?procedure nf:groundedBy ?doc .
+  ?doc a nf:File ;
+    rdfs:label ?file_label .
+  OPTIONAL { ?doc nf:hasPath ?link }
+  BIND(SUBSTR(STRAFTER(STR(?doc), "#File_"), 1, 8) AS ?file)
+  BIND(?doc AS ?source)
+}
+ORDER BY ?file

@@ -1,0 +1,13 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX reg:  <https://w3id.org/OntoGSN/example/n-financials/regulation#>
+SELECT ?requirement ?requirement_label ?regulation ?source
+WHERE {
+  ?item reg:hasRefNum ?num .
+  OPTIONAL { ?item reg:fullText ?en . FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?item reg:fullText ?de . FILTER(LANG(?de) = "de") }
+  OPTIONAL { ?item reg:hasSource ?source . ?source rdfs:label ?sourceLabel . }
+  BIND(REPLACE(STRAFTER(STR(?item), "#"), "[^A-Za-z0-9.]", "") AS ?requirement)
+  BIND(CONCAT(STR(?num), ": ", STR(COALESCE(?en, ?de))) AS ?requirement_label)
+  BIND(COALESCE(STR(?sourceLabel), STRBEFORE(STR(?num), " ")) AS ?regulation)
+  BIND(?item AS ?source)
+}

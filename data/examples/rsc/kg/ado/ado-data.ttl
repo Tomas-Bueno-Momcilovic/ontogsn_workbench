@@ -1,0 +1,369 @@
+# The Azure DevOps data of the example: the project Core Systems of
+# N Financials, with the repository of Ledgerline, as an export of the
+# REST API (Run-AllExports.ps1) would write it.
+#
+# Modelled on one real record: the same kinds of items, links and values.
+# Every name, id, hash and address is invented.
+#
+# The schema is ado.ttl in this folder.
+#
+# This example is inspired by a real software audit. All names of the
+# organization, software, people, controls and files are fictional. Any
+# similarity to real names is accidental.
+
+@prefix ado: <https://w3id.org/OntoGSN/example/n-financials/ado#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/ado/data> a owl:Ontology ;
+    rdfs:label "N Financials: Azure DevOps data (fictional)"@en ;
+    rdfs:comment "The Azure DevOps data of the example: the project Core Systems of N Financials, with the repository of Ledgerline, as an export of the REST API (Run-AllExports.ps1) would write it. Modelled on one real record: the same kinds of items, links and values. Every name, id, hash and address is invented. The schema is ado.ttl in this folder."@en .
+
+# ---- the organization: version control, process, team, project --------------
+ado:Git a ado:VersionControlSystem ; rdfs:label "Git"@en .
+ado:ProcessTemplate_Agile a ado:ADOProcessTemplate ; rdfs:label "Agile"@en .
+ado:Team_CoreSystems a ado:ADOTeam ; rdfs:label "Core Systems Team"@en .
+ado:Project_CoreSystems a ado:ADOProject ; rdfs:label "Core Systems"@en ;
+    ado:description "Repositories, boards and pipelines of the core systems of N Financials." ;
+    ado:state "wellFormed" ; ado:visibility "private" ; ado:revisionNum 214 ;
+    ado:hasDate "2025-11-28T08:14:02Z"^^xsd:dateTime ; ado:lastModifiedOn "2025-11-28T08:14:02Z"^^xsd:dateTime ;
+    ado:url "https://dev.azure.example/n-financials/_apis/projects/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718"^^xsd:anyURI ;
+    ado:controlledBy ado:Git ; ado:basedOn ado:ProcessTemplate_Agile ; ado:managedBy ado:Team_CoreSystems .
+
+# ---- the identities ----------------------------------------------------------
+ado:Person_JonasWeir a ado:ADOPerson ; rdfs:label "Jonas Weir" ; ado:uniqueName "jonas.weir@n-financials.example" ;
+    ado:url "https://dev.azure.example/n-financials/_apis/identities/71c7c96d-2961-4170-a677-182071c23ea9"^^xsd:anyURI .
+ado:Person_PriyaNatarajan a ado:ADOPerson ; rdfs:label "Priya Natarajan" ; ado:uniqueName "priya.natarajan@n-financials.example" ;
+    ado:url "https://dev.azure.example/n-financials/_apis/identities/b93f12a1-b097-4577-a618-95c40cd8ee76"^^xsd:anyURI .
+ado:Person_LeoBrandt a ado:ADOPerson ; rdfs:label "Leo Brandt" ; ado:uniqueName "leo.brandt@n-financials.example" ;
+    ado:url "https://dev.azure.example/n-financials/_apis/identities/78452780-190f-497a-a779-7f8cd07ab56d"^^xsd:anyURI .
+ado:Person_SofiaMarchetti a ado:ADOPerson ; rdfs:label "Sofia Marchetti" ; ado:uniqueName "sofia.marchetti@n-financials.example" ;
+    ado:url "https://dev.azure.example/n-financials/_apis/identities/bafe39fb-8686-4339-a848-f6c0c9e30cd6"^^xsd:anyURI .
+ado:Person_KenjiArai a ado:ADOPerson ; rdfs:label "Kenji Arai" ; ado:uniqueName "kenji.arai@n-financials.example" ;
+    ado:url "https://dev.azure.example/n-financials/_apis/identities/b9f80b8b-78b7-48db-a836-fbf53b02bed3"^^xsd:anyURI .
+ado:Person_NoorHaddad a ado:ADOPerson ; rdfs:label "Noor Haddad" ; ado:uniqueName "noor.haddad@n-financials.example" ;
+    ado:url "https://dev.azure.example/n-financials/_apis/identities/795a75bd-ee19-4962-a3b2-ef37deda88ec"^^xsd:anyURI .
+ado:Person_ElifDemir a ado:ADOPerson ; rdfs:label "Elif Demir" ; ado:uniqueName "elif.demir@n-financials.example" ;
+    ado:url "https://dev.azure.example/n-financials/_apis/identities/6c7c863f-4239-4fa4-a803-f18fec5600a0"^^xsd:anyURI .
+ado:Person_MaraLindqvist a ado:ADOPerson ; rdfs:label "Mara Lindqvist" ; ado:uniqueName "mara.lindqvist@n-financials.example" ;
+    ado:url "https://dev.azure.example/n-financials/_apis/identities/16d4eaf3-424a-493f-a948-85c2044b020f"^^xsd:anyURI .
+ado:Person_AshaOkonkwo a ado:ADOPerson ; rdfs:label "Asha Okonkwo" ; ado:uniqueName "asha.okonkwo@n-financials.example" ;
+    ado:url "https://dev.azure.example/n-financials/_apis/identities/e70c142a-5a4d-45aa-a817-d5a7a90b9bce"^^xsd:anyURI .
+ado:Person_LedgerlineReviewers a ado:ADOPerson ; rdfs:label "[Core Systems]\\Ledgerline Reviewers" ;
+    ado:uniqueName "vstfs:///Classification/TeamProject/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718\\Ledgerline Reviewers" .
+
+# ---- the repositories and branches ------------------------------------------
+ado:Repo_ledgerline a ado:ADORepository ; rdfs:label "ledgerline"@en ; ado:hasProject ado:Project_CoreSystems ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9"^^xsd:anyURI .
+ado:Branch_ledgerline_main a ado:ADOBranch ; rdfs:label "main"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_feature_quarterly_rounding a ado:ADOBranch ; rdfs:label "feature/quarterly-rounding"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_bugfix_vat_service_fees a ado:ADOBranch ; rdfs:label "bugfix/vat-service-fees"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_feature_open_balance_summary a ado:ADOBranch ; rdfs:label "feature/open-balance-summary"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_feature_posting_runtime a ado:ADOBranch ; rdfs:label "feature/posting-runtime"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_feature_iban_validation a ado:ADOBranch ; rdfs:label "feature/iban-validation"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_feature_month_end_lock a ado:ADOBranch ; rdfs:label "feature/month-end-lock"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_hotfix_duplicate_instalment a ado:ADOBranch ; rdfs:label "hotfix/duplicate-instalment"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_feature_payment_plan_log a ado:ADOBranch ; rdfs:label "feature/payment-plan-log"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_feature_audit_trail_export a ado:ADOBranch ; rdfs:label "feature/audit-trail-export"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_bugfix_month_end_timeout a ado:ADOBranch ; rdfs:label "bugfix/month-end-timeout"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_spike_contract_list_layout a ado:ADOBranch ; rdfs:label "spike/contract-list-layout"@en ; ado:hasRepository ado:Repo_ledgerline .
+ado:Branch_ledgerline_feature_fee_calculator a ado:ADOBranch ; rdfs:label "feature/fee-calculator"@en ; ado:hasRepository ado:Repo_ledgerline .
+
+# ---- the build definition ----------------------------------------------------
+ado:BuildDef_ledgerline_ci a ado:ADOBuildDefinition ; rdfs:label "ledgerline-ci"@en .
+
+# ---- the branch policies of ledgerline/main (revision 4: since November 2025 the
+#      creator's own vote no longer counts, after issue I-2) --------------------
+ado:Policy_101 a ado:ADOPolicy ; rdfs:label "Policy 101" ; ado:hasType ado:PolicyType_MinimumNumberOfReviewers ;
+    ado:implementedIn ado:Branch_ledgerline_main ; ado:enabled true ; ado:blocking true ; ado:revisionNum 4 ;
+    ado:numMinApprovers 1 ;
+    ado:creatorVoteCounts false ;
+    ado:allowDownvotes false ;
+    ado:resetOnSrcPush true ;
+    ado:resetRejectOnSrcPath false ;
+    ado:blockLastPushVote true ;
+    ado:reqVoteOnLastIter false .
+ado:Policy_102 a ado:ADOPolicy ; rdfs:label "Policy 102" ; ado:hasType ado:PolicyType_RequiredReviewers ;
+    ado:implementedIn ado:Branch_ledgerline_main ; ado:enabled true ; ado:blocking true ; ado:revisionNum 2 ;
+    ado:hasRequiredReviewer ado:Person_LedgerlineReviewers .
+ado:Policy_103 a ado:ADOPolicy ; rdfs:label "Policy 103" ; ado:hasType ado:PolicyType_Build ;
+    ado:implementedIn ado:Branch_ledgerline_main ; ado:enabled true ; ado:blocking true ; ado:revisionNum 3 ;
+    ado:relatedTo ado:BuildDef_ledgerline_ci ;
+    ado:manualQueueOnly false ;
+    ado:queueOnSrcUpdOnly false ;
+    ado:validDuration 720 .
+ado:Policy_104 a ado:ADOPolicy ; rdfs:label "Policy 104" ; ado:hasType ado:PolicyType_WorkItemLinking ;
+    ado:implementedIn ado:Branch_ledgerline_main ; ado:enabled true ; ado:blocking true ; ado:revisionNum 1 .
+ado:Policy_105 a ado:ADOPolicy ; rdfs:label "Policy 105" ; ado:hasType ado:PolicyType_CommentRequirements ;
+    ado:implementedIn ado:Branch_ledgerline_main ; ado:enabled true ; ado:blocking true ; ado:revisionNum 1 .
+ado:Policy_106 a ado:ADOPolicy ; rdfs:label "Policy 106" ; ado:hasType ado:PolicyType_RequireAMergeStrategy ;
+    ado:implementedIn ado:Branch_ledgerline_main ; ado:enabled true ; ado:blocking true ; ado:revisionNum 1 ;
+    ado:allowSquash true ;
+    ado:allowNoFastForward false ;
+    ado:allowRebase false ;
+    ado:allowRebaseMerge false .
+
+# ---- the work items ----------------------------------------------------------
+ado:WorkItem_2301 a ado:ADOWorkItem ; rdfs:label "Work item 2301" ; ado:workItemId 2301 ; ado:workItemType "Change Request" ;
+    ado:title "Add the rounding rule for quarterly instalments" ; ado:state "Closed" .
+ado:WorkItem_2318 a ado:ADOWorkItem ; rdfs:label "Work item 2318" ; ado:workItemId 2318 ; ado:workItemType "Bug" ;
+    ado:title "Fix the VAT code mapping for service fees" ; ado:state "Closed" .
+ado:WorkItem_2324 a ado:ADOWorkItem ; rdfs:label "Work item 2324" ; ado:workItemId 2324 ; ado:workItemType "Change Request" ;
+    ado:title "Show the open balance on the contract summary" ; ado:state "Closed" .
+ado:WorkItem_2330 a ado:ADOWorkItem ; rdfs:label "Work item 2330" ; ado:workItemId 2330 ; ado:workItemType "Change Request" ;
+    ado:title "Upgrade the posting service to the new runtime" ; ado:state "Closed" .
+ado:WorkItem_2337 a ado:ADOWorkItem ; rdfs:label "Work item 2337" ; ado:workItemId 2337 ; ado:workItemType "Change Request" ;
+    ado:title "Validate the IBAN before a direct debit is set up" ; ado:state "Closed" .
+ado:WorkItem_2341 a ado:ADOWorkItem ; rdfs:label "Work item 2341" ; ado:workItemId 2341 ; ado:workItemType "Change Request" ;
+    ado:title "Block contract edits after the month-end close" ; ado:state "Closed" .
+ado:WorkItem_2349 a ado:ADOWorkItem ; rdfs:label "Work item 2349" ; ado:workItemId 2349 ; ado:workItemType "Bug" ;
+    ado:title "Hotfix: duplicate instalment on contract renewal" ; ado:state "Closed" .
+ado:WorkItem_2355 a ado:ADOWorkItem ; rdfs:label "Work item 2355" ; ado:workItemId 2355 ; ado:workItemType "Change Request" ;
+    ado:title "Log every change of a contract's payment plan" ; ado:state "Closed" .
+ado:WorkItem_2362 a ado:ADOWorkItem ; rdfs:label "Work item 2362" ; ado:workItemId 2362 ; ado:workItemType "Change Request" ;
+    ado:title "Export the audit trail of contract changes" ; ado:state "Closed" .
+ado:WorkItem_2370 a ado:ADOWorkItem ; rdfs:label "Work item 2370" ; ado:workItemId 2370 ; ado:workItemType "Bug" ;
+    ado:title "Raise the timeout of the month-end posting batch" ; ado:state "Closed" .
+
+# ---- the pull requests of 2025 into ledgerline/main, with their votes, merges
+#      and commits ----------------------------------------------------------------
+ado:PullRequest_1412 a ado:ADOPullRequest ; rdfs:label "Pull Request 1412" ; ado:pullRequestId 1412 ;
+    ado:title "Add the rounding rule for quarterly instalments" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-02-11T10:15:00Z"^^xsd:dateTime ; ado:createdOn "2025-02-11T10:15:00Z"^^xsd:dateTime ; ado:closedOn "2025-02-12T16:02:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_JonasWeir ;
+    ado:sourceBranch ado:Branch_ledgerline_feature_quarterly_rounding ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 2 ; ado:numApproved 1 ; ado:numApprovedWSuggestions 1 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 4 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_PriyaNatarajan , ado:Person_LeoBrandt ;
+    ado:hasVote ado:Vote_1412_PriyaNatarajan , ado:Vote_1412_LeoBrandt ;
+    ado:relatedToMerge ado:Merge_1412 ; ado:relatedTo ado:WorkItem_2301 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1412"^^xsd:anyURI .
+ado:Vote_1412_PriyaNatarajan a ado:ADOVote ; ado:votedBy ado:Person_PriyaNatarajan ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Vote_1412_LeoBrandt a ado:ADOVote ; ado:votedBy ado:Person_LeoBrandt ; ado:voteValue "Approved with suggestions" ;
+    ado:isRequired false ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1412 a ado:ADOMerge ; rdfs:label "Merge for PR 1412" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_a817428c4d54937ff29e71634fd27593b2100f03 ; ado:mergeTargetCommit ado:Commit_1c9af1f46c837b8eab9e008551f619577991dc12 ;
+    ado:resultingMergeCommit ado:Commit_08684736fbddc9c20dbd157c04d4ac1148db09e2 ; ado:completionQueueTime "2025-02-12T16:02:00.4210000Z"^^xsd:dateTime .
+ado:Commit_a817428c4d54937ff29e71634fd27593b2100f03 a ado:ADOCommit ; rdfs:label "a817428c" .
+ado:Commit_1c9af1f46c837b8eab9e008551f619577991dc12 a ado:ADOCommit ; rdfs:label "1c9af1f4" .
+ado:Commit_08684736fbddc9c20dbd157c04d4ac1148db09e2 a ado:ADOCommit ; rdfs:label "08684736" .
+ado:PullRequest_1427 a ado:ADOPullRequest ; rdfs:label "Pull Request 1427" ; ado:pullRequestId 1427 ;
+    ado:title "Fix the VAT code mapping for service fees" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-03-26T15:40:00Z"^^xsd:dateTime ; ado:createdOn "2025-03-26T15:40:00Z"^^xsd:dateTime ; ado:closedOn "2025-03-27T09:18:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_PriyaNatarajan ;
+    ado:sourceBranch ado:Branch_ledgerline_bugfix_vat_service_fees ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 1 ; ado:numApproved 1 ; ado:numApprovedWSuggestions 0 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 4 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_SofiaMarchetti ;
+    ado:hasVote ado:Vote_1427_SofiaMarchetti ;
+    ado:relatedToMerge ado:Merge_1427 ; ado:relatedTo ado:WorkItem_2318 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1427"^^xsd:anyURI .
+ado:Vote_1427_SofiaMarchetti a ado:ADOVote ; ado:votedBy ado:Person_SofiaMarchetti ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1427 a ado:ADOMerge ; rdfs:label "Merge for PR 1427" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_6038cfcea0284a0b10bbd18f3c4d47439a10aa94 ; ado:mergeTargetCommit ado:Commit_e6634dd93eb1d41604c6d57d175fd27582ebb77a ;
+    ado:resultingMergeCommit ado:Commit_d6c20ac14532912d14ccf8b0ea68f619d4ed04b1 ; ado:completionQueueTime "2025-03-27T09:18:00.4210000Z"^^xsd:dateTime .
+ado:Commit_6038cfcea0284a0b10bbd18f3c4d47439a10aa94 a ado:ADOCommit ; rdfs:label "6038cfce" .
+ado:Commit_e6634dd93eb1d41604c6d57d175fd27582ebb77a a ado:ADOCommit ; rdfs:label "e6634dd9" .
+ado:Commit_d6c20ac14532912d14ccf8b0ea68f619d4ed04b1 a ado:ADOCommit ; rdfs:label "d6c20ac1" .
+ado:PullRequest_1435 a ado:ADOPullRequest ; rdfs:label "Pull Request 1435" ; ado:pullRequestId 1435 ;
+    ado:title "Show the open balance on the contract summary" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-04-14T08:50:00Z"^^xsd:dateTime ; ado:createdOn "2025-04-14T08:50:00Z"^^xsd:dateTime ; ado:closedOn "2025-04-15T13:41:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_NoorHaddad ;
+    ado:sourceBranch ado:Branch_ledgerline_feature_open_balance_summary ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 1 ; ado:numApproved 1 ; ado:numApprovedWSuggestions 0 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 2 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_KenjiArai ;
+    ado:hasVote ado:Vote_1435_KenjiArai ;
+    ado:relatedToMerge ado:Merge_1435 ; ado:relatedTo ado:WorkItem_2324 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1435"^^xsd:anyURI .
+ado:Vote_1435_KenjiArai a ado:ADOVote ; ado:votedBy ado:Person_KenjiArai ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1435 a ado:ADOMerge ; rdfs:label "Merge for PR 1435" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_52e2ba047063d2318078cda1f3dfe1747b97cfcb ; ado:mergeTargetCommit ado:Commit_94c7bde1963675f49df7c1d8a545fbca8c81c67a ;
+    ado:resultingMergeCommit ado:Commit_d4bf99abf0f8812d44369c0ccc4e650dfef0a9da ; ado:completionQueueTime "2025-04-15T13:41:00.4210000Z"^^xsd:dateTime .
+ado:Commit_52e2ba047063d2318078cda1f3dfe1747b97cfcb a ado:ADOCommit ; rdfs:label "52e2ba04" .
+ado:Commit_94c7bde1963675f49df7c1d8a545fbca8c81c67a a ado:ADOCommit ; rdfs:label "94c7bde1" .
+ado:Commit_d4bf99abf0f8812d44369c0ccc4e650dfef0a9da a ado:ADOCommit ; rdfs:label "d4bf99ab" .
+ado:PullRequest_1440 a ado:ADOPullRequest ; rdfs:label "Pull Request 1440" ; ado:pullRequestId 1440 ;
+    ado:title "Upgrade the posting service to the new runtime" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-05-07T09:05:00Z"^^xsd:dateTime ; ado:createdOn "2025-05-07T09:05:00Z"^^xsd:dateTime ; ado:closedOn "2025-05-09T11:27:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_LeoBrandt ;
+    ado:sourceBranch ado:Branch_ledgerline_feature_posting_runtime ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 2 ; ado:numApproved 2 ; ado:numApprovedWSuggestions 0 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 2 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_JonasWeir , ado:Person_NoorHaddad ;
+    ado:hasVote ado:Vote_1440_JonasWeir , ado:Vote_1440_NoorHaddad ;
+    ado:relatedToMerge ado:Merge_1440 ; ado:relatedTo ado:WorkItem_2330 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1440"^^xsd:anyURI .
+ado:Vote_1440_JonasWeir a ado:ADOVote ; ado:votedBy ado:Person_JonasWeir ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Vote_1440_NoorHaddad a ado:ADOVote ; ado:votedBy ado:Person_NoorHaddad ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1440 a ado:ADOMerge ; rdfs:label "Merge for PR 1440" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_b283638fdb99f61c9b64791627e61af9d582a8b1 ; ado:mergeTargetCommit ado:Commit_89a9d58ca909743789ae64e4a455c34c3ad38fe9 ;
+    ado:resultingMergeCommit ado:Commit_ce34c03763c80ad9ddf2a161a1b403fa207b0339 ; ado:completionQueueTime "2025-05-09T11:27:00.4210000Z"^^xsd:dateTime .
+ado:Commit_b283638fdb99f61c9b64791627e61af9d582a8b1 a ado:ADOCommit ; rdfs:label "b283638f" .
+ado:Commit_89a9d58ca909743789ae64e4a455c34c3ad38fe9 a ado:ADOCommit ; rdfs:label "89a9d58c" .
+ado:Commit_ce34c03763c80ad9ddf2a161a1b403fa207b0339 a ado:ADOCommit ; rdfs:label "ce34c037" .
+ado:PullRequest_1449 a ado:ADOPullRequest ; rdfs:label "Pull Request 1449" ; ado:pullRequestId 1449 ;
+    ado:title "Validate the IBAN before a direct debit is set up" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-06-02T14:12:00Z"^^xsd:dateTime ; ado:createdOn "2025-06-02T14:12:00Z"^^xsd:dateTime ; ado:closedOn "2025-06-03T10:06:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_KenjiArai ;
+    ado:sourceBranch ado:Branch_ledgerline_feature_iban_validation ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 1 ; ado:numApproved 1 ; ado:numApprovedWSuggestions 0 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 6 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_PriyaNatarajan ;
+    ado:hasVote ado:Vote_1449_PriyaNatarajan ;
+    ado:relatedToMerge ado:Merge_1449 ; ado:relatedTo ado:WorkItem_2337 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1449"^^xsd:anyURI .
+ado:Vote_1449_PriyaNatarajan a ado:ADOVote ; ado:votedBy ado:Person_PriyaNatarajan ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1449 a ado:ADOMerge ; rdfs:label "Merge for PR 1449" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_454d5621ac39eccc29c1248a6d5e33eab77b8185 ; ado:mergeTargetCommit ado:Commit_f07197a88ae0492d6db9f2a968a121c5efeca9e7 ;
+    ado:resultingMergeCommit ado:Commit_4ffa38542c459275ed66f17c2eb59316be050a62 ; ado:completionQueueTime "2025-06-03T10:06:00.4210000Z"^^xsd:dateTime .
+ado:Commit_454d5621ac39eccc29c1248a6d5e33eab77b8185 a ado:ADOCommit ; rdfs:label "454d5621" .
+ado:Commit_f07197a88ae0492d6db9f2a968a121c5efeca9e7 a ado:ADOCommit ; rdfs:label "f07197a8" .
+ado:Commit_4ffa38542c459275ed66f17c2eb59316be050a62 a ado:ADOCommit ; rdfs:label "4ffa3854" .
+ado:PullRequest_1458 a ado:ADOPullRequest ; rdfs:label "Pull Request 1458" ; ado:pullRequestId 1458 ;
+    ado:title "Block contract edits after the month-end close" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-06-19T13:30:00Z"^^xsd:dateTime ; ado:createdOn "2025-06-19T13:30:00Z"^^xsd:dateTime ; ado:closedOn "2025-06-20T15:55:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_SofiaMarchetti ;
+    ado:sourceBranch ado:Branch_ledgerline_feature_month_end_lock ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 1 ; ado:numApproved 1 ; ado:numApprovedWSuggestions 0 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 5 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_KenjiArai ;
+    ado:hasVote ado:Vote_1458_KenjiArai ;
+    ado:relatedToMerge ado:Merge_1458 ; ado:relatedTo ado:WorkItem_2341 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1458"^^xsd:anyURI .
+ado:Vote_1458_KenjiArai a ado:ADOVote ; ado:votedBy ado:Person_KenjiArai ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1458 a ado:ADOMerge ; rdfs:label "Merge for PR 1458" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_1cc5aa1b27519c2db585e4ab51610e5a369ec011 ; ado:mergeTargetCommit ado:Commit_8871fb455f71b655ec8f86352dd17443644b2f3b ;
+    ado:resultingMergeCommit ado:Commit_3fa18cc52f38198b956a70c5a9dd6ba03e14fb72 ; ado:completionQueueTime "2025-06-20T15:55:00.4210000Z"^^xsd:dateTime .
+ado:Commit_1cc5aa1b27519c2db585e4ab51610e5a369ec011 a ado:ADOCommit ; rdfs:label "1cc5aa1b" .
+ado:Commit_8871fb455f71b655ec8f86352dd17443644b2f3b a ado:ADOCommit ; rdfs:label "8871fb45" .
+ado:Commit_3fa18cc52f38198b956a70c5a9dd6ba03e14fb72 a ado:ADOCommit ; rdfs:label "3fa18cc5" .
+ado:PullRequest_1463 a ado:ADOPullRequest ; rdfs:label "Pull Request 1463" ; ado:pullRequestId 1463 ;
+    ado:title "Hotfix: duplicate instalment on contract renewal" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-07-02T18:20:00Z"^^xsd:dateTime ; ado:createdOn "2025-07-02T18:20:00Z"^^xsd:dateTime ; ado:closedOn "2025-07-02T19:05:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_JonasWeir ;
+    ado:sourceBranch ado:Branch_ledgerline_hotfix_duplicate_instalment ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 2 ; ado:numApproved 2 ; ado:numApprovedWSuggestions 0 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 5 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_JonasWeir , ado:Person_NoorHaddad ;
+    ado:hasVote ado:Vote_1463_JonasWeir , ado:Vote_1463_NoorHaddad ;
+    ado:relatedToMerge ado:Merge_1463 ; ado:relatedTo ado:WorkItem_2349 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1463"^^xsd:anyURI .
+ado:Vote_1463_JonasWeir a ado:ADOVote ; ado:votedBy ado:Person_JonasWeir ; ado:voteValue "Approved" ;
+    ado:isRequired false ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Vote_1463_NoorHaddad a ado:ADOVote ; ado:votedBy ado:Person_NoorHaddad ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1463 a ado:ADOMerge ; rdfs:label "Merge for PR 1463" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_28c4493784fe2c180db48c10387530d8192abfc4 ; ado:mergeTargetCommit ado:Commit_1c5ea4e88226334f3af042d6cebea1ef46d0e73e ;
+    ado:resultingMergeCommit ado:Commit_173e7403d5a40f8adeaa075fdc51e258a6e4e8c5 ; ado:completionQueueTime "2025-07-02T19:05:00.4210000Z"^^xsd:dateTime .
+ado:Commit_28c4493784fe2c180db48c10387530d8192abfc4 a ado:ADOCommit ; rdfs:label "28c44937" .
+ado:Commit_1c5ea4e88226334f3af042d6cebea1ef46d0e73e a ado:ADOCommit ; rdfs:label "1c5ea4e8" .
+ado:Commit_173e7403d5a40f8adeaa075fdc51e258a6e4e8c5 a ado:ADOCommit ; rdfs:label "173e7403" .
+ado:PullRequest_1470 a ado:ADOPullRequest ; rdfs:label "Pull Request 1470" ; ado:pullRequestId 1470 ;
+    ado:title "Log every change of a contract's payment plan" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-08-05T10:40:00Z"^^xsd:dateTime ; ado:createdOn "2025-08-05T10:40:00Z"^^xsd:dateTime ; ado:closedOn "2025-08-06T09:12:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_ElifDemir ;
+    ado:sourceBranch ado:Branch_ledgerline_feature_payment_plan_log ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 2 ; ado:numApproved 2 ; ado:numApprovedWSuggestions 0 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 2 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_SofiaMarchetti , ado:Person_LeoBrandt ;
+    ado:hasVote ado:Vote_1470_SofiaMarchetti , ado:Vote_1470_LeoBrandt ;
+    ado:relatedToMerge ado:Merge_1470 ; ado:relatedTo ado:WorkItem_2355 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1470"^^xsd:anyURI .
+ado:Vote_1470_SofiaMarchetti a ado:ADOVote ; ado:votedBy ado:Person_SofiaMarchetti ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Vote_1470_LeoBrandt a ado:ADOVote ; ado:votedBy ado:Person_LeoBrandt ; ado:voteValue "Approved" ;
+    ado:isRequired false ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1470 a ado:ADOMerge ; rdfs:label "Merge for PR 1470" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_b66f5070be44d81f3612b2d0336716782f4d9e19 ; ado:mergeTargetCommit ado:Commit_805b24f3db45f8d04df2fd4ef4f0c46c95bd2bdd ;
+    ado:resultingMergeCommit ado:Commit_2a8a1224338755a00c1a900526a6f23a614d0b17 ; ado:completionQueueTime "2025-08-06T09:12:00.4210000Z"^^xsd:dateTime .
+ado:Commit_b66f5070be44d81f3612b2d0336716782f4d9e19 a ado:ADOCommit ; rdfs:label "b66f5070" .
+ado:Commit_805b24f3db45f8d04df2fd4ef4f0c46c95bd2bdd a ado:ADOCommit ; rdfs:label "805b24f3" .
+ado:Commit_2a8a1224338755a00c1a900526a6f23a614d0b17 a ado:ADOCommit ; rdfs:label "2a8a1224" .
+ado:PullRequest_1481 a ado:ADOPullRequest ; rdfs:label "Pull Request 1481" ; ado:pullRequestId 1481 ;
+    ado:title "Export the audit trail of contract changes" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-09-15T11:00:00Z"^^xsd:dateTime ; ado:createdOn "2025-09-15T11:00:00Z"^^xsd:dateTime ; ado:closedOn "2025-09-16T17:20:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_ElifDemir ;
+    ado:sourceBranch ado:Branch_ledgerline_feature_audit_trail_export ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 2 ; ado:numApproved 2 ; ado:numApprovedWSuggestions 0 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 3 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_PriyaNatarajan , ado:Person_LeoBrandt ;
+    ado:hasVote ado:Vote_1481_PriyaNatarajan , ado:Vote_1481_LeoBrandt ;
+    ado:relatedToMerge ado:Merge_1481 ; ado:relatedTo ado:WorkItem_2362 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1481"^^xsd:anyURI .
+ado:Vote_1481_PriyaNatarajan a ado:ADOVote ; ado:votedBy ado:Person_PriyaNatarajan ; ado:voteValue "Approved" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Vote_1481_LeoBrandt a ado:ADOVote ; ado:votedBy ado:Person_LeoBrandt ; ado:voteValue "Approved" ;
+    ado:isRequired false ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1481 a ado:ADOMerge ; rdfs:label "Merge for PR 1481" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_60fbe94afa105d7432c66e1928bd9d5abbbd57f7 ; ado:mergeTargetCommit ado:Commit_14240e0ffeaa730a4ad9f0d0c8267e24f20083ed ;
+    ado:resultingMergeCommit ado:Commit_9650bacc8c62e6d8405c8b0431d45b95421e8836 ; ado:completionQueueTime "2025-09-16T17:20:00.4210000Z"^^xsd:dateTime .
+ado:Commit_60fbe94afa105d7432c66e1928bd9d5abbbd57f7 a ado:ADOCommit ; rdfs:label "60fbe94a" .
+ado:Commit_14240e0ffeaa730a4ad9f0d0c8267e24f20083ed a ado:ADOCommit ; rdfs:label "14240e0f" .
+ado:Commit_9650bacc8c62e6d8405c8b0431d45b95421e8836 a ado:ADOCommit ; rdfs:label "9650bacc" .
+ado:PullRequest_1489 a ado:ADOPullRequest ; rdfs:label "Pull Request 1489" ; ado:pullRequestId 1489 ;
+    ado:title "Raise the timeout of the month-end posting batch" ; ado:hasStatus "completed" ; ado:isDraft false ;
+    ado:hasDate "2025-10-21T09:25:00Z"^^xsd:dateTime ; ado:createdOn "2025-10-21T09:25:00Z"^^xsd:dateTime ; ado:closedOn "2025-10-21T15:48:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_PriyaNatarajan ;
+    ado:sourceBranch ado:Branch_ledgerline_bugfix_month_end_timeout ; ado:targetBranch ado:Branch_ledgerline_main ;
+    ado:numReviewers 1 ; ado:numApproved 0 ; ado:numApprovedWSuggestions 1 ;
+    ado:numWaiting 0 ; ado:numRejected 0 ; ado:numNoVote 0 ; ado:numThreads 6 ;
+    ado:supportsIterations true ; ado:deleteSourceBranch true ; ado:squashMerge true ;
+    ado:reviewedBy ado:Person_NoorHaddad ;
+    ado:hasVote ado:Vote_1489_NoorHaddad ;
+    ado:relatedToMerge ado:Merge_1489 ; ado:relatedTo ado:WorkItem_2370 ;
+    ado:url "https://dev.azure.example/n-financials/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718/_apis/git/repositories/3e9a1c55-7b2d-4f08-9c61-a4b5c6d7e8f9/pullRequests/1489"^^xsd:anyURI .
+ado:Vote_1489_NoorHaddad a ado:ADOVote ; ado:votedBy ado:Person_NoorHaddad ; ado:voteValue "Approved with suggestions" ;
+    ado:isRequired true ; ado:isFlagged false ; ado:reviewerHasDeclined false .
+ado:Merge_1489 a ado:ADOMerge ; rdfs:label "Merge for PR 1489" ; ado:hasStatus "succeeded" ; ado:mergeStrategy "squash" ;
+    ado:mergeSourceCommit ado:Commit_13d511305b15e470ad5bd5c8875b8a2043fd9161 ; ado:mergeTargetCommit ado:Commit_7b4835a285125f4636cd5ae50de8aa5fdc28d57b ;
+    ado:resultingMergeCommit ado:Commit_6f49d3e3d8e9ca7305e838024f3e525d1fc478be ; ado:completionQueueTime "2025-10-21T15:48:00.4210000Z"^^xsd:dateTime .
+ado:Commit_13d511305b15e470ad5bd5c8875b8a2043fd9161 a ado:ADOCommit ; rdfs:label "13d51130" .
+ado:Commit_7b4835a285125f4636cd5ae50de8aa5fdc28d57b a ado:ADOCommit ; rdfs:label "7b4835a2" .
+ado:Commit_6f49d3e3d8e9ca7305e838024f3e525d1fc478be a ado:ADOCommit ; rdfs:label "6f49d3e3" .
+
+# ---- pull requests the CHG-01 checks must leave out: abandoned, still active, or
+#      into another repository --------------------------------------------------
+ado:PullRequest_1452 a ado:ADOPullRequest ; rdfs:label "Pull Request 1452" ; ado:pullRequestId 1452 ;
+    ado:title "Try a new layout for the contract list" ; ado:hasStatus "abandoned" ; ado:isDraft false ;
+    ado:hasDate "2025-06-10T09:00:00Z"^^xsd:dateTime ; ado:createdOn "2025-06-10T09:00:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_ElifDemir ; ado:numReviewers 0 ;
+    ado:sourceBranch ado:Branch_ledgerline_spike_contract_list_layout ; ado:targetBranch ado:Branch_ledgerline_main .
+ado:PullRequest_1495 a ado:ADOPullRequest ; rdfs:label "Pull Request 1495" ; ado:pullRequestId 1495 ;
+    ado:title "Add the fee calculator for new contracts" ; ado:hasStatus "active" ; ado:isDraft true ;
+    ado:hasDate "2025-11-03T13:15:00Z"^^xsd:dateTime ; ado:createdOn "2025-11-03T13:15:00Z"^^xsd:dateTime ;
+    ado:createdBy ado:Person_LeoBrandt ; ado:numReviewers 0 ;
+    ado:sourceBranch ado:Branch_ledgerline_feature_fee_calculator ; ado:targetBranch ado:Branch_ledgerline_main .
+
+# ---- the emergency changes of 2025: the pull requests with the tag "emergency",
+#      and the approval afterwards. A member of the group Emergency Change
+#      Approvers reviews the documentation on the work item and closes it
+#      (Emergency Change Runbook 3.2) ---------------------------------------------
+ado:Person_EmergencyChangeApprovers a ado:ADOPerson ; rdfs:label "[Core Systems]\\Emergency Change Approvers" ;
+    ado:uniqueName "vstfs:///Classification/TeamProject/b7c1e2d4-5f60-4a71-8b92-c3d4e5f60718\\Emergency Change Approvers" .
+ado:Person_MaraLindqvist ado:memberOf ado:Person_EmergencyChangeApprovers .
+ado:Person_AshaOkonkwo ado:memberOf ado:Person_EmergencyChangeApprovers .
+ado:PullRequest_1427 ado:hasTag "emergency" .
+ado:PullRequest_1463 ado:hasTag "emergency" .
+ado:PullRequest_1489 ado:hasTag "emergency" .
+ado:WorkItem_2318 ado:hasTag "emergency" ; ado:closedBy ado:Person_MaraLindqvist ; ado:closedOn "2025-03-28T11:30:00Z"^^xsd:dateTime .
+ado:WorkItem_2349 ado:hasTag "emergency" ; ado:closedBy ado:Person_MaraLindqvist ; ado:closedOn "2025-07-04T10:15:00Z"^^xsd:dateTime .
+ado:WorkItem_2370 ado:hasTag "emergency" ; ado:closedBy ado:Person_AshaOkonkwo ; ado:closedOn "2025-10-22T16:40:00Z"^^xsd:dateTime .

@@ -973,19 +973,14 @@ def _run_check(spec, key, graph):
 
 def example_tests():
     """The public example: that the committed build is current, and that its
-    checks and files agree with what it records. The example is in two
-    places (example.py), so the tests read a temporary root that joins them."""
+    checks and files agree with what it records."""
     import example
-    work = Path(tempfile.mkdtemp(prefix="builder-example-"))
-    try:
-        _example_tests(Path(example.assemble(str(work / "rsc"))))
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
+    _example_tests(Path(example.CASE))
 
 
 def _example_tests(ex_root):
-    from app import paths
-    print("\nthe public example (examples/rsc of the Hub, data/examples/rsc of the Workbench)")
+    from builder import layout as paths
+    print("\nthe public example (data/examples/rsc)")
     built = ex_root / "assurance" / "built" / "assurance-case.js"
     if not built.exists():
         ok(False, "the example is built and committed (python tools/builder/example.py build)")
@@ -1049,7 +1044,7 @@ def _example_tests(ex_root):
     tmp = Path(tempfile.mkdtemp(prefix="hubexample-"))
     try:
         copy = tmp / "rsc"
-        shutil.copytree(ex_root, copy, ignore=shutil.ignore_patterns("built", ".hub.lock*"))
+        shutil.copytree(ex_root, copy, ignore=shutil.ignore_patterns("built", "runs", "impact", ".hub.lock*"))
         proc = subprocess.run([sys.executable, str(HERE / "ac_build.py"), "--root", str(copy),
                                "--js-global", "AC_EXAMPLE"],
                               capture_output=True, text=True, timeout=300)

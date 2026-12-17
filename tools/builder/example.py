@@ -2,29 +2,28 @@
 """
 example.py: the builder on the public example, the RSC audit of N Financials.
 
-The example is in two places. The clone of the Assurance Case Hub holds what
-its runner needs too: the argument, the pattern, the domain ontologies, the
-evidence files and three label files (`examples/rsc/` of the Hub). The
-Workbench holds what only the builder reads and writes: the instantiation,
-the connections, the reviews of the audit and the built case
-(`data/examples/rsc/assurance/`).
-
-This tool joins the two in a temporary root, runs one tool of the builder on
-that root, and copies the files of the Workbench back. It then writes the
-built case as the data file of the Audit pane.
+The example is in `data/examples/rsc/` of the Workbench: the argument, the
+pattern, the domain ontologies, the evidence files, the instantiation, the
+connections, the reviews of the audit, the built case and the recording.
+This tool runs one tool of the builder on that root, or the runner of the
+clone of the Assurance Case Hub. After a build, it writes the built case as
+the data file of the Audit pane.
 
     python tools/builder/example.py build [--check]
     python tools/builder/example.py instantiate [NAME] [--fetch]
     python tools/builder/example.py connect [NAME] [--fetch] [--times]
     python tools/builder/example.py worklist [--kind KIND]
     python tools/builder/example.py audit run|review|drop-run ...
+    python tools/builder/example.py run new|load|play|status ...
+    python tools/builder/example.py export RUN [--snapshot LABEL | --all] [--out FOLDER]
     python tools/builder/example.py draw FOLDER --out FOLDER [--name NAME]
 
-`draw` builds one snapshot of a run. The command `python hub.py --root
-examples/rsc run export RUN --snapshot LABEL --out FOLDER` of the Hub writes
-the folder of the snapshot. `draw` adds the connections of the example to
-it, builds it, and writes `NAME.js` and `NAME.ttl` into the folder of
-`--out`.
+`run` gives its arguments to `hub.py run` of the clone, with the root of the
+example. So the clone records the example, and the recording is under
+`data/examples/rsc/assurance/runs/`. `export` writes a snapshot of a run, or
+the run as it is, as the files of a case (`builder/run_case.py`). `draw`
+builds one such folder: it adds the connections of the example to it, builds
+it, and writes `NAME.js` and `NAME.ttl` into the folder of `--out`.
 """
 
 from __future__ import annotations
@@ -42,54 +41,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import hub_clone  # noqa: E402  (the clone of the Hub, on the module path)
 
-#: The example in the clone of the Hub.
-SOURCE = os.path.join(hub_clone.HUB, 'examples', 'rsc')
-#: The case files of the example in the Workbench.
+#: The root of the example.
 CASE = os.path.join(hub_clone.WORKBENCH, 'data', 'examples', 'rsc')
 #: The data file of the Audit pane: the built case without its JavaScript wrapper.
 PANE_FILE = os.path.join(hub_clone.WORKBENCH, 'data', 'examples', 'rsc_assurance_case.json')
-#: What the Workbench holds, under `assurance/` of the root.
-OWN = ('instantiation', 'connections', 'built', 'audits.json')
 #: What a tool leaves in a root and no repository keeps.
 SKIP = shutil.ignore_patterns('.hub.lock*', '__pycache__', '*.tmp')
-
-
-def assemble(root):
-    """Write the root of the example into the empty folder `root`: the files
-    of the Hub, without its runs, and over them the files of the Workbench."""
-    shutil.copytree(SOURCE, root, dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns('runs', '.hub.lock*', '__pycache__'))
-    for name in OWN:
-        src = os.path.join(CASE, 'assurance', name)
-        dst = os.path.join(root, 'assurance', name)
-        if os.path.isdir(src):
-            shutil.copytree(src, dst, dirs_exist_ok=True, ignore=SKIP)
-        elif os.path.isfile(src):
-            shutil.copyfile(src, dst)
-    return root
-
-
-def keep(root):
-    """Copy the files of the Workbench back from `root`. A file of the Hub
-    that is in one of these folders (a label file) does not come back."""
-    for name in OWN:
-        src = os.path.join(root, 'assurance', name)
-        dst = os.path.join(CASE, 'assurance', name)
-        if os.path.isdir(src):
-            hub_files = set(os.listdir(os.path.join(SOURCE, 'assurance', name))) \
-                if os.path.isdir(os.path.join(SOURCE, 'assurance', name)) else set()
-            own = [n for n in os.listdir(src) if n not in hub_files and n not in SKIP(src, os.listdir(src))]
-            if not own and os.listdir(src):
-                # The Hub holds each file of the folder, so nothing is the
-                # Workbench's: do not empty the folder of the Workbench.
-                raise SystemExit('the clone of the Hub holds every file of assurance/%s: '
-                                 'the Workbench copy stays as it is' % name)
-            if os.path.isdir(dst):
-                shutil.rmtree(dst)
-            shutil.copytree(src, dst, ignore=lambda d, names: [
-                n for n in names if n in hub_files or n in SKIP(d, names)])
-        elif os.path.isfile(src):
-            shutil.copyfile(src, dst)
+#: The verbs of the builder.
+BUILDER = ('build', 'instantiate', 'connect', 'worklist', 'audit')
 
 
 def payload(js_file):
@@ -182,36 +141,64 @@ def draw(folder, out, name, js_global='AC_RUN'):
         shutil.rmtree(work, ignore_errors=True)
 
 
+def export(rest):
+    """Write a snapshot of a run of the example, each snapshot, or the run
+    as it is, as the files of a case."""
+    ep = argparse.ArgumentParser(prog='example.py export')
+    ep.add_argument('run', help='the name of the run')
+    ep.add_argument('--out', help='the folder to write (default: <run>/exports/<label>)')
+    group = ep.add_mutually_exclusive_group()
+    group.add_argument('--snapshot', help='the label of the snapshot (default: the run as it is)')
+    group.add_argument('--all', action='store_true', help='each snapshot of the run')
+    e = ep.parse_args(rest)
+    from ac import runner
+    from builder import run_case
+    try:
+        run = runner.Run.load(CASE, e.run)
+    except runner.RunError as exc:
+        print('export refused: %s' % exc, file=sys.stderr)
+        return 2
+    try:
+        labels = [s['label'] for s in run.state.get('snapshots') or []] if e.all else [e.snapshot]
+        if e.out and len(labels) > 1:
+            print('export refused: --out names the folder of one snapshot, not of --all', file=sys.stderr)
+            return 2
+        for label in labels:
+            folder, refs = run_case.export_snapshot(run, label, e.out)
+            print('exported %s -> %s (%d data references)' % (label or 'the run as it is', folder, refs))
+    except (runner.RunError, ValueError, OSError) as exc:
+        print('export refused: %s' % exc, file=sys.stderr)
+        return 2
+    finally:
+        run.release()
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description='the builder on the public example')
-    ap.add_argument('verb', choices=('build', 'instantiate', 'connect', 'worklist', 'audit', 'draw'))
+    ap.add_argument('verb', choices=BUILDER + ('run', 'export', 'draw'))
     ap.add_argument('rest', nargs=argparse.REMAINDER, help='the arguments of the verb')
     args = ap.parse_args()
 
     if args.verb == 'draw':
         dp = argparse.ArgumentParser(prog='example.py draw')
-        dp.add_argument('folder', help='the folder that "run export" of the Hub wrote')
+        dp.add_argument('folder', help='the folder that "export" wrote')
         dp.add_argument('--out', required=True, help='the folder for the two files')
         dp.add_argument('--name', help='the name of the two files (default: the name of the folder)')
         d = dp.parse_args(args.rest)
         folder = os.path.abspath(d.folder)
         return draw(folder, os.path.abspath(d.out), d.name or os.path.basename(folder.rstrip('\\/')))
+    if args.verb == 'export':
+        return export(args.rest)
+    if args.verb == 'run':
+        # The runner of the clone, on the root of the example.
+        return subprocess.run([sys.executable, os.path.join(hub_clone.HUB, 'hub.py'), '--root', CASE,
+                               'run'] + args.rest).returncode
 
-    work = tempfile.mkdtemp(prefix='builder-rsc-')
-    root = os.path.join(work, 'rsc')
-    try:
-        assemble(root)
-        proc = subprocess.run(tool(root, args.verb, args.rest), capture_output=True, text=True)
-        # The paths of the output name the temporary root.
-        for stream, text in ((sys.stdout, proc.stdout), (sys.stderr, proc.stderr)):
-            stream.write(text.replace(os.path.relpath(root, hub_clone.HUB), 'examples/rsc')
-                         .replace(root, 'examples/rsc'))
-        keep(root)
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
+    code = subprocess.run(tool(CASE, args.verb, args.rest)).returncode
     if os.path.isfile(os.path.join(CASE, 'assurance', 'built', 'assurance-case.js')):
         write_pane_file()
-    return proc.returncode
+    return code
 
 
 if __name__ == '__main__':

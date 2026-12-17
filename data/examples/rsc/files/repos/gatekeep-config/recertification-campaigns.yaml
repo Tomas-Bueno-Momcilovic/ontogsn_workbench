@@ -1,0 +1,36 @@
+# Gatekeep: the recertification campaigns.
+#
+# This file is part of a fictional example. N Financials and every name in
+# it are invented.
+#
+# The design of control IAM-03 (Recertification procedure, PROC-RECERT 2.2):
+# a yearly campaign for every account, a campaign every six months for the
+# critical rights, and accounts nobody confirms are disabled.
+
+version: 3
+owner: tobiah.renner@n-financials.example
+
+campaigns:
+  - id: yearly-all
+    scope: all-accounts
+    systems: [Ledgerline, Quillmark, Gatekeep]
+    start: "10-01"                 # every 1 October, PROC-RECERT 1.1
+    duration: 30d
+    reviewer: line-manager
+    sign_off: head-of-department   # PROC-RECERT 2.2
+  - id: critical-half-yearly
+    scope: critical-rights         # each system's concept marks them, e.g.
+                                   # ledgerline.access.roles.CRITICAL_PERMISSIONS
+    systems: [Ledgerline, Quillmark, Gatekeep]
+    start: ["04-01", "10-01"]      # PROC-RECERT 1.2
+    duration: 30d
+    reviewer: line-manager
+    sign_off: head-of-department
+
+on_close:
+  unconfirmed_accounts: disable    # PROC-RECERT 2.3
+  corrections_due: 10 working days # PROC-RECERT 3.1
+  notify_owner_of_system: true     # PROC-RECERT 3.2
+
+retention:
+  campaign_records: 10y

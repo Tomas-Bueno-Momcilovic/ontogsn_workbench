@@ -1,0 +1,60 @@
+# The regulation ontology of the example: the schema.
+#
+# Copied from the knowledge graph of a real audit, with the same local
+# names: a regulation, its items (references) with their text, reference
+# number and place in the structure, and the links between items of
+# different regulations. This ontology imports no other.
+
+@prefix reg: <https://w3id.org/OntoGSN/example/n-financials/regulation#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/regulation> a owl:Ontology ;
+    rdfs:label "Regulation ontology (schema)"@en ;
+    rdfs:comment "The regulation ontology of the example: the schema. Copied from the knowledge graph of a real audit, with the same local names: a regulation, its items (references) with their text, reference number and place in the structure, and the links between items of different regulations. This ontology imports no other."@en .
+
+reg:Regulation a owl:Class ; rdfs:label "Regulation"@en ;
+    rdfs:comment "A law, a regulation or a supervisory circular, such as BAIT."@en .
+reg:Reference a owl:Class ; rdfs:label "Regulation item"@en ;
+    rdfs:comment "One numbered item of a regulation: an article, a paragraph or a point."@en .
+reg:hasSource a owl:ObjectProperty ; rdfs:label "has source"@en ;
+    rdfs:domain reg:Reference ; rdfs:range reg:Regulation .
+reg:linksTo a owl:ObjectProperty ; rdfs:label "links to"@en ;
+    rdfs:domain reg:Reference ; rdfs:range reg:Reference ;
+    rdfs:comment "An item of one regulation that covers the same requirement as an item of another."@en .
+reg:hasRefNum a owl:DatatypeProperty ; rdfs:label "reference number"@en ;
+    rdfs:domain reg:Reference .
+reg:fullText a owl:DatatypeProperty ; rdfs:label "full text"@en ;
+    rdfs:domain reg:Reference .
+reg:translatedText a owl:DatatypeProperty ; rdfs:label "translated text"@en ;
+    rdfs:domain reg:Reference .
+reg:chapterReference a owl:DatatypeProperty ; rdfs:label "chapter"@en ;
+    rdfs:domain reg:Reference .
+reg:sectionReference a owl:DatatypeProperty ; rdfs:label "section"@en ;
+    rdfs:domain reg:Reference .
+reg:partReference a owl:DatatypeProperty ; rdfs:label "part"@en ;
+    rdfs:domain reg:Reference .
+reg:subchapterReference a owl:DatatypeProperty ; rdfs:label "subchapter"@en ;
+    rdfs:domain reg:Reference .
+reg:subsubchapterReference a owl:DatatypeProperty ; rdfs:label "sub-subchapter"@en ;
+    rdfs:domain reg:Reference .
+reg:paragraphReference a owl:DatatypeProperty ; rdfs:label "paragraph"@en ;
+    rdfs:domain reg:Reference .
+reg:hasArticleNum a owl:DatatypeProperty ; rdfs:label "article number"@en ;
+    rdfs:domain reg:Reference .
+reg:hasParagraphNum a owl:DatatypeProperty ; rdfs:label "paragraph number"@en ;
+    rdfs:domain reg:Reference .
+reg:hasSectionNum a owl:DatatypeProperty ; rdfs:label "section number"@en ;
+    rdfs:domain reg:Reference .
+reg:hasPointNum a owl:DatatypeProperty ; rdfs:label "point number"@en ;
+    rdfs:domain reg:Reference .
+reg:hasSubpointNum a owl:DatatypeProperty ; rdfs:label "subpoint number"@en ;
+    rdfs:domain reg:Reference .
+reg:hasSubsubpointNum a owl:DatatypeProperty ; rdfs:label "sub-subpoint number"@en ;
+    rdfs:domain reg:Reference .
+reg:fullName a owl:DatatypeProperty ; rdfs:label "full name"@en ;
+    rdfs:domain reg:Regulation .
+reg:versionInfo a owl:DatatypeProperty ; rdfs:label "version"@en ;
+    rdfs:domain reg:Regulation ; rdfs:range xsd:string .

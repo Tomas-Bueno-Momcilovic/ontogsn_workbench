@@ -1,0 +1,37 @@
+# The IT operations ontology of the example: the schema.
+#
+# Invented for the example, in the style of a job scheduler and a ticket
+# tool: the systems, their scheduled jobs, every run with its status, and
+# the incident ticket of a failed run. This ontology imports no other.
+
+@prefix ops: <https://w3id.org/OntoGSN/example/n-financials/operations#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/operations> a owl:Ontology ;
+    rdfs:label "IT operations ontology (schema)"@en ;
+    rdfs:comment "The IT operations ontology of the example: the schema. Invented for the example, in the style of a job scheduler and a ticket tool: the systems, their scheduled jobs, every run with its status, and the incident ticket of a failed run. This ontology imports no other."@en .
+
+ops:System a owl:Class ; rdfs:label "System"@en .
+ops:BatchJob a owl:Class ; rdfs:label "Batch job"@en .
+ops:BatchRun a owl:Class ; rdfs:label "Batch run"@en .
+ops:Incident a owl:Class ; rdfs:label "Incident ticket"@en .
+ops:Operator a owl:Class ; rdfs:label "Operator"@en .
+ops:jobOf a owl:ObjectProperty ; rdfs:label "job of"@en ;
+    rdfs:domain ops:BatchJob ; rdfs:range ops:System .
+ops:runOf a owl:ObjectProperty ; rdfs:label "run of"@en ;
+    rdfs:domain ops:BatchRun ; rdfs:range ops:BatchJob .
+ops:incident a owl:ObjectProperty ; rdfs:label "incident"@en ;
+    rdfs:domain ops:BatchRun ; rdfs:range ops:Incident .
+ops:handledBy a owl:ObjectProperty ; rdfs:label "handled by"@en ;
+    rdfs:domain ops:Incident ; rdfs:range ops:Operator .
+ops:runDate a owl:DatatypeProperty ; rdfs:label "run date"@en ;
+    rdfs:domain ops:BatchRun ; rdfs:range xsd:dateTime .
+ops:status a owl:DatatypeProperty ; rdfs:label "status"@en ;
+    rdfs:domain ops:BatchRun ; rdfs:range xsd:string .
+ops:closedOn a owl:DatatypeProperty ; rdfs:label "closed on"@en ;
+    rdfs:domain ops:Incident ; rdfs:range xsd:dateTime .
+ops:email a owl:DatatypeProperty ; rdfs:label "e-mail address"@en ;
+    rdfs:domain ops:Operator ; rdfs:range xsd:string .

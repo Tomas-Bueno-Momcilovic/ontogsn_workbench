@@ -8,8 +8,9 @@ clone of the Hub, and the Workbench holds no copy of them:
   `ac.rules` and `ac.sparql_order`;
 * the vendored OntoGSN of the Hub (`vendor/ontogsn/`): the ontology, the
   shapes and the rules;
-* for the public example, its argument, its pattern, its domain ontologies
-  and its evidence files (`examples/rsc/` of the Hub).
+* for the recording of the public example, the runner of the auditing
+  process (`hub.py`, `ac.runner`) and the change impact analysis
+  (`eval_cia`).
 
 The clone is the folder that the environment variable `AC_HUB` names. Without
 the variable, it is the folder `fincomp_ac` next to the Workbench.

@@ -1,0 +1,16 @@
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?control ?control_label ?requirement ?source
+WHERE {
+  ?statement nf:refersTo nf:RSCAudit ;
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> ?procedure .
+  ?control_iri a nf:Control ;
+    nf:implementedBy ?procedure ;
+    nf:requiredBy ?policy .
+  ?policy a nf:Policy ;
+    nf:requiredBy ?item .
+  BIND(STRAFTER(STR(?control_iri), "#") AS ?control_label)
+  BIND(REPLACE(?control_label, "[^A-Za-z0-9.]", "") AS ?control)
+  BIND(REPLACE(STRAFTER(STR(?item), "#"), "[^A-Za-z0-9.]", "") AS ?requirement)
+  BIND(?control_iri AS ?source)
+}
+ORDER BY ?control ?requirement

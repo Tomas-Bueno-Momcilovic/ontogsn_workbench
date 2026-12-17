@@ -1,0 +1,55 @@
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?pr ?timeline ?allowDownvotes ?creator 
+(GROUP_CONCAT(DISTINCT ?requiredReviewer; SEPARATOR="; ") AS ?requiredReviewers)
+(GROUP_CONCAT(DISTINCT ?reviewer; SEPARATOR="; ") AS ?reviewers)
+WHERE {
+    ?policy a ado:ADOPolicy ;
+            ado:numMinApprovers ?numMinApprovers ;
+            ado:allowDownvotes ?allowDownvotes ;
+            ado:implementedIn ?branchIRI .
+    
+    OPTIONAL{
+        ?policy2 a ado:ADOPolicy ;
+                 ado:hasRequiredReviewer ?requiredReviewerIRI;
+                 ado:implementedIn ?branchIRI .
+        ?requiredReviewerIRI rdfs:label ?requiredReviewerLabel;
+                     ado:url ?requiredReviewerURL .
+        BIND(CONCAT("[", ?requiredReviewerLabel, "](", STR(?requiredReviewerURL), ")") AS ?requiredReviewer)
+    }
+             
+    
+    {?pullRequestIRI ado:sourceBranch ?branchIRI .}
+    UNION
+    {?pullRequestIRI ado:targetBranch ?branchIRI .}
+    
+    ?pullRequestIRI rdfs:label ?pullRequest ;
+                    ado:createdOn ?createdDate;
+                    ado:closedOn ?closedDate;
+                    ado:createdBy ?creatorIRI;
+                    ado:hasStatus ?status;
+                    ado:numApproved ?numApproved ;
+                    ado:numApprovedWSuggestions ?numApprovedWSuggestions .
+    
+    ?creatorIRI rdfs:label ?creatorLabel ;
+                ado:url ?creatorURL .
+    BIND(CONCAT("[", ?creatorLabel, "](", STR(?creatorURL), ")") AS ?creator)
+    
+    OPTIONAL {
+        ?pullRequestIRI ado:reviewedBy ?reviewerIRI .
+        ?reviewerIRI rdfs:label ?reviewerLabel;
+                     ado:url ?reviewerURL .
+        BIND(CONCAT("[", ?reviewerLabel, "](", STR(?reviewerURL), ")") AS ?reviewer)
+    }
+
+    BIND((?numApproved + ?numApprovedWSuggestions) AS ?numTotalApproved)
+    BIND(?numMinApprovers <= ?numTotalApproved AS ?equalityCheck)
+    FILTER(?status = "completed")
+    FILTER(?equalityCheck = false)
+    
+    BIND(REPLACE(?pullRequest, "Pull Request ", "") AS ?pr)
+    BIND(CONCAT("Created: ", STR(?createdDate), ",\nClosed: ", STR(?closedDate)) AS ?timeline)
+}
+GROUP BY ?pr ?timeline ?allowDownvotes ?creator

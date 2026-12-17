@@ -1,0 +1,490 @@
+# The organization and audit data of the example: N Financials, three
+# systems, six controls, twenty people, one audit cycle (2025).
+#
+# The schema is nf.ttl in this folder.
+#
+# This example is inspired by a real software audit. All names of the
+# organization, software, people, controls and files are fictional. Any
+# similarity to real names is accidental.
+
+@prefix nf:   <https://w3id.org/OntoGSN/example/n-financials/nf#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/nf/data> a owl:Ontology ;
+    rdfs:label "N Financials: organization and audit data (fictional)"@en ;
+    rdfs:comment "The organization and audit data of the example: N Financials, three systems, six controls, twenty people, one audit cycle (2025). The schema is nf.ttl in this folder."@en .
+
+# ---- the organization, its departments, the roles and the people ------------
+nf:NFinancials a nf:Organization ; rdfs:label "N Financials"@en ;
+    nf:description "A large company in the financial industry that offers a wide variety of services. It is subject to regulation such as BAIT in Germany (fictional)."@en .
+nf:ExternalAuditFirm a nf:Organization ; rdfs:label "The external audit firm"@en ;
+    nf:description "The firm that audits N Financials (fictional, unnamed). Its auditors review everything and form the audit opinion."@en .
+nf:Dept_ITServices a nf:Department ; rdfs:label "IT Services"@en .
+nf:Dept_Compliance a nf:Department ; rdfs:label "Compliance"@en .
+nf:Team_CoreSystems a nf:Team ; rdfs:label "Core Systems development"@en .
+nf:Team_ExternalAudit a nf:Team ; rdfs:label "External audit team, RSC 2025"@en .
+nf:Role_Developer a nf:Role ; rdfs:label "Developer"@en .
+nf:Role_Owner a nf:Role ; rdfs:label "Process/Software Owner"@en .
+nf:Role_Compliance a nf:Role ; rdfs:label "Compliance Officer"@en .
+nf:Role_Auditor a nf:Role ; rdfs:label "Auditor"@en .
+
+nf:MaraLindqvist a nf:naturalPerson ; rdfs:label "Mara Lindqvist" ; nf:hasRole nf:Role_Owner ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Dept_ITServices ; nf:email "mara.lindqvist@n-financials.example" .
+nf:TobiahRenner a nf:naturalPerson ; rdfs:label "Tobiah Renner" ; nf:hasRole nf:Role_Owner ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Dept_ITServices ; nf:email "tobiah.renner@n-financials.example" .
+nf:AshaOkonkwo a nf:naturalPerson ; rdfs:label "Asha Okonkwo" ; nf:hasRole nf:Role_Owner ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Dept_ITServices ; nf:email "asha.okonkwo@n-financials.example" .
+nf:FelixHaldane a nf:naturalPerson ; rdfs:label "Felix Haldane" ; nf:hasRole nf:Role_Owner ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Dept_ITServices ; nf:email "felix.haldane@n-financials.example" .
+nf:InesCarvalho a nf:naturalPerson ; rdfs:label "Ines Carvalho" ; nf:hasRole nf:Role_Owner ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Dept_ITServices ; nf:email "ines.carvalho@n-financials.example" .
+nf:JonasWeir a nf:naturalPerson ; rdfs:label "Jonas Weir" ; nf:hasRole nf:Role_Developer ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Team_CoreSystems ; nf:email "jonas.weir@n-financials.example" .
+nf:PriyaNatarajan a nf:naturalPerson ; rdfs:label "Priya Natarajan" ; nf:hasRole nf:Role_Developer ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Team_CoreSystems ; nf:email "priya.natarajan@n-financials.example" .
+nf:LeoBrandt a nf:naturalPerson ; rdfs:label "Leo Brandt" ; nf:hasRole nf:Role_Developer ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Team_CoreSystems ; nf:email "leo.brandt@n-financials.example" .
+nf:SofiaMarchetti a nf:naturalPerson ; rdfs:label "Sofia Marchetti" ; nf:hasRole nf:Role_Developer ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Team_CoreSystems ; nf:email "sofia.marchetti@n-financials.example" .
+nf:KenjiArai a nf:naturalPerson ; rdfs:label "Kenji Arai" ; nf:hasRole nf:Role_Developer ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Team_CoreSystems ; nf:email "kenji.arai@n-financials.example" .
+nf:NoorHaddad a nf:naturalPerson ; rdfs:label "Noor Haddad" ; nf:hasRole nf:Role_Developer ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Team_CoreSystems ; nf:email "noor.haddad@n-financials.example" .
+nf:ElifDemir a nf:naturalPerson ; rdfs:label "Elif Demir" ; nf:hasRole nf:Role_Developer ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Team_CoreSystems ; nf:email "elif.demir@n-financials.example" .
+nf:ClaraEngstrom a nf:naturalPerson ; rdfs:label "Clara Engström" ; nf:hasRole nf:Role_Compliance ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Dept_Compliance ; nf:email "clara.engstrom@n-financials.example" .
+nf:MateoRuiz a nf:naturalPerson ; rdfs:label "Mateo Ruiz" ; nf:hasRole nf:Role_Compliance ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Dept_Compliance ; nf:email "mateo.ruiz@n-financials.example" .
+nf:AdaNovak a nf:naturalPerson ; rdfs:label "Ada Novak" ; nf:hasRole nf:Role_Compliance ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Dept_Compliance ; nf:email "ada.novak@n-financials.example" .
+nf:SamuelAchterberg a nf:naturalPerson ; rdfs:label "Samuel Achterberg" ; nf:hasRole nf:Role_Compliance ;
+    nf:worksFor nf:NFinancials ; nf:memberOf nf:Dept_Compliance ; nf:email "samuel.achterberg@n-financials.example" .
+nf:IrisHallworth a nf:naturalPerson ; rdfs:label "Iris Hallworth" ; nf:hasRole nf:Role_Auditor ;
+    nf:worksFor nf:ExternalAuditFirm ; nf:memberOf nf:Team_ExternalAudit ; nf:email "iris.hallworth@audit-firm.example" .
+nf:OskarBrennan a nf:naturalPerson ; rdfs:label "Oskar Brennan" ; nf:hasRole nf:Role_Auditor ;
+    nf:worksFor nf:ExternalAuditFirm ; nf:memberOf nf:Team_ExternalAudit ; nf:email "oskar.brennan@audit-firm.example" .
+nf:RubenVos a nf:naturalPerson ; rdfs:label "Ruben Vos" ; nf:hasRole nf:Role_Auditor ;
+    nf:worksFor nf:ExternalAuditFirm ; nf:memberOf nf:Team_ExternalAudit ; nf:email "ruben.vos@audit-firm.example" .
+nf:HanaKowalczyk a nf:naturalPerson ; rdfs:label "Hana Kowalczyk" ; nf:hasRole nf:Role_Auditor ;
+    nf:worksFor nf:ExternalAuditFirm ; nf:memberOf nf:Team_ExternalAudit ; nf:email "hana.kowalczyk@audit-firm.example" .
+
+# ---- the software ------------------------------------------------------------
+nf:Ledgerline a nf:SoftwareProduct ; rdfs:label "Ledgerline"@en , "Kernbuch"@de ;
+    nf:description "The core contract ledger of N Financials, built in house. It holds every customer contract and posts its payments. Its code lives in the Azure DevOps repository ledgerline of the project Core Systems."@en ; nf:hasOwner nf:MaraLindqvist .
+nf:Quillmark a nf:SoftwareProduct ; rdfs:label "Quillmark"@en , "Quillmark"@de ;
+    nf:description "Contract document management: drafts, signatures and the archive of the signed contracts."@en ; nf:hasOwner nf:TobiahRenner .
+nf:Gatekeep a nf:SoftwareProduct ; rdfs:label "Gatekeep"@en , "Gatekeep"@de ;
+    nf:description "Identity and access management: the accounts, roles and privileged access of the other systems."@en ; nf:hasOwner nf:InesCarvalho .
+
+# ---- the areas and the two tests ---------------------------------------------
+nf:AccessToProgramsAndData a nf:auditArea ; rdfs:label "Access to programs and data"@en .
+nf:ChangeManagement a nf:auditArea ; rdfs:label "Change management"@en .
+nf:ITOperations a nf:auditArea ; rdfs:label "IT operations"@en .
+nf:designAndImplementation a nf:auditType ; rdfs:label "Design & Implementation"@en .
+nf:testOfEffectiveness a nf:auditType ; rdfs:label "Test of Effectiveness"@en .
+
+# ---- the internal policies, and the regulation items that require them --------
+# The regulation items are named by their IRI in the regulation ontology
+# (../regulation/). Nothing here imports it: only the assurance case joins them.
+nf:POL_ACCESS a nf:Policy ; rdfs:label "Access management standard"@en ; nf:description "Every account and every access right is granted on a request that the line manager approved, by someone other than the approver, and the grant is recorded."@en ;
+    nf:requiredBy <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.4> , <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.6> .
+nf:POL_PRIVILEGED a nf:Policy ; rdfs:label "Privileged access standard"@en ; nf:description "Privileged and emergency accounts are few, each has a named owner and is on the approved list, and what they do is logged and reviewed."@en ;
+    nf:requiredBy <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.2> , <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.7> .
+nf:POL_RECERT a nf:Policy ; rdfs:label "Recertification procedure"@en ; nf:description "Every account and its rights are recertified at least once a year, and critical rights every six months; the result and the follow-up are recorded."@en ;
+    nf:requiredBy <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.5> , <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.6.6> .
+nf:POL_CHANGE a nf:Policy ; rdfs:label "Change management policy"@en ; nf:description "Every change to a program is requested, reviewed by a second person, tested and approved before it reaches production, and the source code is protected against unauthorized change."@en ;
+    nf:requiredBy <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.7.9> , <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.5> , <https://w3id.org/OntoGSN/example/n-financials/regulation#MaRisk_AT.7.2.0.3> .
+nf:POL_EMERGENCY a nf:Policy ; rdfs:label "Emergency change runbook"@en ; nf:description "An emergency change is approved and carried out by two people and documented in full afterwards."@en ;
+    nf:requiredBy <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.4> , <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.5> .
+nf:POL_BATCH a nf:Policy ; rdfs:label "Batch operations handbook"@en ; nf:description "Scheduled jobs are monitored, and every failed run is recorded as an incident, analysed and closed."@en ;
+    nf:requiredBy <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.6> , <https://w3id.org/OntoGSN/example/n-financials/regulation#BAIT_II.8.1> .
+
+# ---- the controls --------------------------------------------------------------
+nf:IAM-01 a nf:Control ;
+    rdfs:label "Granting accounts and access rights"@en , "Vergabe von Benutzerkonten und Zugriffsrechten"@de ;
+    nf:hasRefNum "IAM-01" ;
+    nf:facilitates nf:AccessToProgramsAndData ;
+    nf:requiredBy nf:POL_ACCESS ;
+    nf:description "A formal approval process governs every new account in the IT system and every change to access rights. It follows least privilege and segregation of duties. User administration sets up an account or changes a right only after the line manager or human resources approved or reported it, so the person who approves is never the person who carries it out."@en ;
+    nf:canBeGroundedBy "Design & Implementation: the documented account management process • the role and permission concept of the system • a list of the people allowed to approve account and permission requests • access to the system, to extract the relevant data and reports (requested separately)"@en ,
+        "Test of Effectiveness: a system report of the accounts created in the period • a system report of the permission changes • where neither exists: the list of new joiners and of staff who changed department"@en .
+nf:IAM-02 a nf:Control ;
+    rdfs:label "Accounts with privileged access"@en , "Benutzerkonten mit privilegierten Rechten"@de ;
+    nf:hasRefNum "IAM-02" ;
+    nf:facilitates nf:AccessToProgramsAndData ;
+    nf:requiredBy nf:POL_PRIVILEGED ;
+    nf:description "Only a small group holds far-reaching rights, such as emergency accounts and a limited number of administrators. Management records what these accounts do and reviews it regularly. Any temporary switch-off of a security setting, such as logging or debugging in production, is approved and documented. The default passwords of system accounts are changed or the accounts are locked, and the permission concept says who may use them and how their passwords are kept."@en ;
+    nf:canBeGroundedBy "Design & Implementation: the list of privileged permission profiles • the emergency account concept • the list of IT staff • the IT security or administration policy • the list of approved and monitored privileged users • the concept for system accounts"@en ,
+        "Test of Effectiveness: system reports of the accounts and their privileged rights • system reports of changes to privileged rights • the reviews of what privileged users did • the approvals of temporary switch-offs of security settings • a system report of the system accounts"@en .
+nf:IAM-03 a nf:Control ;
+    rdfs:label "Periodic recertification of accounts and rights"@en , "Regelmäßige Rezertifizierung von Benutzerkonten und Rechten"@de ;
+    nf:hasRefNum "IAM-03" ;
+    nf:facilitates nf:AccessToProgramsAndData ;
+    nf:requiredBy nf:POL_RECERT ;
+    nf:description "At least once a year, management or internal audit reviews every account and its rights: is the person still active and in the same department, do the rights match the job, and do the rights keep segregation of duties in the system (for example, nobody can both post entries and change master data)?"@en ;
+    nf:canBeGroundedBy "Design & Implementation: the documented account management process • a permission concept that requires the yearly recertification and describes it"@en ,
+        "Test of Effectiveness: the records of the recertification, and of the actions that followed from it"@en .
+nf:CHG-01 a nf:Control ;
+    rdfs:label "Building, testing and approving changes"@en , "Entwicklung, Test und Freigabe von Änderungen"@de ;
+    nf:hasRefNum "CHG-01" ;
+    nf:facilitates nf:ChangeManagement ;
+    nf:requiredBy nf:POL_CHANGE ;
+    nf:description "Every program change goes through a documented change process: request, impact assessment, prioritization, approval, development, test, release, and an update of the system documentation. A change is tested outside production and approved by both IT and the business before it goes live. Different people develop and release it, and every change is logged, usually in a ticket tool. Direct changes in production are impossible or are monitored."@en ;
+    nf:canBeGroundedBy "Design & Implementation: the change management policy with its appendices (approval matrix, delegation of authority) • an overview of the system landscape, with its production and test environments • where they exist, the programming, transport and test guidelines"@en ,
+        "Test of Effectiveness: a system report of the program changes made • the records of the request, the test and the approval of each change, and of its move to production"@en .
+nf:CHG-02 a nf:Control ;
+    rdfs:label "Emergency changes"@en , "Notfalländerungen"@de ;
+    nf:hasRefNum "CHG-02" ;
+    nf:facilitates nf:ChangeManagement ;
+    nf:requiredBy nf:POL_EMERGENCY ;
+    nf:description "A change made in an emergency, outside the standard change process, is approved and carried out by two people. Afterwards it is documented in full."@en ;
+    nf:canBeGroundedBy "Design & Implementation: the change management policy • where it exists, the policy for changes made directly in production"@en ,
+        "Test of Effectiveness: a system report of the emergency changes made • the records of the request, the test and the approval of each emergency change"@en .
+nf:OPS-01 a nf:Control ;
+    rdfs:label "Automated batch processing"@en , "Automatisierte Stapelverarbeitung"@de ;
+    nf:hasRefNum "OPS-01" ;
+    nf:facilitates nf:ITOperations ;
+    nf:requiredBy nf:POL_BATCH ;
+    nf:description "The system processes its jobs, batch runs included, completely, correctly and on time. The jobs are monitored regularly, and IT or the business finds and corrects processing errors promptly. Who sets up, monitors and handles the jobs is defined and communicated."@en ;
+    nf:canBeGroundedBy "Design & Implementation: an overview of the jobs that run regularly • the policy for handling system jobs • the list of the people allowed to set up jobs and automatic data transfers"@en ,
+        "Test of Effectiveness: a system extract with the status of the jobs • the error logs"@en .
+
+# ---- where the files are kept ------------------------------------------------
+nf:Folder_AuditExchange a nf:Folder ; rdfs:label "Audit file exchange of N Financials, RSC 2025"@en .
+nf:Folder_Repo_ledgerline a nf:Folder ; rdfs:label "Azure DevOps repository ledgerline (project Core Systems)"@en .
+nf:Folder_Repo_gatekeep_config a nf:Folder ; rdfs:label "Azure DevOps repository gatekeep-config (project Core Systems)"@en .
+
+# ---- the design and implementation files: policies, code and configuration ----
+# Real files of the example; nf:hasPath is their path from the example's
+# root, and nf:hasChecksum the SHA-256 of their text with LF line endings,
+# so that a change to a file can be found.
+nf:File_0cc84623 a nf:File ; rdfs:label "access-rights-policy-v3.md" ;
+    nf:hasPath "files/policies/access-rights-policy-v3.md" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:hasChecksum "140ebb3690f9952965ee47044ce12b0fb57cfd84848720c608a827898be6b429" ;
+    nf:createdBy nf:InesCarvalho ; nf:createdOn "2025-02-03T09:12:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_736f3c74 a nf:File ; rdfs:label "privileged-access-standard.md" ;
+    nf:hasPath "files/policies/privileged-access-standard.md" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:hasChecksum "cc327dbf7d315c70e96b959ad3f0aa56afd5d57c32de43588571c1774ab689d1" ;
+    nf:createdBy nf:InesCarvalho ; nf:createdOn "2025-02-10T14:30:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_7b1d4070 a nf:File ; rdfs:label "recertification-procedure.md" ;
+    nf:hasPath "files/policies/recertification-procedure.md" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:hasChecksum "09a3fa38597c8ae774ccd1e50745343de6b4a06d142650efac5b0069a4e83f3b" ;
+    nf:createdBy nf:TobiahRenner ; nf:createdOn "2025-03-04T10:05:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_678c4cbe a nf:File ; rdfs:label "software-development-policy.md" ;
+    nf:hasPath "files/policies/software-development-policy.md" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:hasChecksum "a5f1b0e9015663d28f94cb8c2a6c6041d1d17854e6a9da135079516b222d1c36" ;
+    nf:createdBy nf:MaraLindqvist ; nf:createdOn "2025-01-20T11:40:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+# The excerpts of the Software Development Policy that the design of
+# CHG-02 on Ledgerline rests on, word for word, each with the SHA-256 of
+# its text (UTF-8). The check policy-excerpts.unchanged finds each one in
+# the file again, so a change of the file that touches one is found.
+nf:Excerpt_678c4cbe_1_2 a nf:Excerpt ; rdfs:label "software-development-policy.md#1.2" ;
+    nf:excerptOf nf:File_678c4cbe ;
+    nf:hasText "A change to an IT system occurs when changes are made to its basic configuration (hardware and software)." ;
+    nf:hasTextChecksum "5a9b599ffa559308899e4d042c3a023e7c78dcdbdccd5ed359b771f283460661" .
+nf:Excerpt_678c4cbe_1_3 a nf:Excerpt ; rdfs:label "software-development-policy.md#1.3" ;
+    nf:excerptOf nf:File_678c4cbe ;
+    nf:hasText "Technical changes are changes that are purely technological in nature but have no impact on the business processes depicted." ;
+    nf:hasTextChecksum "001ac80f8edb5aa91d016d733e3900ce0ae294e45acaffd133de616b660e2c1e" .
+nf:Excerpt_678c4cbe_1_4 a nf:Excerpt ; rdfs:label "software-development-policy.md#1.4" ;
+    nf:excerptOf nf:File_678c4cbe ;
+    nf:hasText "Business requirements are requirements for the software product itself. Business requirements include both functional and non-functional requirements." ;
+    nf:hasTextChecksum "af53a51dcd6ca60d5cc6219ef3c1999cdb5e77c3614ac8f340c7c39354e0eeca" .
+nf:Excerpt_678c4cbe_2_1 a nf:Excerpt ; rdfs:label "software-development-policy.md#2.1" ;
+    nf:excerptOf nf:File_678c4cbe ;
+    nf:hasText "All code changes must be traceable. For every change, there needs to be a change request that contains the relevant requirements in sufficient detail. Business-functional requirements must include test and acceptance criteria. Different rules apply to emergency changes (see below)." ;
+    nf:hasTextChecksum "13204b9b5f8a8f51c237b88f177f07a0136e435092862a76e6e0f93681b6f13f" .
+nf:Excerpt_678c4cbe_4_1 a nf:Excerpt ; rdfs:label "software-development-policy.md#4.1" ;
+    nf:excerptOf nf:File_678c4cbe ;
+    nf:hasText "Business-functional changes must be approved by a person qualified in the subject matter, usually from the requesting team." ;
+    nf:hasTextChecksum "56303d3664b4fda5fa031fb44976ec05483e62f51965bac280119db16dffd875" .
+nf:Excerpt_678c4cbe_4_2 a nf:Excerpt ; rdfs:label "software-development-policy.md#4.2" ;
+    nf:excerptOf nf:File_678c4cbe ;
+    nf:hasText "Purely technical changes can be accepted without consulting the requestor, but this must be confirmed by an independent person at the company (\"four eyes\" principle)." ;
+    nf:hasTextChecksum "c87cb6482bab77ed65fe90d061efabf01a8b840d20247fe7c5d93c1f24dbfefe" .
+nf:Excerpt_678c4cbe_7_1 a nf:Excerpt ; rdfs:label "software-development-policy.md#7.1" ;
+    nf:excerptOf nf:File_678c4cbe ;
+    nf:hasText "Emergency changes are implemented outside regular processes. However, there needs to be an indication that this is an \"emergency change\", its implementation is logged, and they are subsequently approved by an independent person who is automatically notified of the change." ;
+    nf:hasTextChecksum "237727e84bfff02592f2c14fe4db9ff7f8eda5fdd010e57f021420053dc9919b" .
+nf:File_e62e22fd a nf:File ; rdfs:label "emergency-change-runbook.md" ;
+    nf:hasPath "files/policies/emergency-change-runbook.md" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:hasChecksum "27c7b47d903d8395e004076d5d9502a53943b70ca762d3306b0762ed9c3db1d6" ;
+    nf:createdBy nf:AshaOkonkwo ; nf:createdOn "2025-04-14T16:20:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_b0b2ae19 a nf:File ; rdfs:label "batch-operations-handbook.md" ;
+    nf:hasPath "files/policies/batch-operations-handbook.md" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:hasChecksum "75ec241a4e45dd3080db4b09d259b9b9fdb125f3cdd9847b3f8de6e034cf479e" ;
+    nf:createdBy nf:FelixHaldane ; nf:createdOn "2025-03-18T08:55:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_9886304e a nf:File ; rdfs:label "roles.py" ;
+    nf:hasPath "files/repos/ledgerline/src/ledgerline/access/roles.py" ; nf:storedIn nf:Folder_Repo_ledgerline ;
+    nf:hasChecksum "52f271ddb691ed7e0b9e5b39544735c7113941aa4bd442bd42b8472d2bef19d7" ;
+    nf:createdBy nf:PriyaNatarajan ; nf:createdOn "2025-03-12T10:20:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_c82dc2f4 a nf:File ; rdfs:label "branch-policies.json" ;
+    nf:hasPath "files/repos/ledgerline/.azuredevops/branch-policies.json" ; nf:storedIn nf:Folder_Repo_ledgerline ;
+    nf:hasChecksum "442209ca8202222960430a9219b14cc5bd6d83c4cc66cc918fe9df808a0f0d73" ;
+    nf:createdBy nf:JonasWeir ; nf:createdOn "2025-11-12T09:40:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_73bcf02b a nf:File ; rdfs:label "nightly-posting.yaml" ;
+    nf:hasPath "files/repos/ledgerline/jobs/nightly-posting.yaml" ; nf:storedIn nf:Folder_Repo_ledgerline ;
+    nf:hasChecksum "8cab30171bda0b7acbd7ccca2ffa47948d418ba3b5d88f4a042371f11b80de46" ;
+    nf:createdBy nf:KenjiArai ; nf:createdOn "2025-04-02T15:05:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_f706bcd2 a nf:File ; rdfs:label "provisioning-workflow.yaml" ;
+    nf:hasPath "files/repos/gatekeep-config/provisioning-workflow.yaml" ; nf:storedIn nf:Folder_Repo_gatekeep_config ;
+    nf:hasChecksum "d7a6121eae21f1ad07f82d18475b593e6b8c3a13754617f21fcf2ad10c929df3" ;
+    nf:createdBy nf:ElifDemir ; nf:createdOn "2025-02-20T11:30:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_c7e40a84 a nf:File ; rdfs:label "privileged-roles.yaml" ;
+    nf:hasPath "files/repos/gatekeep-config/privileged-roles.yaml" ; nf:storedIn nf:Folder_Repo_gatekeep_config ;
+    nf:hasChecksum "ac48b31267d835c48fc467370b0979e0f42929f406612473d1e96755be8a7e14" ;
+    nf:createdBy nf:ElifDemir ; nf:createdOn "2025-02-12T16:45:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_8a44822f a nf:File ; rdfs:label "recertification-campaigns.yaml" ;
+    nf:hasPath "files/repos/gatekeep-config/recertification-campaigns.yaml" ; nf:storedIn nf:Folder_Repo_gatekeep_config ;
+    nf:hasChecksum "ae1294139029c6e5408faca0b301a72298cae966794d9984844765ce7b9e21d1" ;
+    nf:createdBy nf:NoorHaddad ; nf:createdOn "2025-06-30T13:10:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_58ddbf30 a nf:File ; rdfs:label "month-end-close.yaml" ;
+    nf:hasPath "files/repos/ledgerline/jobs/month-end-close.yaml" ; nf:storedIn nf:Folder_Repo_ledgerline ;
+    nf:hasChecksum "e549f7b306539c997b8ce8c1699344f40115835d0dfaeae518c8e2c598bb84b8" ;
+    nf:createdBy nf:KenjiArai ; nf:createdOn "2025-03-20T08:25:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+
+# ---- the test-of-effectiveness files (names only) ------------------------------
+nf:File_2acd740c a nf:File ; rdfs:label "ledgerline-new-accounts-2025.xlsx" ;
+    nf:hasPath "sites/rsc-audit-2025/Ledgerline/IAM-01/ToE/ledgerline-new-accounts-2025.xlsx" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:PriyaNatarajan ; nf:createdOn "2025-10-08T09:30:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_f3225c62 a nf:File ; rdfs:label "gatekeep-access-requests-2025.zip" ;
+    nf:hasPath "sites/rsc-audit-2025/Gatekeep/IAM-01/ToE/gatekeep-access-requests-2025.zip" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:ElifDemir ; nf:createdOn "2025-10-09T15:45:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_b91b9fe9 a nf:File ; rdfs:label "ledgerline-admin-accounts-2025-10.xlsx" ;
+    nf:hasPath "sites/rsc-audit-2025/Ledgerline/IAM-02/ToE/ledgerline-admin-accounts-2025-10.xlsx" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:LeoBrandt ; nf:createdOn "2025-10-15T10:10:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_f9872f79 a nf:File ; rdfs:label "ledgerline-recertification-h2-2025.pdf" ;
+    nf:hasPath "sites/rsc-audit-2025/Ledgerline/IAM-03/ToE/ledgerline-recertification-h2-2025.pdf" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:SofiaMarchetti ; nf:createdOn "2025-11-03T14:00:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_25f90cdc a nf:File ; rdfs:label "quillmark-recertification-2025.xlsx" ;
+    nf:hasPath "sites/rsc-audit-2025/Quillmark/IAM-03/ToE/quillmark-recertification-2025.xlsx" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:NoorHaddad ; nf:createdOn "2025-11-04T09:50:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_a4be6ec7 a nf:File ; rdfs:label "quillmark-change-tickets-2025.xlsx" ;
+    nf:hasPath "sites/rsc-audit-2025/Quillmark/CHG-01/ToE/quillmark-change-tickets-2025.xlsx" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:JonasWeir ; nf:createdOn "2025-10-21T16:05:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_82b40a5d a nf:File ; rdfs:label "ledgerline-release-log-2025.csv" ;
+    nf:hasPath "sites/rsc-audit-2025/Ledgerline/CHG-01/ToE/ledgerline-release-log-2025.csv" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:JonasWeir ; nf:createdOn "2025-10-22T08:40:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_dd8df5f7 a nf:File ; rdfs:label "ledgerline-emergency-changes-2025.xlsx" ;
+    nf:hasPath "sites/rsc-audit-2025/Ledgerline/CHG-02/ToE/ledgerline-emergency-changes-2025.xlsx" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:LeoBrandt ; nf:createdOn "2025-10-23T13:20:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_6eb89275 a nf:File ; rdfs:label "ledgerline-job-monitor-2025.png" ;
+    nf:hasPath "sites/rsc-audit-2025/Ledgerline/OPS-01/ToE/ledgerline-job-monitor-2025.png" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:PriyaNatarajan ; nf:createdOn "2025-10-27T09:05:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+nf:File_4fff9ec7 a nf:File ; rdfs:label "ledgerline-batch-runs-2025.csv" ;
+    nf:hasPath "sites/rsc-audit-2025/Ledgerline/OPS-01/ToE/ledgerline-batch-runs-2025.csv" ; nf:storedIn nf:Folder_AuditExchange ;
+    nf:createdBy nf:KenjiArai ; nf:createdOn "2025-10-28T17:30:00"^^xsd:dateTime ; nf:hasYear "2025"^^xsd:gYear .
+
+# ---- the policy files each system follows -------------------------------------
+nf:Ledgerline nf:hasPolicy nf:File_0cc84623 , nf:File_b0b2ae19 , nf:File_c82dc2f4 , nf:File_678c4cbe , nf:File_e62e22fd , nf:File_73bcf02b , nf:File_58ddbf30 , nf:File_736f3c74 , nf:File_8a44822f , nf:File_7b1d4070 , nf:File_9886304e .
+nf:Quillmark nf:hasPolicy nf:File_678c4cbe , nf:File_8a44822f , nf:File_7b1d4070 .
+nf:Gatekeep nf:hasPolicy nf:File_0cc84623 , nf:File_736f3c74 , nf:File_c7e40a84 , nf:File_f706bcd2 .
+
+# ---- the audit, the procedures and the yearly audit statements -----------------
+nf:RSCAudit a nf:Audit ; rdfs:label "Regulatory Software Controls"@en ;
+    nf:auditedBy nf:ExternalAuditFirm ; nf:auditTeam nf:Team_ExternalAudit ; nf:audits nf:NFinancials .
+
+nf:IAM-01_Ledgerline_DnI a nf:Procedure ; rdfs:label "IAM-01 on Ledgerline (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-01 ; nf:controls nf:Ledgerline ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_0cc84623 , nf:File_9886304e .
+nf:IAM-01 nf:implementedBy nf:IAM-01_Ledgerline_DnI .
+nf:Statement_IAM-01_Ledgerline_DnI a rdf:Statement ; rdf:subject nf:IAM-01_Ledgerline_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-01_Ledgerline_ToE a nf:Procedure ; rdfs:label "IAM-01 on Ledgerline (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-01 ; nf:controls nf:Ledgerline ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_2acd740c .
+nf:IAM-01 nf:implementedBy nf:IAM-01_Ledgerline_ToE .
+nf:Statement_IAM-01_Ledgerline_ToE a rdf:Statement ; rdf:subject nf:IAM-01_Ledgerline_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-01_Gatekeep_DnI a nf:Procedure ; rdfs:label "IAM-01 on Gatekeep (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-01 ; nf:controls nf:Gatekeep ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:InesCarvalho ;
+    nf:groundedBy nf:File_0cc84623 , nf:File_f706bcd2 .
+nf:IAM-01 nf:implementedBy nf:IAM-01_Gatekeep_DnI .
+nf:Statement_IAM-01_Gatekeep_DnI a rdf:Statement ; rdf:subject nf:IAM-01_Gatekeep_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:SamuelAchterberg ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-01_Gatekeep_ToE a nf:Procedure ; rdfs:label "IAM-01 on Gatekeep (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-01 ; nf:controls nf:Gatekeep ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:InesCarvalho ;
+    nf:groundedBy nf:File_f3225c62 .
+nf:IAM-01 nf:implementedBy nf:IAM-01_Gatekeep_ToE .
+nf:Statement_IAM-01_Gatekeep_ToE a rdf:Statement ; rdf:subject nf:IAM-01_Gatekeep_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:SamuelAchterberg ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-02_Ledgerline_DnI a nf:Procedure ; rdfs:label "IAM-02 on Ledgerline (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-02 ; nf:controls nf:Ledgerline ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_0cc84623 , nf:File_736f3c74 .
+nf:IAM-02 nf:implementedBy nf:IAM-02_Ledgerline_DnI .
+nf:Statement_IAM-02_Ledgerline_DnI a rdf:Statement ; rdf:subject nf:IAM-02_Ledgerline_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-02_Ledgerline_ToE a nf:Procedure ; rdfs:label "IAM-02 on Ledgerline (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-02 ; nf:controls nf:Ledgerline ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_b91b9fe9 .
+nf:IAM-02 nf:implementedBy nf:IAM-02_Ledgerline_ToE .
+nf:Statement_IAM-02_Ledgerline_ToE a rdf:Statement ; rdf:subject nf:IAM-02_Ledgerline_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-02_Gatekeep_DnI a nf:Procedure ; rdfs:label "IAM-02 on Gatekeep (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-02 ; nf:controls nf:Gatekeep ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:InesCarvalho ;
+    nf:groundedBy nf:File_736f3c74 , nf:File_c7e40a84 .
+nf:IAM-02 nf:implementedBy nf:IAM-02_Gatekeep_DnI .
+nf:Statement_IAM-02_Gatekeep_DnI a rdf:Statement ; rdf:subject nf:IAM-02_Gatekeep_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:SamuelAchterberg ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-02_Gatekeep_ToE a nf:Procedure ; rdfs:label "IAM-02 on Gatekeep (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-02 ; nf:controls nf:Gatekeep ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:InesCarvalho .
+nf:IAM-02 nf:implementedBy nf:IAM-02_Gatekeep_ToE .
+nf:Statement_IAM-02_Gatekeep_ToE a rdf:Statement ; rdf:subject nf:IAM-02_Gatekeep_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:SamuelAchterberg ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-03_Ledgerline_DnI a nf:Procedure ; rdfs:label "IAM-03 on Ledgerline (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-03 ; nf:controls nf:Ledgerline ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_0cc84623 , nf:File_7b1d4070 , nf:File_8a44822f .
+nf:IAM-03 nf:implementedBy nf:IAM-03_Ledgerline_DnI .
+nf:Statement_IAM-03_Ledgerline_DnI a rdf:Statement ; rdf:subject nf:IAM-03_Ledgerline_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-03_Ledgerline_ToE a nf:Procedure ; rdfs:label "IAM-03 on Ledgerline (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-03 ; nf:controls nf:Ledgerline ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_f9872f79 .
+nf:IAM-03 nf:implementedBy nf:IAM-03_Ledgerline_ToE .
+nf:Statement_IAM-03_Ledgerline_ToE a rdf:Statement ; rdf:subject nf:IAM-03_Ledgerline_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-03_Quillmark_DnI a nf:Procedure ; rdfs:label "IAM-03 on Quillmark (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-03 ; nf:controls nf:Quillmark ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:TobiahRenner ;
+    nf:groundedBy nf:File_7b1d4070 , nf:File_8a44822f .
+nf:IAM-03 nf:implementedBy nf:IAM-03_Quillmark_DnI .
+nf:Statement_IAM-03_Quillmark_DnI a rdf:Statement ; rdf:subject nf:IAM-03_Quillmark_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:ClaraEngstrom ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:IAM-03_Quillmark_ToE a nf:Procedure ; rdfs:label "IAM-03 on Quillmark (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:IAM-03 ; nf:controls nf:Quillmark ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:TobiahRenner ;
+    nf:groundedBy nf:File_25f90cdc .
+nf:IAM-03 nf:implementedBy nf:IAM-03_Quillmark_ToE .
+nf:Statement_IAM-03_Quillmark_ToE a rdf:Statement ; rdf:subject nf:IAM-03_Quillmark_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:ClaraEngstrom ; nf:timestamp "2025-11-28T10:00:00"^^xsd:dateTime ;
+    nf:CommentGRC "Approved on 2025-11-28, after both departments signed the recertification (issue I-1). Rejected on 2025-11-12 for the missing sign-offs."@en .
+nf:CHG-01_Ledgerline_DnI a nf:Procedure ; rdfs:label "CHG-01 on Ledgerline (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:CHG-01 ; nf:controls nf:Ledgerline ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_678c4cbe , nf:File_c82dc2f4 .
+nf:CHG-01 nf:implementedBy nf:CHG-01_Ledgerline_DnI .
+nf:Statement_CHG-01_Ledgerline_DnI a rdf:Statement ; rdf:subject nf:CHG-01_Ledgerline_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:CHG-01_Ledgerline_ToE a nf:Procedure ; rdfs:label "CHG-01 on Ledgerline (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:CHG-01 ; nf:controls nf:Ledgerline ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_82b40a5d .
+nf:CHG-01 nf:implementedBy nf:CHG-01_Ledgerline_ToE .
+nf:Statement_CHG-01_Ledgerline_ToE a rdf:Statement ; rdf:subject nf:CHG-01_Ledgerline_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:CHG-01_Quillmark_DnI a nf:Procedure ; rdfs:label "CHG-01 on Quillmark (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:CHG-01 ; nf:controls nf:Quillmark ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:TobiahRenner ;
+    nf:groundedBy nf:File_678c4cbe .
+nf:CHG-01 nf:implementedBy nf:CHG-01_Quillmark_DnI .
+nf:Statement_CHG-01_Quillmark_DnI a rdf:Statement ; rdf:subject nf:CHG-01_Quillmark_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:ClaraEngstrom ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:CHG-01_Quillmark_ToE a nf:Procedure ; rdfs:label "CHG-01 on Quillmark (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:CHG-01 ; nf:controls nf:Quillmark ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:TobiahRenner ;
+    nf:groundedBy nf:File_a4be6ec7 .
+nf:CHG-01 nf:implementedBy nf:CHG-01_Quillmark_ToE .
+nf:Statement_CHG-01_Quillmark_ToE a rdf:Statement ; rdf:subject nf:CHG-01_Quillmark_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:ClaraEngstrom ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:CHG-02_Ledgerline_DnI a nf:Procedure ; rdfs:label "CHG-02 on Ledgerline (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:CHG-02 ; nf:controls nf:Ledgerline ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_678c4cbe , nf:File_e62e22fd .
+nf:CHG-02 nf:implementedBy nf:CHG-02_Ledgerline_DnI .
+nf:Statement_CHG-02_Ledgerline_DnI a rdf:Statement ; rdf:subject nf:CHG-02_Ledgerline_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:CHG-02_Ledgerline_ToE a nf:Procedure ; rdfs:label "CHG-02 on Ledgerline (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:CHG-02 ; nf:controls nf:Ledgerline ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_dd8df5f7 .
+nf:CHG-02 nf:implementedBy nf:CHG-02_Ledgerline_ToE .
+nf:Statement_CHG-02_Ledgerline_ToE a rdf:Statement ; rdf:subject nf:CHG-02_Ledgerline_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:OPS-01_Ledgerline_DnI a nf:Procedure ; rdfs:label "OPS-01 on Ledgerline (DnI)" ; nf:hasStatus "active" ;
+    nf:implements nf:OPS-01 ; nf:controls nf:Ledgerline ; nf:facilitates nf:designAndImplementation ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_b0b2ae19 , nf:File_73bcf02b , nf:File_58ddbf30 .
+nf:OPS-01 nf:implementedBy nf:OPS-01_Ledgerline_DnI .
+nf:Statement_OPS-01_Ledgerline_DnI a rdf:Statement ; rdf:subject nf:OPS-01_Ledgerline_DnI ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+nf:OPS-01_Ledgerline_ToE a nf:Procedure ; rdfs:label "OPS-01 on Ledgerline (ToE)" ; nf:hasStatus "active" ;
+    nf:implements nf:OPS-01 ; nf:controls nf:Ledgerline ; nf:facilitates nf:testOfEffectiveness ;
+    nf:hasResponsiblePerson nf:MaraLindqvist ;
+    nf:groundedBy nf:File_6eb89275 , nf:File_4fff9ec7 .
+nf:OPS-01 nf:implementedBy nf:OPS-01_Ledgerline_ToE .
+nf:Statement_OPS-01_Ledgerline_ToE a rdf:Statement ; rdf:subject nf:OPS-01_Ledgerline_ToE ; nf:refersTo nf:RSCAudit ;
+    nf:hasYear "2025"^^xsd:gYear ; nf:Status "Approve" ; nf:ValidationStatusGRC "Approved" ;
+    nf:validatedBy nf:MateoRuiz ; nf:timestamp "2025-11-20T09:00:00"^^xsd:dateTime .
+
+# ---- the issues raised in the audit, and the responses -------------------------
+nf:Claim a nf:IssueTarget ; rdfs:label "the control claim"@en .
+nf:EvidenceItem a nf:IssueTarget ; rdfs:label "one piece of evidence"@en .
+nf:SupportLink a nf:IssueTarget ; rdfs:label "the support a piece of evidence gives the claim"@en .
+nf:Issue_I1 a nf:Issue ; rdfs:label "I-1" ;
+    nf:description "The Quillmark recertification of 2025 has no sign-off from the claims and the collections departments."@en ;
+    nf:raisedAgainst nf:IAM-03_Quillmark_ToE ; nf:targetKind nf:EvidenceItem ;
+    nf:concernsFile nf:File_25f90cdc ;
+    nf:raisedBy nf:ClaraEngstrom ; nf:createdOn "2025-11-12T15:10:00"^^xsd:dateTime ; nf:hasPath "grc/rsc-2025/issues/I-1-quillmark-recertification.pdf" .
+nf:Response_R1 a nf:Response ; rdfs:label "R-1" ;
+    nf:responds nf:Issue_I1 ; nf:description "Both departments reviewed their accounts and signed the recertification; the signed pages are attached."@en ;
+    nf:createdBy nf:SofiaMarchetti ; nf:createdOn "2025-11-26T11:30:00"^^xsd:dateTime ; nf:hasPath "grc/rsc-2025/responses/R-1-quillmark-signoffs.pdf" ;
+    nf:acceptedBy nf:ClaraEngstrom ; nf:acceptedOn "2025-12-02T09:00:00"^^xsd:dateTime .
+nf:Issue_I2 a nf:Issue ; rdfs:label "I-2" ;
+    nf:description "In the sample of Ledgerline pull requests, pull request 1463 was approved only by its creator."@en ;
+    nf:raisedAgainst nf:CHG-01_Ledgerline_ToE ; nf:targetKind nf:Claim ;
+    nf:raisedBy nf:HanaKowalczyk ; nf:createdOn "2025-10-30T10:20:00"^^xsd:dateTime ; nf:hasPath "grc/rsc-2025/issues/I-2-ledgerline-self-approval.pdf" .
+nf:Response_R2 a nf:Response ; rdfs:label "R-2" ;
+    nf:responds nf:Issue_I2 ; nf:description "Noor Haddad reviewed pull request 1463 after the fact and approved it. The branch policy of ledgerline/main no longer counts the creator's own vote."@en ;
+    nf:createdBy nf:SamuelAchterberg ; nf:createdOn "2025-11-10T14:45:00"^^xsd:dateTime ; nf:hasPath "grc/rsc-2025/responses/R-2-ledgerline-review.pdf" ;
+    nf:acceptedBy nf:MateoRuiz ; nf:acceptedOn "2025-11-18T16:00:00"^^xsd:dateTime .
+nf:Issue_I3 a nf:Issue ; rdfs:label "I-3" ;
+    nf:description "The Ledgerline batch-run export covers January to September only, so it cannot show the processing of the whole year."@en ;
+    nf:raisedAgainst nf:OPS-01_Ledgerline_ToE ; nf:targetKind nf:SupportLink ;
+    nf:concernsFile nf:File_4fff9ec7 ;
+    nf:raisedBy nf:OskarBrennan ; nf:createdOn "2025-11-04T13:00:00"^^xsd:dateTime ; nf:hasPath "grc/rsc-2025/issues/I-3-ledgerline-coverage.pdf" .
+nf:Response_R3 a nf:Response ; rdfs:label "R-3" ;
+    nf:responds nf:Issue_I3 ; nf:description "The export was run again for the whole of 2025 and replaced in the evidence folder."@en ;
+    nf:createdBy nf:KenjiArai ; nf:createdOn "2025-11-14T09:15:00"^^xsd:dateTime ; nf:hasPath "grc/rsc-2025/responses/R-3-ledgerline-full-year.csv" ;
+    nf:acceptedBy nf:AdaNovak ; nf:acceptedOn "2025-11-21T10:30:00"^^xsd:dateTime .
+
+# ---- the control whose design each excerpt of the Software Development Policy supports
+nf:Excerpt_678c4cbe_1_2 nf:supportsControl nf:CHG-01 .
+nf:Excerpt_678c4cbe_1_3 nf:supportsControl nf:CHG-01 .
+nf:Excerpt_678c4cbe_1_4 nf:supportsControl nf:CHG-01 .
+nf:Excerpt_678c4cbe_4_1 nf:supportsControl nf:CHG-01 .
+nf:Excerpt_678c4cbe_4_2 nf:supportsControl nf:CHG-01 .
+nf:Excerpt_678c4cbe_2_1 nf:supportsControl nf:CHG-02 .
+nf:Excerpt_678c4cbe_7_1 nf:supportsControl nf:CHG-02 .

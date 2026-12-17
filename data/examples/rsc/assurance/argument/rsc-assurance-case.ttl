@@ -1,0 +1,92 @@
+@prefix rsc:    <https://w3id.org/OntoGSN/example/rsc#> .
+@prefix gsn:    <https://w3id.org/OntoGSN/ontology#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# The root of the RSC example: a complete, fictional assurance case for the
+# Regulatory Software Controls audit of N Financials, cycle 2025. The audit
+# argument under S0 is an instance of the software control auditing pattern
+# (../../process/audit-pattern.ttl), built from the organization and audit
+# ontology (../../kg/nf/) by ../instantiation/rsc.json. The connections
+# under ../connections/ join it with the other domain ontologies under
+# ../../kg/: Azure DevOps, regulation, identity platform, IT operations.
+
+<https://w3id.org/OntoGSN/example/rsc> a owl:Ontology ;
+    rdfs:label "Regulatory Software Controls (RSC) Audit"@en ;
+    rdfs:comment """A public example of an OntoGSN assurance case: the final state of a
+successful software audit, with its earlier issues resolved. This example is inspired by
+a real software audit. All names of the organization, software, people, controls and files
+are fictional. Any similarity to real names is accidental."""@en ;
+    owl:imports <https://w3id.org/OntoGSN/ontology> .
+
+rsc:AC1 a gsn:AssuranceCase ;
+    schema:identifier "AC1" ;
+    rdfs:label "Regulatory Software Controls (RSC) Audit"@en ;
+    gsn:statement "N Financials' IT system is compliant with all regulatory requirements." ;
+    schema:description "This example is inspired by a real software audit. All names of the organization, software, people, controls and files are fictional. Any similarity to real names is accidental."@en ;
+    gsn:contains rsc:Arg_Root .
+
+rsc:M_Root a gsn:Module ;
+    schema:identifier "M-Root" ;
+    rdfs:label "Regulatory compliance module"@en ;
+    gsn:statement "The module that ties the audit modules together into the overall regulatory compliance claim." ;
+    gsn:contract false ;
+    gsn:contains rsc:Arg_Root .
+
+rsc:Arg_Root a gsn:Argument , gsn:Template ;
+    schema:identifier "Arg-Root" ;
+    rdfs:label "Regulatory compliance argument"@en ;
+    schema:description "The top-level argument of the example: compliance with all regulatory requirements is argued over the audits, one module per audit. The audit argument is an instance of the audit pattern, whose top claim the strategy S0 is supported by."@en ;
+    gsn:intent "Establish that an organisation's IT system is compliant with every regulation it is audited against, by decomposing over the audits."@en ;
+    gsn:applicability "An organisation whose regulatory obligations are each discharged by a recurring external audit."@en ;
+    gsn:statement "Argument over all regulatory audits." ;
+    gsn:argumentType "risk" ;
+    gsn:structured true ;
+    gsn:published false ;
+    gsn:final true ;
+    gsn:contains rsc:Root_G0 ,
+                 rsc:Root_C1 ,
+                 rsc:Root_S0 .
+
+rsc:M_RSC a gsn:Module ;
+    schema:identifier "M-RSC" ;
+    rdfs:label "Module RSC"@en ;
+    gsn:statement "The Regulatory Software Controls argument, evidenced by the yearly external audit. It holds the RSC audit instances of the audit pattern, which the build adds from assurance/instantiation/rsc.json." ;
+    gsn:contract false .
+
+rsc:M_Root gsn:supportedBy rsc:M_RSC .
+
+rsc:Root_G0 a gsn:Goal ;
+    schema:identifier "G0" ;
+    rdfs:label "Goal G0"@en ;
+    gsn:statement "N Financials' IT system is compliant with all regulatory requirements." ;
+    gsn:top true ;
+    gsn:supportedBy rsc:Root_S0 ;
+    gsn:inContextOf rsc:Root_C1 .
+
+rsc:Root_C1 a gsn:Context ;
+    schema:identifier "C1" ;
+    rdfs:label "Context C1"@en ;
+    gsn:statement "N Financials' IT system description." .
+
+rsc:Root_S0 a gsn:Strategy ;
+    schema:identifier "S0" ;
+    rdfs:label "Strategy S0"@en ;
+    gsn:statement "Argument over all regulatory audits." .
+
+rsc:R_G0_inContextOf_C1 a gsn:Relationship ;
+    schema:identifier "R-G0-inContextOf-C1" ;
+    rdf:subject rsc:Root_G0 ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object rsc:Root_C1 ;
+    gsn:relationshipType "contextual" .
+
+rsc:R_G0_supportedBy_S0 a gsn:Relationship ;
+    schema:identifier "R-G0-supportedBy-S0" ;
+    rdf:subject rsc:Root_G0 ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object rsc:Root_S0 ;
+    gsn:relationshipType "inferential" .

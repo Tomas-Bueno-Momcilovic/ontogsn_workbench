@@ -1,0 +1,97 @@
+{
+ "about": "The solution statement for each evidence file of the RSC instantiation: a short noun phrase that says what the file is. Keyed by the name of the file in the knowledge graph. \"file\" is the file name, which the artefact carries as its label; it is here only to help a reader.",
+ "labels": {
+  "File_0cc84623": {
+   "statement": "Access rights policy, version 3",
+   "file": "access-rights-policy-v3.md"
+  },
+  "File_b0b2ae19": {
+   "statement": "Batch operations handbook",
+   "file": "batch-operations-handbook.md"
+  },
+  "File_c82dc2f4": {
+   "statement": "Branch policies of ledgerline/main",
+   "file": "branch-policies.json"
+  },
+  "File_678c4cbe": {
+   "statement": "Software development policy, version 3",
+   "file": "software-development-policy.md"
+  },
+  "File_e62e22fd": {
+   "statement": "Configuration of Ledgerline repo's `main` branch policies on ADO",
+   "file": "emergency-change-runbook.md"
+  },
+  "File_f3225c62": {
+   "statement": "Gatekeep access requests of 2025, with their approvals",
+   "file": "gatekeep-access-requests-2025.zip"
+  },
+  "File_b91b9fe9": {
+   "statement": "Ledgerline administrator accounts as of October 2025",
+   "file": "ledgerline-admin-accounts-2025-10.xlsx"
+  },
+  "File_dd8df5f7": {
+   "statement": "Ledgerline emergency changes of 2025, with their retrospective approvals",
+   "file": "ledgerline-emergency-changes-2025.xlsx"
+  },
+  "File_6eb89275": {
+   "statement": "Screenshot of the Ledgerline job monitor",
+   "file": "ledgerline-job-monitor-2025.png"
+  },
+  "File_2acd740c": {
+   "statement": "New Ledgerline accounts of 2025, with their approvals",
+   "file": "ledgerline-new-accounts-2025.xlsx"
+  },
+  "File_f9872f79": {
+   "statement": "Ledgerline account recertification for the second half of 2025",
+   "file": "ledgerline-recertification-h2-2025.pdf"
+  },
+  "File_82b40a5d": {
+   "statement": "Ledgerline production release log of 2025",
+   "file": "ledgerline-release-log-2025.csv"
+  },
+  "File_58ddbf30": {
+   "statement": "Job definition of the month-end close of Ledgerline",
+   "file": "month-end-close.yaml"
+  },
+  "File_73bcf02b": {
+   "statement": "Job definition of the nightly posting of Ledgerline",
+   "file": "nightly-posting.yaml"
+  },
+  "File_736f3c74": {
+   "statement": "Privileged access standard",
+   "file": "privileged-access-standard.md"
+  },
+  "File_c7e40a84": {
+   "statement": "Privileged roles and session recording in Gatekeep",
+   "file": "privileged-roles.yaml"
+  },
+  "File_f706bcd2": {
+   "statement": "Approval workflow for accounts and access rights in Gatekeep",
+   "file": "provisioning-workflow.yaml"
+  },
+  "File_a4be6ec7": {
+   "statement": "Quillmark change tickets of 2025, with their test and approval records",
+   "file": "quillmark-change-tickets-2025.xlsx"
+  },
+  "File_25f90cdc": {
+   "statement": "Quillmark account recertification of 2025",
+   "file": "quillmark-recertification-2025.xlsx"
+  },
+  "File_8a44822f": {
+   "statement": "Recertification campaigns in Gatekeep",
+   "file": "recertification-campaigns.yaml"
+  },
+  "File_7b1d4070": {
+   "statement": "Recertification procedure",
+   "file": "recertification-procedure.md"
+  },
+  "File_9886304e": {
+   "statement": "Role and permission concept of Ledgerline, in code",
+   "file": "roles.py"
+  },
+  "File_4fff9ec7": {
+   "statement": "Ledgerline batch-run export of 2025",
+   "file": "ledgerline-batch-runs-2025.csv"
+  }
+ }
+}

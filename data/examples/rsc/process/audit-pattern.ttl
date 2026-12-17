@@ -1,0 +1,384 @@
+# The software control auditing pattern: a copy of the hub's
+# process/audit-pattern.ttl for the public RSC example, so the example
+# stands on its own. Keep it in step with the original: the namespace,
+# the elements, the words and the relationships are the same.
+# A choice the pattern draws (a diamond) is one relationship per alternative,
+# each with gsn:choice true. A challenge drawn onto an edge challenges the
+# reified relationship of that edge.
+
+@prefix aud: <https://w3id.org/OntoGSN/example/rsc-audit#> .
+@prefix gsn: <https://w3id.org/OntoGSN/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aud:Arg_Audit a gsn:Argument , gsn:Template ;
+    schema:identifier "Arg-Audit" ;
+    rdfs:label "Audit Pattern"@en ;
+    gsn:statement "Software control auditing pattern." ;
+    schema:description "Provides a generic structure for arguing that all compliance-relevant software of some <organization>'s system is compliant with the required controls of an audit within an individual cycle, as well as that any issues raised in an audit are adequately addressed." ;
+    gsn:intent "Aims to support dynamic instantiation of auditing templates based on data, and the retrieval, generation and verification of elements using heterogeneous artefacts."@en ;
+    gsn:applicability "Software-intensive systems; audit-centric; control-centric."@en ;
+    gsn:contains aud:a_G1 ,
+        aud:a_C1 ,
+        aud:a_S1 ,
+        aud:a_C1_1 ,
+        aud:a_cy_G1_1 ,
+        aud:a_cy_C1_1 ,
+        aud:a_cy_G1_1_s ,
+        aud:a_cy_C1_1_s_1 ,
+        aud:a_cy_S1_1_s ,
+        aud:a_cy_C1_1_s_2 ,
+        aud:a_cy_G1_1_s_ct ,
+        aud:a_cy_C1_1_ct ,
+        aud:a_cy_Sn1_1_s_ct_e ,
+        aud:a_cy_C1_1_s_ct_i ,
+        aud:a_cy_G1_1_0 ,
+        aud:a_cy_C1_1_0 ,
+        aud:a_cy_C1_1_s_ct_i_r ,
+        aud:a_cy_G1_1_s_ct_i_r ,
+        aud:a_cy_Sn1_1_s_ct_i_r ,
+        aud:a_cy_G1_1_s_ct_i ,
+        aud:a_cy_Sn1_1_s_ct_i ,
+        aud:a_cy_J1_1_s_ct_i_r .
+
+aud:a_G1 a gsn:Goal ;
+    schema:identifier "<a>.G1" ;
+    gsn:statement "<organization>'s system is compliant with the <audit> requirements." ;
+    gsn:top true ;
+    gsn:uninstantiated true .
+
+aud:a_C1 a gsn:Context ;
+    schema:identifier "<a>.C1" ;
+    gsn:statement "<audit> description and metadata." ;
+    gsn:uninstantiated true .
+
+aud:a_S1 a gsn:Strategy ;
+    schema:identifier "<a>.S1" ;
+    gsn:statement "Argument over all performed <audit> cycles." ;
+    gsn:uninstantiated true .
+
+aud:a_C1_1 a gsn:Context ;
+    schema:identifier "<a>.C1.1" ;
+    gsn:statement "Summary of all <audit> cycles." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_G1_1 a gsn:Goal ;
+    schema:identifier "<a>.<cy>.G1.1" ;
+    gsn:statement "<organization>'s system successfully passed the <cycle> <audit>." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_C1_1 a gsn:Context ;
+    schema:identifier "<a>.<cy>.C1.1" ;
+    gsn:statement "<audit> <cycle> description and metadata." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_G1_1_s a gsn:Goal ;
+    schema:identifier "<a>.<cy>.G1.1.<s>" ;
+    gsn:statement "<software> successfully passed the <cycle> <audit>." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_C1_1_s_1 a gsn:Context ;
+    schema:identifier "<a>.<cy>.C1.1.<s>.1" ;
+    gsn:statement "<software> description and metadata." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_S1_1_s a gsn:Strategy ;
+    schema:identifier "<a>.<cy>.S1.1.<s>" ;
+    gsn:statement "Argument over all relevant <software> controls." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_C1_1_s_2 a gsn:Context ;
+    schema:identifier "<a>.<cy>.C1.1.<s>.2" ;
+    gsn:statement "Summary of all controls relevant to <software>." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_G1_1_s_ct a gsn:Goal ;
+    schema:identifier "<a>.<cy>.G1.1.<s>.<ct>" ;
+    gsn:statement "<software> adequately implements <control>." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_C1_1_ct a gsn:Context ;
+    schema:identifier "<a>.<cy>.C1.1.<ct>" ;
+    gsn:statement "<control> requirement description and metadata." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_Sn1_1_s_ct_e a gsn:Solution ;
+    schema:identifier "<a>.<cy>.Sn1.1.<s>.<ct>.<e>" ;
+    gsn:statement "<evidence>." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_C1_1_s_ct_i a gsn:Context ;
+    schema:identifier "<a>.<cy>.C1.1.<s>.<ct>_<i>" ;
+    gsn:statement "<issue> description and metadata." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_G1_1_0 a gsn:Goal ;
+    schema:identifier "<a>.<cy>.G1.1.0" ;
+    gsn:statement "All outstanding issues have been adequately addressed." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_C1_1_0 a gsn:Context ;
+    schema:identifier "<a>.<cy>.C1.1.0" ;
+    gsn:statement "Summary of all issues and responses." .
+
+aud:a_cy_C1_1_s_ct_i_r a gsn:Context ;
+    schema:identifier "<a>.<cy>.C1.1.<s>.<ct>_<i>.<r>" ;
+    gsn:statement "<response> description and metadata." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_G1_1_s_ct_i_r a gsn:Goal ;
+    schema:identifier "<a>.<cy>.G1.1.<s>.<ct>_<i>.<r>" ;
+    gsn:statement "<issue> is addressed with an adequate response." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_Sn1_1_s_ct_i_r a gsn:Solution ;
+    schema:identifier "<a>.<cy>.Sn1.1.<s>.<ct>_<i>.<r>" ;
+    gsn:statement "<issue> <response>." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_G1_1_s_ct_i a gsn:Goal ;
+    schema:identifier "<a>.<cy>.G1.1.<s>.<ct>_<i>" ;
+    gsn:statement "Issue has been raised against <control> / <evidence> for <software>." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_Sn1_1_s_ct_i a gsn:Solution ;
+    schema:identifier "<a>.<cy>.Sn1.1.<s>.<ct>_<i>" ;
+    gsn:statement "<issue>." ;
+    gsn:uninstantiated true .
+
+aud:a_cy_J1_1_s_ct_i_r a gsn:Justification ;
+    schema:identifier "<a>.<cy>.J1.1.<s>.<ct>_<i>.<r>" ;
+    gsn:statement "<response>." ;
+    gsn:uninstantiated true .
+
+aud:R_a_G1_inContextOf_a_C1 a gsn:Relationship ;
+    schema:identifier "R-<a>.G1-inContextOf-<a>.C1" ;
+    rdf:subject aud:a_G1 ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_C1 ;
+    gsn:relationshipType "contextual" .
+aud:a_G1 gsn:inContextOf aud:a_C1 .
+
+aud:R_a_G1_supportedBy_a_S1 a gsn:Relationship ;
+    schema:identifier "R-<a>.G1-supportedBy-<a>.S1" ;
+    rdf:subject aud:a_G1 ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_S1 ;
+    gsn:relationshipType "inferential" .
+aud:a_G1 gsn:supportedBy aud:a_S1 .
+
+aud:R_a_S1_inContextOf_a_C1_1 a gsn:Relationship ;
+    schema:identifier "R-<a>.S1-inContextOf-<a>.C1.1" ;
+    rdf:subject aud:a_S1 ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_C1_1 ;
+    gsn:relationshipType "contextual" ;
+    gsn:optional true .
+aud:a_S1 gsn:inContextOf aud:a_C1_1 .
+
+aud:R_a_S1_supportedBy_a_cy_G1_1 a gsn:Relationship ;
+    schema:identifier "R-<a>.S1-supportedBy-<a>.<cy>.G1.1" ;
+    rdf:subject aud:a_S1 ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_cy_G1_1 ;
+    gsn:relationshipType "inferential" ;
+    gsn:multiple true ;
+    gsn:minCardinality "1"^^xsd:nonNegativeInteger ;
+    rdfs:label "1..N cycles" .
+aud:a_S1 gsn:supportedBy aud:a_cy_G1_1 .
+
+aud:R_a_cy_G1_1_inContextOf_a_cy_C1_1 a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1-inContextOf-<a>.<cy>.C1.1" ;
+    rdf:subject aud:a_cy_G1_1 ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_cy_C1_1 ;
+    gsn:relationshipType "contextual" ;
+    gsn:optional true .
+aud:a_cy_G1_1 gsn:inContextOf aud:a_cy_C1_1 .
+
+aud:R_a_cy_G1_1_supportedBy_a_cy_G1_1_0 a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1-supportedBy-<a>.<cy>.G1.1.0" ;
+    rdf:subject aud:a_cy_G1_1 ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_cy_G1_1_0 ;
+    gsn:relationshipType "inferential" ;
+    gsn:optional true .
+aud:a_cy_G1_1 gsn:supportedBy aud:a_cy_G1_1_0 .
+
+aud:R_a_cy_G1_1_supportedBy_a_cy_G1_1_s a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1-supportedBy-<a>.<cy>.G1.1.<s>" ;
+    rdf:subject aud:a_cy_G1_1 ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_cy_G1_1_s ;
+    gsn:relationshipType "inferential" ;
+    gsn:multiple true ;
+    gsn:minCardinality "1"^^xsd:nonNegativeInteger ;
+    rdfs:label "1..N software" .
+aud:a_cy_G1_1 gsn:supportedBy aud:a_cy_G1_1_s .
+
+aud:R_a_cy_G1_1_s_inContextOf_a_cy_C1_1_s_1 a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>-inContextOf-<a>.<cy>.C1.1.<s>.1" ;
+    rdf:subject aud:a_cy_G1_1_s ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_cy_C1_1_s_1 ;
+    gsn:relationshipType "contextual" ;
+    gsn:optional true .
+aud:a_cy_G1_1_s gsn:inContextOf aud:a_cy_C1_1_s_1 .
+
+aud:R_a_cy_G1_1_s_supportedBy_a_cy_S1_1_s a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>-supportedBy-<a>.<cy>.S1.1.<s>" ;
+    rdf:subject aud:a_cy_G1_1_s ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_cy_S1_1_s ;
+    gsn:relationshipType "inferential" .
+aud:a_cy_G1_1_s gsn:supportedBy aud:a_cy_S1_1_s .
+
+aud:R_a_cy_S1_1_s_inContextOf_a_cy_C1_1_s_2 a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.S1.1.<s>-inContextOf-<a>.<cy>.C1.1.<s>.2" ;
+    rdf:subject aud:a_cy_S1_1_s ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_cy_C1_1_s_2 ;
+    gsn:relationshipType "contextual" ;
+    gsn:optional true .
+aud:a_cy_S1_1_s gsn:inContextOf aud:a_cy_C1_1_s_2 .
+
+aud:R_a_cy_S1_1_s_supportedBy_a_cy_G1_1_s_ct a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.S1.1.<s>-supportedBy-<a>.<cy>.G1.1.<s>.<ct>" ;
+    rdf:subject aud:a_cy_S1_1_s ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_cy_G1_1_s_ct ;
+    gsn:relationshipType "inferential" ;
+    gsn:multiple true ;
+    gsn:minCardinality "1"^^xsd:nonNegativeInteger ;
+    rdfs:label "1..N controls" .
+aud:a_cy_S1_1_s gsn:supportedBy aud:a_cy_G1_1_s_ct .
+
+aud:R_a_cy_G1_1_s_ct_inContextOf_a_cy_C1_1_ct a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>-inContextOf-<a>.<cy>.C1.1.<ct>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_cy_C1_1_ct ;
+    gsn:relationshipType "contextual" ;
+    gsn:optional true .
+aud:a_cy_G1_1_s_ct gsn:inContextOf aud:a_cy_C1_1_ct .
+
+aud:R_a_cy_G1_1_s_ct_supportedBy_a_cy_Sn1_1_s_ct_e a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>-supportedBy-<a>.<cy>.Sn1.1.<s>.<ct>.<e>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_cy_Sn1_1_s_ct_e ;
+    gsn:relationshipType "evidential" ;
+    gsn:multiple true ;
+    gsn:minCardinality "1"^^xsd:nonNegativeInteger ;
+    rdfs:label "1..N evidence" .
+aud:a_cy_G1_1_s_ct gsn:supportedBy aud:a_cy_Sn1_1_s_ct_e .
+
+aud:R_a_cy_G1_1_s_ct_inContextOf_a_cy_J1_1_s_ct_i_r a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>-inContextOf-<a>.<cy>.J1.1.<s>.<ct>_<i>.<r>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_cy_J1_1_s_ct_i_r ;
+    gsn:relationshipType "contextual" ;
+    gsn:optional true .
+aud:a_cy_G1_1_s_ct gsn:inContextOf aud:a_cy_J1_1_s_ct_i_r .
+
+aud:R_a_cy_G1_1_0_inContextOf_a_cy_C1_1_0 a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.0-inContextOf-<a>.<cy>.C1.1.0" ;
+    rdf:subject aud:a_cy_G1_1_0 ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_cy_C1_1_0 ;
+    gsn:relationshipType "contextual" ;
+    gsn:optional true .
+aud:a_cy_G1_1_0 gsn:inContextOf aud:a_cy_C1_1_0 .
+
+aud:R_a_cy_G1_1_0_supportedBy_a_cy_G1_1_s_ct_i_r a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.0-supportedBy-<a>.<cy>.G1.1.<s>.<ct>_<i>.<r>" ;
+    rdf:subject aud:a_cy_G1_1_0 ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_cy_G1_1_s_ct_i_r ;
+    gsn:relationshipType "inferential" ;
+    gsn:multiple true ;
+    gsn:minCardinality "0"^^xsd:nonNegativeInteger ;
+    rdfs:label "0..N issues" .
+aud:a_cy_G1_1_0 gsn:supportedBy aud:a_cy_G1_1_s_ct_i_r .
+
+aud:R_a_cy_G1_1_s_ct_i_r_inContextOf_a_cy_C1_1_s_ct_i_r a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>_<i>.<r>-inContextOf-<a>.<cy>.C1.1.<s>.<ct>_<i>.<r>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct_i_r ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_cy_C1_1_s_ct_i_r ;
+    gsn:relationshipType "contextual" ;
+    gsn:optional true .
+aud:a_cy_G1_1_s_ct_i_r gsn:inContextOf aud:a_cy_C1_1_s_ct_i_r .
+
+aud:R_a_cy_G1_1_s_ct_i_r_supportedBy_a_cy_Sn1_1_s_ct_i_r a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>_<i>.<r>-supportedBy-<a>.<cy>.Sn1.1.<s>.<ct>_<i>.<r>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct_i_r ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_cy_Sn1_1_s_ct_i_r ;
+    gsn:relationshipType "evidential" ;
+    gsn:multiple true ;
+    gsn:minCardinality "1"^^xsd:nonNegativeInteger ;
+    rdfs:label "1..N responses" .
+aud:a_cy_G1_1_s_ct_i_r gsn:supportedBy aud:a_cy_Sn1_1_s_ct_i_r .
+
+aud:R_a_cy_G1_1_s_ct_i_r_challenges_a_cy_G1_1_s_ct_i a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>_<i>.<r>-challenges-<a>.<cy>.G1.1.<s>.<ct>_<i>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct_i_r ;
+    rdf:predicate gsn:challenges ;
+    rdf:object aud:a_cy_G1_1_s_ct_i ;
+    gsn:multiple true ;
+    gsn:minCardinality "1"^^xsd:nonNegativeInteger ;
+    rdfs:label "1..N issues" .
+aud:a_cy_G1_1_s_ct_i_r gsn:challenges aud:a_cy_G1_1_s_ct_i .
+
+aud:R_a_cy_G1_1_s_ct_i_challenges_a_cy_G1_1_s_ct a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>_<i>-challenges-<a>.<cy>.G1.1.<s>.<ct>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct_i ;
+    rdf:predicate gsn:challenges ;
+    rdf:object aud:a_cy_G1_1_s_ct ;
+    gsn:choice true .
+aud:a_cy_G1_1_s_ct_i gsn:challenges aud:a_cy_G1_1_s_ct .
+
+aud:R_a_cy_G1_1_s_ct_i_supportedBy_a_cy_Sn1_1_s_ct_i a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>_<i>-supportedBy-<a>.<cy>.Sn1.1.<s>.<ct>_<i>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct_i ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object aud:a_cy_Sn1_1_s_ct_i ;
+    gsn:relationshipType "evidential" ;
+    gsn:multiple true ;
+    gsn:minCardinality "1"^^xsd:nonNegativeInteger ;
+    rdfs:label "1..N issues" .
+aud:a_cy_G1_1_s_ct_i gsn:supportedBy aud:a_cy_Sn1_1_s_ct_i .
+
+aud:R_a_cy_G1_1_s_ct_i_challenges_R_a_cy_G1_1_s_ct_supportedBy_a_cy_Sn1_1_s_ct_e a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>_<i>-challenges-R-<a>.<cy>.G1.1.<s>.<ct>-supportedBy-<a>.<cy>.Sn1.1.<s>.<ct>.<e>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct_i ;
+    rdf:predicate gsn:challenges ;
+    rdf:object aud:R_a_cy_G1_1_s_ct_supportedBy_a_cy_Sn1_1_s_ct_e ;
+    gsn:choice true .
+aud:a_cy_G1_1_s_ct_i gsn:challenges aud:R_a_cy_G1_1_s_ct_supportedBy_a_cy_Sn1_1_s_ct_e .
+
+aud:R_a_cy_G1_1_s_ct_i_challenges_a_cy_Sn1_1_s_ct_e a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>_<i>-challenges-<a>.<cy>.Sn1.1.<s>.<ct>.<e>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct_i ;
+    rdf:predicate gsn:challenges ;
+    rdf:object aud:a_cy_Sn1_1_s_ct_e ;
+    gsn:choice true .
+aud:a_cy_G1_1_s_ct_i gsn:challenges aud:a_cy_Sn1_1_s_ct_e .
+
+aud:R_a_cy_G1_1_s_ct_i_inContextOf_a_cy_C1_1_s_ct_i a gsn:Relationship ;
+    schema:identifier "R-<a>.<cy>.G1.1.<s>.<ct>_<i>-inContextOf-<a>.<cy>.C1.1.<s>.<ct>_<i>" ;
+    rdf:subject aud:a_cy_G1_1_s_ct_i ;
+    rdf:predicate gsn:inContextOf ;
+    rdf:object aud:a_cy_C1_1_s_ct_i ;
+    gsn:relationshipType "contextual" ;
+    gsn:optional true .
+aud:a_cy_G1_1_s_ct_i gsn:inContextOf aud:a_cy_C1_1_s_ct_i .
+
+aud:IDR1 a gsn:InstantiationDataReference ;
+    schema:identifier "IDR1" ;
+    rdfs:label "<Domain Ontology>" ;
+    gsn:attachedTo aud:a_G1 .

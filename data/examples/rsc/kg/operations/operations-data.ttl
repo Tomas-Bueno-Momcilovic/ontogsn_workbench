@@ -1,0 +1,61 @@
+# The IT operations data of the example: the month-end close of Ledgerline
+# in 2025, every run with its status, and the incident ticket of each
+# failed run, as the job scheduler and the ticket tool export them.
+#
+# The schema is operations.ttl in this folder.
+#
+# This example is inspired by a real software audit. All names of the
+# organization, software, people, controls and files are fictional. Any
+# similarity to real names is accidental.
+
+@prefix ops: <https://w3id.org/OntoGSN/example/n-financials/operations#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/operations/data> a owl:Ontology ;
+    rdfs:label "N Financials: IT operations data (fictional)"@en ;
+    rdfs:comment "The IT operations data of the example: the month-end close of Ledgerline in 2025, every run with its status, and the incident ticket of each failed run, as the job scheduler and the ticket tool export them. The schema is operations.ttl in this folder."@en .
+
+ops:System_Ledgerline a ops:System ; rdfs:label "Ledgerline"@en .
+ops:Job_Ledgerline_MonthEndClose a ops:BatchJob ; rdfs:label "month-end close"@en ; ops:jobOf ops:System_Ledgerline .
+ops:Operator_KenjiArai a ops:Operator ; rdfs:label "Kenji Arai" ; ops:email "kenji.arai@n-financials.example" .
+ops:Run_2025_01 a ops:BatchRun ; rdfs:label "Month-end close 2025-01" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-01-31T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .
+ops:Run_2025_02 a ops:BatchRun ; rdfs:label "Month-end close 2025-02" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-02-28T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .
+ops:Run_2025_03 a ops:BatchRun ; rdfs:label "Month-end close 2025-03" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-03-31T23:30:00"^^xsd:dateTime ;
+    ops:status "failed" ; ops:incident ops:INC_3112 .
+ops:INC_3112 a ops:Incident ; rdfs:label "INC-3112" ; ops:closedOn "2025-04-01T08:30:00"^^xsd:dateTime ; ops:handledBy ops:Operator_KenjiArai .
+ops:Run_2025_04 a ops:BatchRun ; rdfs:label "Month-end close 2025-04" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-04-30T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .
+ops:Run_2025_05 a ops:BatchRun ; rdfs:label "Month-end close 2025-05" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-05-31T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .
+ops:Run_2025_06 a ops:BatchRun ; rdfs:label "Month-end close 2025-06" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-06-30T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .
+ops:Run_2025_07 a ops:BatchRun ; rdfs:label "Month-end close 2025-07" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-07-31T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .
+ops:Run_2025_08 a ops:BatchRun ; rdfs:label "Month-end close 2025-08" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-08-31T23:30:00"^^xsd:dateTime ;
+    ops:status "failed" ; ops:incident ops:INC_3398 .
+ops:INC_3398 a ops:Incident ; rdfs:label "INC-3398" ; ops:closedOn "2025-09-01T07:45:00"^^xsd:dateTime ; ops:handledBy ops:Operator_KenjiArai .
+ops:Run_2025_09 a ops:BatchRun ; rdfs:label "Month-end close 2025-09" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-09-30T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .
+ops:Run_2025_10 a ops:BatchRun ; rdfs:label "Month-end close 2025-10" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-10-31T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .
+ops:Run_2025_11 a ops:BatchRun ; rdfs:label "Month-end close 2025-11" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-11-30T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .
+ops:Run_2025_12 a ops:BatchRun ; rdfs:label "Month-end close 2025-12" ;
+    ops:runOf ops:Job_Ledgerline_MonthEndClose ; ops:runDate "2025-12-31T23:30:00"^^xsd:dateTime ;
+    ops:status "succeeded" .

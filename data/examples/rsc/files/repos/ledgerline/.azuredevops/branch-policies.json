@@ -1,0 +1,77 @@
+{
+  "_comment": [
+    "Ledgerline: the branch policies of main, as code.",
+    "This file is part of a fictional example. N Financials and every name in it are invented.",
+    "The policy pipeline applies this file to the project Core Systems in Azure DevOps after every merge.",
+    "It is the design of control CHG-01 on Ledgerline (Software Development Policy, POL-DEV 3.0, sections 3.2 to 3.5 and 5.1).",
+    "Revision 4 (November 2025): the creator's own vote no longer counts, after issue I-2."
+  ],
+  "project": "Core Systems",
+  "repository": "ledgerline",
+  "branch": "main",
+  "owner": "mara.lindqvist@n-financials.example",
+  "revision": 4,
+  "policies": [
+    {
+      "type": "Minimum number of reviewers",
+      "typeId": "fa4e907d-c16b-4a4c-9dfa-4906e5d171dd",
+      "isEnabled": true,
+      "isBlocking": true,
+      "settings": {
+        "minimumApproverCount": 1,
+        "creatorVoteCounts": false,
+        "allowDownvotes": false,
+        "resetOnSourcePush": true,
+        "blockLastPusherVote": true,
+        "requireVoteOnLastIteration": false
+      }
+    },
+    {
+      "type": "Required reviewers",
+      "typeId": "fd2167ab-b0be-447a-8ec8-39368250530e",
+      "isEnabled": true,
+      "isBlocking": true,
+      "settings": {
+        "requiredReviewers": ["[Core Systems]\\Ledgerline Reviewers"]
+      }
+    },
+    {
+      "type": "Build",
+      "typeId": "0609b952-1397-4640-95ec-e00a01b2c241",
+      "isEnabled": true,
+      "isBlocking": true,
+      "settings": {
+        "buildDefinition": "ledgerline-ci",
+        "manualQueueOnly": false,
+        "queueOnSourceUpdateOnly": false,
+        "validDuration": 720
+      }
+    },
+    {
+      "type": "Work item linking",
+      "typeId": "40e92b44-2fe1-4dd6-b3d8-74a9c21d0c6e",
+      "isEnabled": true,
+      "isBlocking": true,
+      "settings": {}
+    },
+    {
+      "type": "Comment requirements",
+      "typeId": "c6a1889d-b943-4856-b76f-9e46bb6b0df2",
+      "isEnabled": true,
+      "isBlocking": true,
+      "settings": {}
+    },
+    {
+      "type": "Require a merge strategy",
+      "typeId": "fa4e907d-c16b-4a4c-9dfa-4916e5d171ab",
+      "isEnabled": true,
+      "isBlocking": true,
+      "settings": {
+        "allowSquash": true,
+        "allowNoFastForward": false,
+        "allowRebase": false,
+        "allowRebaseMerge": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?branch (GROUP_CONCAT(DISTINCT ?policy; SEPARATOR=";\n") AS ?policies) 
+WHERE {
+    ?policyIRI a ado:ADOPolicy ;
+            ado:hasType ?policyTypeIRI ;
+            ado:enabled ?enabled ;
+            ado:blocking ?blocking ;
+            ado:implementedIn ?branchIRI .
+    
+    ?policyTypeIRI rdfs:label ?policyType.
+    
+    BIND(CONCAT(?policyType, ": ", IF(?enabled = true, "enabled, ", ""), IF(?blocking = true, "blocking", "not blocking") ) AS ?policy)
+    
+    ?branchIRI rdfs:label ?branchLabel ;
+               ado:hasRepository ?repoIRI .
+    ?repoIRI rdfs:label ?repoLabel;
+             ado:hasProject ?projectIRI .
+    ?projectIRI rdfs:label ?projectLabel .
+ 
+    BIND(CONCAT(?projectLabel, "/", ?repoLabel, "/", ?branchLabel) AS ?branch)
+    
+}
+GROUP BY ?branch

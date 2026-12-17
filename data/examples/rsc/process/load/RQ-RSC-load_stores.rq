@@ -1,0 +1,11 @@
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?store ?store_label ?source
+WHERE {
+  ?procedure nf:groundedBy ?file .
+  ?file nf:storedIn ?folder .
+  ?folder rdfs:label ?store_label .
+  BIND(REPLACE(REPLACE(STRAFTER(STR(?folder), "#"), "^[^_]*_", ""), "[^A-Za-z0-9.]", "") AS ?store)
+  BIND(?folder AS ?source)
+}
+ORDER BY ?store

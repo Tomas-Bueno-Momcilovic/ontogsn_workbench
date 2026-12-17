@@ -1,0 +1,156 @@
+# The organization and audit ontology of the example: the schema.
+#
+# Copied from the knowledge graph of a real audit, with the same local
+# names, so its instantiation queries run here with only their prefix
+# changed: audits and their yearly statements about procedures, the
+# controls the procedures implement, the software they control, the files
+# that ground them, the people responsible, and the internal policies a
+# regulation requires. The terms marked "added for the example" are not in
+# the source schema. This ontology imports no other.
+
+@prefix nf:   <https://w3id.org/OntoGSN/example/n-financials/nf#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/nf> a owl:Ontology ;
+    rdfs:label "Organization and audit ontology (schema)"@en ;
+    rdfs:comment "The organization and audit ontology of the example: the schema. Copied from the knowledge graph of a real audit, with the same local names, so its instantiation queries run here with only their prefix changed: audits and their yearly statements about procedures, the controls the procedures implement, the software they control, the files that ground them, the people responsible, and the internal policies a regulation requires. The terms marked \"added for the example\" are not in the source schema. This ontology imports no other."@en .
+
+# ---- classes (from the source schema) ---------------------------------------
+nf:Audit a owl:Class ; rdfs:label "Audit"@en ;
+    rdfs:comment "An audit the organization undergoes, such as a yearly IT audit."@en .
+nf:Control a owl:Class ; rdfs:label "Control"@en ;
+    rdfs:comment "An IT general control: what the organization does to meet a requirement."@en .
+nf:Procedure a owl:Class ; rdfs:label "Procedure"@en ;
+    rdfs:comment "How a control is carried out for one software product and one test."@en .
+nf:SoftwareProduct a owl:Class ; rdfs:label "Software product"@en .
+nf:File a owl:Class ; rdfs:label "File"@en ;
+    rdfs:comment "A document kept in the audit file exchange."@en .
+nf:Folder a owl:Class ; rdfs:label "Folder"@en .
+nf:naturalPerson a owl:Class ; rdfs:label "Natural person"@en .
+nf:Department a owl:Class ; rdfs:label "Department"@en .
+nf:Team a owl:Class ; rdfs:label "Team"@en .
+nf:auditArea a owl:Class ; rdfs:label "Audit area"@en ;
+    rdfs:comment "An area of IT general controls, such as change management."@en .
+nf:auditType a owl:Class ; rdfs:label "Audit test"@en ;
+    rdfs:comment "Design and implementation, or test of effectiveness."@en .
+nf:Policy a owl:Class ; rdfs:label "Policy"@en ;
+    rdfs:comment "An internal policy statement, which a regulation requires and a control answers."@en .
+nf:Question a owl:Class ; rdfs:label "Question"@en ;
+    rdfs:comment "A question of an audit checklist."@en .
+nf:PotentialEvidence a owl:Class ; rdfs:label "Potential evidence"@en ;
+    rdfs:comment "What a question or a control can be grounded by."@en .
+
+# ---- classes (added for the example) ---------------------------------------
+nf:Organization a owl:Class ; rdfs:label "Organization"@en ;
+    rdfs:comment "Added for the example."@en .
+nf:Role a owl:Class ; rdfs:label "Role"@en ;
+    rdfs:comment "Added for the example: the role a person has in the audit process."@en .
+nf:Issue a owl:Class ; rdfs:label "Issue"@en ;
+    rdfs:comment "Added for the example: an issue raised in the audit."@en .
+nf:Excerpt a owl:Class ; rdfs:label "Excerpt"@en ;
+    rdfs:comment "Added for the example: a passage of a file, word for word, that a control rests on. It records its text and the checksum of the text, so a later change of the file that touches the passage is found."@en .
+nf:Response a owl:Class ; rdfs:label "Response"@en ;
+    rdfs:comment "Added for the example: the response that answers an issue."@en .
+nf:IssueTarget a owl:Class ; rdfs:label "Kind of issue target"@en ;
+    rdfs:comment "Added for the example: what an issue is raised against."@en .
+
+# ---- object properties (from the source schema) -----------------------------
+nf:implementedBy a owl:ObjectProperty ; rdfs:label "implemented by"@en ;
+    rdfs:domain nf:Control ; rdfs:range nf:Procedure .
+nf:implements a owl:ObjectProperty ; rdfs:label "implements"@en ;
+    rdfs:domain nf:Procedure ; rdfs:range nf:Control .
+nf:controls a owl:ObjectProperty ; rdfs:label "controls"@en ;
+    rdfs:domain nf:Procedure ; rdfs:range nf:SoftwareProduct .
+nf:facilitates a owl:ObjectProperty ; rdfs:label "facilitates"@en .
+nf:groundedBy a owl:ObjectProperty ; rdfs:label "grounded by"@en ;
+    rdfs:domain nf:Procedure ; rdfs:range nf:File .
+nf:grounds a owl:ObjectProperty ; rdfs:label "grounds"@en ;
+    rdfs:domain nf:File ; rdfs:range nf:Procedure .
+nf:hasResponsiblePerson a owl:ObjectProperty ; rdfs:label "has responsible person"@en ;
+    rdfs:domain nf:Procedure ; rdfs:range nf:naturalPerson .
+nf:isResponsibleFor a owl:ObjectProperty ; rdfs:label "is responsible for"@en ;
+    rdfs:domain nf:naturalPerson ; rdfs:range nf:Procedure .
+nf:refersTo a owl:ObjectProperty ; rdfs:label "refers to"@en ;
+    rdfs:domain rdf:Statement ; rdfs:range nf:Audit .
+nf:validatedBy a owl:ObjectProperty ; rdfs:label "validated by"@en ;
+    rdfs:domain rdf:Statement ; rdfs:range nf:naturalPerson .
+nf:createdBy a owl:ObjectProperty ; rdfs:label "created by"@en ; rdfs:range nf:naturalPerson .
+nf:modifiedBy a owl:ObjectProperty ; rdfs:label "modified by"@en ; rdfs:range nf:naturalPerson .
+nf:storedIn a owl:ObjectProperty ; rdfs:label "stored in"@en .
+nf:memberOf a owl:ObjectProperty ; rdfs:label "member of"@en ;
+    rdfs:domain nf:naturalPerson .
+nf:supervisedBy a owl:ObjectProperty ; rdfs:label "supervised by"@en ;
+    rdfs:domain nf:naturalPerson ; rdfs:range nf:naturalPerson .
+nf:hasPolicy a owl:ObjectProperty ; rdfs:label "has policy"@en ;
+    rdfs:domain nf:SoftwareProduct .
+nf:requiredBy a owl:ObjectProperty ; rdfs:label "required by"@en .
+nf:requires a owl:ObjectProperty ; rdfs:label "requires"@en .
+nf:canBeGroundedBy a owl:ObjectProperty ; rdfs:label "can be grounded by"@en .
+# nf:requiredBy of a nf:Policy names the IRI of the regulation item that
+# requires it. The regulation lives in its own ontology (../regulation/); the
+# IRI is a name only, and nothing here imports it.
+
+# ---- object properties (added for the example) ------------------------------
+nf:hasRole a owl:ObjectProperty ; rdfs:label "has role"@en ;
+    rdfs:domain nf:naturalPerson ; rdfs:range nf:Role .
+nf:excerptOf a owl:ObjectProperty ; rdfs:label "excerpt of"@en ;
+    rdfs:domain nf:Excerpt ; rdfs:range nf:File .
+nf:supportsControl a owl:ObjectProperty ; rdfs:label "supports control"@en ;
+    rdfs:domain nf:Excerpt ; rdfs:range nf:Control .
+nf:worksFor a owl:ObjectProperty ; rdfs:label "works for"@en ;
+    rdfs:domain nf:naturalPerson ; rdfs:range nf:Organization .
+nf:hasOwner a owl:ObjectProperty ; rdfs:label "has owner"@en ;
+    rdfs:domain nf:SoftwareProduct ; rdfs:range nf:naturalPerson .
+nf:auditedBy a owl:ObjectProperty ; rdfs:label "audited by"@en ;
+    rdfs:domain nf:Audit ; rdfs:range nf:Organization .
+nf:auditTeam a owl:ObjectProperty ; rdfs:label "audit team"@en ;
+    rdfs:domain nf:Audit ; rdfs:range nf:Team .
+nf:audits a owl:ObjectProperty ; rdfs:label "audits"@en ;
+    rdfs:domain nf:Audit ; rdfs:range nf:Organization .
+nf:raisedAgainst a owl:ObjectProperty ; rdfs:label "raised against"@en ;
+    rdfs:domain nf:Issue ; rdfs:range nf:Procedure .
+nf:raisedBy a owl:ObjectProperty ; rdfs:label "raised by"@en ;
+    rdfs:domain nf:Issue ; rdfs:range nf:naturalPerson .
+nf:targetKind a owl:ObjectProperty ; rdfs:label "target kind"@en ;
+    rdfs:domain nf:Issue ; rdfs:range nf:IssueTarget .
+nf:concernsFile a owl:ObjectProperty ; rdfs:label "concerns file"@en ;
+    rdfs:domain nf:Issue ; rdfs:range nf:File .
+nf:responds a owl:ObjectProperty ; rdfs:label "responds"@en ;
+    rdfs:domain nf:Response ; rdfs:range nf:Issue .
+nf:acceptedBy a owl:ObjectProperty ; rdfs:label "accepted by"@en ;
+    rdfs:domain nf:Response ; rdfs:range nf:naturalPerson .
+
+# ---- datatype properties (from the source schema) ---------------------------
+nf:hasYear a owl:DatatypeProperty ; rdfs:label "has year"@en ; rdfs:range xsd:gYear .
+nf:Status a owl:DatatypeProperty ; rdfs:label "status"@en ;
+    rdfs:domain rdf:Statement ; rdfs:range xsd:string .
+nf:ValidationStatusGRC a owl:DatatypeProperty ; rdfs:label "validation status (GRC)"@en ;
+    rdfs:domain rdf:Statement ; rdfs:range xsd:string .
+nf:CommentGRC a owl:DatatypeProperty ; rdfs:label "comment (GRC)"@en ;
+    rdfs:domain rdf:Statement .
+nf:timestamp a owl:DatatypeProperty ; rdfs:label "timestamp"@en ;
+    rdfs:domain rdf:Statement ; rdfs:range xsd:dateTime .
+nf:hasStatus a owl:DatatypeProperty ; rdfs:label "has status"@en ; rdfs:range xsd:string .
+nf:hasRefNum a owl:DatatypeProperty ; rdfs:label "has reference number"@en ; rdfs:range xsd:string .
+nf:description a owl:DatatypeProperty ; rdfs:label "description"@en ; rdfs:range rdf:langString .
+nf:hasPath a owl:DatatypeProperty ; rdfs:label "has path"@en ;
+    rdfs:domain nf:File ; rdfs:range xsd:string .
+nf:createdOn a owl:DatatypeProperty ; rdfs:label "created on"@en ; rdfs:range xsd:dateTime .
+nf:hasDate a owl:DatatypeProperty ; rdfs:label "has date"@en ; rdfs:range xsd:dateTime .
+nf:hasURL a owl:DatatypeProperty ; rdfs:label "has URL"@en ; rdfs:range xsd:string .
+
+# ---- datatype properties (added for the example) ----------------------------
+nf:email a owl:DatatypeProperty ; rdfs:label "e-mail address"@en ;
+    rdfs:domain nf:naturalPerson ; rdfs:range xsd:string .
+nf:hasChecksum a owl:DatatypeProperty ; rdfs:label "has checksum (SHA-256 of the text with LF line endings)"@en ;
+    rdfs:domain nf:File ; rdfs:range xsd:string .
+nf:hasText a owl:DatatypeProperty ; rdfs:label "has text (word for word)"@en ;
+    rdfs:domain nf:Excerpt ; rdfs:range xsd:string .
+nf:hasTextChecksum a owl:DatatypeProperty ; rdfs:label "has text checksum (SHA-256 of the excerpt's text, UTF-8)"@en ;
+    rdfs:domain nf:Excerpt ; rdfs:range xsd:string .
+nf:acceptedOn a owl:DatatypeProperty ; rdfs:label "accepted on"@en ;
+    rdfs:domain nf:Response ; rdfs:range xsd:dateTime .

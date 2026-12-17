@@ -1,0 +1,41 @@
+# Gatekeep: the workflow that grants accounts and access rights.
+#
+# This file is part of a fictional example. N Financials and every name in
+# it are invented.
+#
+# The design of control IAM-01 (Access Rights Policy, POL-ACCESS 3.0,
+# section 2): every request is approved by the line manager, and carried
+# out by user administration, never by the person who approved it.
+
+workflow: grant-access
+version: 7
+owner: ines.carvalho@n-financials.example
+
+triggers:
+  - access-request            # a person asks for a role in Gatekeep
+  - hr-joiner                 # human resources reports a joiner
+  - hr-mover                  # human resources reports a change of department
+
+steps:
+  - id: approve
+    kind: approval
+    approver: line-manager-of-subject
+    escalate_after: 5d
+    escalate_to: head-of-department
+  - id: check-sod
+    kind: automatic
+    action: segregation-of-duties-check     # calls the system's own check, such as
+                                             # ledgerline.access.roles.check_assignment
+    on_conflict: reject
+  - id: provision
+    kind: task
+    assignee_group: user-administration
+    constraints:
+      - assignee != approver               # four eyes: approver never carries it out
+      - assignee != subject
+  - id: record
+    kind: automatic
+    action: write-audit-record              # request, approval, assignee, times
+
+retention:
+  audit_records: 10y
