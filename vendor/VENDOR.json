@@ -98,16 +98,16 @@
     "license": "CC-BY-4.0",
     "ontology": {
       "copy": "data/ontologies/ontogsn.ttl",
-      "source": "ontology/serializations/ontogsn.ttl",
+      "source": "ontology/ontogsn-main.ttl",
       "name": "OntoGSN-Main",
-      "version": "1.4.1",
-      "state": "The working tree of the branch release/2026.12.0, before the release commit. The copy has the issue date 2026-12-03. Copy the file again after the release tag."
+      "version": "1.5.0",
+      "state": "The branch release/2026.12.0 at 4ef8ade, before the release commit. The copy has the issue date 2026-12-04. Copy the file again after the release tag."
     },
     "queries": {
       "copy": "data/queries/RL-GSN-*.rq, data/queries/WQ-GSN-*.rq",
       "source": "ontology/queries/",
       "count": 17,
-      "state": "The same branch. On 2026-12-04, the 17 files were the same as the files in the OntoGSN working tree."
+      "state": "The same branch. At 4ef8ade, the 17 files are the same as their sources in ontology/queries/ and ontology/queries/rules/."
     }
   }
 }

@@ -16,6 +16,7 @@ The Workbench uses semantic versions, from 0.3.0 on. Each version has a git tag 
 - `tools/builder/impacts.py`: the recorder of the change impact analysis of the example, one file per scenario.
 
 ### Changed
+- `data/ontologies/ontogsn.ttl` is OntoGSN-Main 1.5.0. It is a copy of `ontology/ontogsn-main.ttl`, the new path of the source in OntoGSN. The 17 GSN query files were already the same as their sources.
 - The README names the repository `fortiss/ontogsn_workbench`.
 - The picture of each pane and the pictures of the README show the current shell. The README has a third picture, of the Audit pane. The two older pictures have the names `images/interface_document_model.png` and `images/interface_table_tree.png`.
 - The README files of core and of the panes name the current files, queries, events and parameters. `ARCHITECTURE.md` has a convention for the pictures.
